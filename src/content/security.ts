@@ -155,7 +155,7 @@ export const services: Service[] = [
     featured: true,
     summary: "Para negocios que guardan datos sensibles de sus clientes: equipos, cuentas de correo, copias de seguridad y una prueba de phishing a tu equipo, con una charla para que nadie vuelva a caer.",
     duration: "5 días hábiles",
-    modality: "Presencial en Santa Marta o remoto",
+    modality: "Presencial - remoto",
     scope: "Hasta 10 equipos y 10 cuentas de correo.",
     includes: [
       "Equipos: actualizaciones, antivirus, disco cifrado, quién es administrador",
