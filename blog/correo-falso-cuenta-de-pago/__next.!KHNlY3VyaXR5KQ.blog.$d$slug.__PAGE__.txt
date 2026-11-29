@@ -1,0 +1,59 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/1tgh6wy-ssdcn.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+d:"/_next/static/chunks/0vf16_faia5-9.js"
+e:I[22016,["$4","$d"],""]
+f:I[5014,["$4","$d"],"default"]
+15:"ViewportBoundary"
+16:I[97367,["$4"],"$15"]
+17:"MetadataBoundary"
+18:I[97367,["$4"],"$17"]
+19:"$Sreact.suspense"
+1a:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+10:Tbf7,<p>El fraude funciona así: tu contador, tu proveedor o tú mismo reciben un correo que parece legítimo. Mismo nombre, mismo logo, a veces la misma dirección. Dice algo como <em>&quot;Cambiamos de banco, por favor consigne la factura de este mes a esta nueva cuenta&quot;</em>. El pago sale, y el dinero no vuelve.</p>
+<p>A esto se le llama <strong>compromiso de correo empresarial</strong> (BEC, por sus siglas en inglés). No requiere virus ni conocimientos avanzados: basta con que el correo de tu dominio sea fácil de suplantar.</p>
+<h2>Por qué es posible</h2>
+<p>El correo electrónico se diseñó hace décadas sin verificar quién envía. Por defecto, cualquiera puede mandar un mensaje que diga ser de <code>facturacion@tunegocio.com</code>. Para cerrarle la puerta a eso existen tres registros que se configuran en el DNS de tu dominio.</p>
+<h2>SPF: quién puede enviar a tu nombre</h2>
+<p>SPF es una lista de los servidores autorizados para enviar correo de tu dominio. Si usas Google Workspace, se ve así:</p>
+<pre><code>v=spf1 include:_spf.google.com ~all
+</code></pre>
+<p>Si además envías facturas desde tu programa contable o boletines desde otra plataforma, esos servicios también deben estar en la lista.</p>
+<h2>DKIM: una firma en cada correo</h2>
+<p>DKIM agrega una firma digital a cada mensaje que envías. El servidor que lo recibe verifica la firma con una clave pública publicada en tu DNS. Se activa desde el panel de tu proveedor de correo (Google Workspace o Microsoft 365) en pocos minutos.</p>
+<h2>DMARC: qué hacer con los correos falsos</h2>
+<p>DMARC le dice al mundo qué hacer con un correo que dice ser tuyo pero no pasa SPF ni DKIM. Lo recomendable es empezar en modo observación:</p>
+<pre><code>v=DMARC1; p=none; rua=mailto:dmarc@tunegocio.com
+</code></pre>
+<p>Durante unas semanas recibirás reportes de quién envía correo con tu nombre. Cuando confirmes que todos tus envíos legítimos pasan, cambia <code>p=none</code> por <code>p=quarantine</code> (los falsos van a spam) y luego por <code>p=reject</code> (se rechazan).</p>
+<h2>Además de la tecnología</h2>
+<p>Estos registros evitan que suplanten <strong>tu</strong> dominio, pero no que alguien use uno parecido (<code>tunegoci0.com</code>) o que roben la contraseña del correo de tu proveedor. Por eso también conviene:</p>
+<ul>
+<li>Confirmar <strong>por teléfono</strong>, a un número que ya tenías, cualquier cambio de cuenta bancaria.</li>
+<li>Activar la <strong>verificación en dos pasos</strong> en todas las cuentas de correo del negocio.</li>
+<li>Desconfiar de la urgencia: <em>&quot;hoy mismo&quot;</em>, <em>&quot;antes del cierre&quot;</em>, <em>&quot;no me puedo comunicar&quot;</em>.</li>
+</ul>
+<h2>¿Tu dominio ya lo tiene?</h2>
+<p>El <a href="/servicios/#express">Chequeo Digital Express</a> revisa estos tres registros, entre otras cosas, y te entrega los valores exactos que debes poner. Y si solo quieres saber si estás expuesto, el <a href="/servicios/#diagnostico">diagnóstico gratuito</a> incluye una revisión de tu correo.</p>
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"El correo falso que cambia la cuenta de pago, y cómo evitarlo con SPF, DKIM y DMARC\",\"description\":\"Uno de los fraudes más comunes contra pymes es un correo que parece de un proveedor y pide pagar a una cuenta nueva. Tres registros de tu dominio lo hacen mucho más difícil.\",\"datePublished\":\"2026-11-26\",\"inLanguage\":\"es-CO\",\"url\":\"https://vestasecurity.date/blog/correo-falso-cuenta-de-pago/\",\"author\":{\"@type\":\"Person\",\"name\":\"Nebula\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Vesta Security\"}}"}}],["$","article",null,{"children":[["$","header",null,{"className":"border-b border-night-600","children":["$","div",null,{"className":"sx-wrap max-w-[50rem] pb-12 pt-12 md:pb-16 md:pt-16","children":[["$","$Le",null,{"href":"/blog/","className":"sx-arrow text-sm","children":[["$","$Lf",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"className":"size-4","aria-hidden":"true"}]," ","Blog"]}],["$","h1",null,{"className":"mt-7 text-[clamp(2rem,1.3rem+2.8vw,3.4rem)] font-medium leading-[1.04] tracking-[-0.04em]","children":"El correo falso que cambia la cuenta de pago, y cómo evitarlo con SPF, DKIM y DMARC"}],["$","p",null,{"className":"sx-lead mt-6","children":"Uno de los fraudes más comunes contra pymes es un correo que parece de un proveedor y pide pagar a una cuenta nueva. Tres registros de tu dominio lo hacen mucho más difícil."}],["$","p",null,{"className":"sx-mono mt-7 text-[0.82rem] text-dim","children":["por ","Nebula"," · ",["$","time",null,{"dateTime":"2026-11-26","children":"26 de noviembre de 2026"}]," · ",2," min de lectura"]}]]}]}],["$","div",null,{"className":"sx-wrap max-w-[50rem] py-12 md:py-16","children":[["$","div",null,{"className":"sx-prose","dangerouslySetInnerHTML":{"__html":"$10"}}],"$L11","$L12"]}]]}]],null,"$L13"]}],"p":"$@14","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"correo-falso-cuenta-de-pago","s":[]},"h":65632,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"blog","h":131136,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(security)","h":131104,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"El correo falso que cambia la cuenta de pago, y cómo evitarlo con SPF, DKIM y DMARC · Vesta Security"}],["$","meta","1",{"name":"description","content":"Uno de los fraudes más comunes contra pymes es un correo que parece de un proveedor y pide pagar a una cuenta nueva. Tres registros de tu dominio lo hacen mucho más difícil."}],["$","meta","2",{"name":"application-name","content":"Vesta Security"}],["$","meta","3",{"name":"author","content":"FORBIDDEN S.A.S."}],["$","link","4",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","5",{"rel":"canonical","href":"https://vestasecurity.date/blog/correo-falso-cuenta-de-pago/"}],["$","meta","6",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","7",{"property":"og:title","content":"El correo falso que cambia la cuenta de pago, y cómo evitarlo con SPF, DKIM y DMARC · Vesta Security"}],["$","meta","8",{"property":"og:description","content":"Uno de los fraudes más comunes contra pymes es un correo que parece de un proveedor y pide pagar a una cuenta nueva. Tres registros de tu dominio lo hacen mucho más difícil."}],["$","meta","9",{"property":"og:url","content":"https://vestasecurity.date/blog/correo-falso-cuenta-de-pago/"}],["$","meta","10",{"property":"og:site_name","content":"Vesta Security"}],["$","meta","11",{"property":"og:locale","content":"es_CO"}],["$","meta","12",{"property":"og:image","content":"https://vestasecurity.date/og-servicios.png?v=2"}],["$","meta","13",{"property":"og:image:width","content":"1200"}],["$","meta","14",{"property":"og:image:height","content":"630"}],["$","meta","15",{"property":"og:image:alt","content":"El correo falso que cambia la cuenta de pago, y cómo evitarlo con SPF, DKIM y DMARC · Vesta Security"}],["$","meta","16",{"property":"og:type","content":"article"}],["$","meta","17",{"property":"article:published_time","content":"2026-11-26"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"El correo falso que cambia la cuenta de pago, y cómo evitarlo con SPF, DKIM y DMARC · Vesta Security"}],["$","meta","20",{"name":"twitter:description","content":"Uno de los fraudes más comunes contra pymes es un correo que parece de un proveedor y pide pagar a una cuenta nueva. Tres registros de tu dominio lo hacen mucho más difícil."}],["$","meta","21",{"name":"twitter:image","content":"https://vestasecurity.date/og-servicios.png?v=2"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?v=3","sizes":"any"}],["$","link","23",{"rel":"icon","href":"/icon.svg?v=3","type":"image/svg+xml"}],["$","link","24",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png?v=3"}],["$","$L1a","25",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$9"}},"a":"$@1c","u":"$@1d","b":"jDYiUzBKBkSFjBUAvPEar"}
+1e:I[97367,["$4"],"OutletBoundary"]
+11:["$","aside",null,{"className":"sx-glass mt-16 p-8","children":[["$","p",null,{"className":"text-[1.35rem] font-medium tracking-[-0.02em]","children":["¿Quieres saber cómo está ",["$","span",null,{"className":"sx-em","children":"tu negocio?"}]]}],["$","p",null,{"className":"mt-2 text-mist","children":"El diagnóstico es gratuito: 30 minutos y una revisión de lo que se ve desde internet."}],["$","a",null,{"href":"https://wa.me/573246167956?text=Hola%2C%20quiero%20agendar%20el%20diagn%C3%B3stico%20gratuito%20de%20seguridad%20para%20mi%20negocio.","target":"_blank","rel":"noopener noreferrer","className":"sx-btn sx-btn-primary mt-6","children":["Agendar por WhatsApp ",["$","$Lf",null,{"icon":{"name":"arrow-right","size":24,"node":[["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"m12 5 7 7-7 7","key":"xquz4c"}]]},"className":"size-4","aria-hidden":"true"}]]}]]}]
+12:["$","nav",null,{"aria-label":"Otros artículos","className":"mt-16","children":[["$","p",null,{"className":"sx-label","children":"Sigue leyendo"}],["$","ul",null,{"className":"mt-5 grid gap-6 sm:grid-cols-2","children":[["$","li","nebula-pdf-1-0-1",{"className":"border-t border-night-500 pt-4","children":["$","$Le",null,{"href":"/blog/nebula-pdf-1-0-1/","className":"text-[1.1rem] font-medium leading-snug tracking-[-0.02em] hover:text-violet-200","children":"Nebula PDF 1.0.1, la primera versión firmada"}]}],["$","li","traducir-libros-de-pentesting",{"className":"border-t border-night-500 pt-4","children":["$","$Le",null,{"href":"/blog/traducir-libros-de-pentesting/","className":"text-[1.1rem] font-medium leading-snug tracking-[-0.02em] hover:text-violet-200","children":"Cómo traducir un libro de pentesting sin romper los comandos"}]}]]}]]}]
+13:["$","$L1e",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+1d:true
+9:300
+1f:null
+9:C
+1c:0
+b:"$undefined"
+7:"$undefined"
+1b:"$undefined"
+14:"$undefined"
