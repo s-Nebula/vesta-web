@@ -84,9 +84,6 @@ export default function Page() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 size-[42rem] rounded-full bg-violet-600/10 blur-3xl" />
         <div className="sx-wrap relative grid gap-14 pb-16 pt-16 md:pt-24 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <p className="sx-chip">
-              <span className="size-1.5 rounded-full bg-violet-400" /> Santa Marta · Remoto en toda Colombia
-            </p>
             <h1 className="sx-display mt-7">
               Encuentro las fallas de tu negocio <span className="sx-em">antes que un delincuente.</span>
             </h1>
