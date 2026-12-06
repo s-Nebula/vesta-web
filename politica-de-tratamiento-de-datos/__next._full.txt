@@ -1,0 +1,196 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/1tgh6wy-ssdcn.js"
+3:I[93886,["$2"],"TEMA_SCRIPT"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:"/_next/static/chunks/0vf16_faia5-9.js"
+7:I[22016,["$2","$6"],""]
+9:I[95290,["$2","$6"],"SecurityHeader"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+17:"$Sreact.suspense"
+19:I[68027,["$2"],"default",1]
+:HL["/_next/static/chunks/3qtv70xbkcj7z.css","style"]
+:HC["/",""]
+f:X
+10:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L11","p":false,"v":null}}]]
+d:[["children",{"s":"politica-de-tratamiento-de-datos","h":512,"d":{"r":"$Le","p":false,"v":"$f"},"c":"$Q10"}]]
+8:[["children",{"s":"(security)","h":512,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/0vf16_faia5-9.js","async":true,"nonce":"$undefined"}]],["$","div",null,{"lang":"es","className":"sx relative min-h-dvh","children":[["$","div",null,{"aria-hidden":"true","className":"nebula pointer-events-none fixed inset-0 z-0 overflow-hidden","children":[["$","div",null,{"className":"nebula-gas absolute inset-[-15%]"}],["$","div",null,{"className":"nebula-stars absolute inset-0"}],["$","div",null,{"className":"nebula-stars nebula-stars-2 absolute inset-0"}]]}],["$","$L9",null,{}],["$","main",null,{"id":"contenido","className":"relative z-10","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"sx relative min-h-dvh","children":[["$","div",null,{"aria-hidden":"true","className":"nebula pointer-events-none fixed inset-0 z-0 overflow-hidden","children":[["$","div",null,{"className":"nebula-gas absolute inset-[-15%]"}],["$","div",null,{"className":"nebula-stars absolute inset-0"}],["$","div",null,{"className":"nebula-stars nebula-stars-2 absolute inset-0"}]]}],["$","div",null,{"className":"sx-wrap relative z-10 py-16 md:py-28","children":[["$","$L7",null,{"href":"/","aria-label":"Vesta Security","children":["$","span",null,{"className":"inline-flex items-baseline gap-[0.32em] font-[family-name:var(--font-grotesk)] leading-none text-[2rem] ","children":[["$","span",null,{"className":"font-bold tracking-[-0.035em] text-haze","children":"VESTA"}],["$","span",null,{"className":"font-normal tracking-[-0.02em] text-violet-300","children":"Security"}]]}]}],["$","p",null,{"className":"sx-mono mt-16 text-[0.8rem] text-dim","children":"HTTP 404"}],["$","div",null,{"className":"mt-6 grid gap-16 md:grid-cols-2","children":["$La","$Lb"]}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],"$Lc"]}]]}],"p":false,"v":null},"c":"$Qd"}]]
+0:{"P":null,"c":["","politica-de-tratamiento-de-datos",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3qtv70xbkcj7z.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/1tgh6wy-ssdcn.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"es","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}]}],["$","body",null,{"className":"min-h-dvh","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"sx relative min-h-dvh","children":[["$","div",null,{"aria-hidden":"true","className":"nebula pointer-events-none fixed inset-0 z-0 overflow-hidden","children":[["$","div",null,{"className":"nebula-gas absolute inset-[-15%]"}],["$","div",null,{"className":"nebula-stars absolute inset-0"}],["$","div",null,{"className":"nebula-stars nebula-stars-2 absolute inset-0"}]]}],["$","div",null,{"className":"sx-wrap relative z-10 py-16 md:py-28","children":[["$","$L7",null,{"href":"/","aria-label":"Vesta Security","children":["$","span",null,{"className":"inline-flex items-baseline gap-[0.32em] font-[family-name:var(--font-grotesk)] leading-none text-[2rem] ","children":[["$","span",null,{"className":"font-bold tracking-[-0.035em] text-haze","children":"VESTA"}],["$","span",null,{"className":"font-normal tracking-[-0.02em] text-violet-300","children":"Security"}]]}]}],["$","p",null,{"className":"sx-mono mt-16 text-[0.8rem] text-dim","children":"HTTP 404"}],["$","div",null,{"className":"mt-6 grid gap-16 md:grid-cols-2","children":[["$","section",null,{"lang":"es","children":[["$","h1",null,{"className":"sx-h2","children":["Esta página no existe ",["$","span",null,{"className":"sx-em","children":"o cambió de lugar."}]]}],["$","div",null,{"className":"mt-8 flex flex-wrap gap-3","children":[["$","$L7",null,{"href":"/","className":"sx-btn sx-btn-primary","children":"Volver al inicio"}],["$","$L7",null,{"href":"/aplicaciones/","className":"sx-btn sx-btn-ghost","children":"Aplicaciones"}]]}]]}],["$","section",null,{"lang":"en","children":[["$","h2",null,{"className":"sx-h2","children":["This page does not exist ",["$","span",null,{"className":"sx-em","children":"or has moved."}]]}],["$","div",null,{"className":"mt-8 flex flex-wrap gap-3","children":["$","$L7",null,{"href":"/en/","className":"sx-btn sx-btn-ghost","children":"Vesta in English"}]}]]}]]}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":"$L18"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$19",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3qtv70xbkcj7z.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"drA5Y3zuf9k7gKg1gMrkh"}
+a:["$","section",null,{"lang":"es","children":[["$","h1",null,{"className":"sx-h2","children":["Esta página no existe ",["$","span",null,{"className":"sx-em","children":"o cambió de lugar."}]]}],["$","div",null,{"className":"mt-8 flex flex-wrap gap-3","children":[["$","$L7",null,{"href":"/","className":"sx-btn sx-btn-primary","children":"Volver al inicio"}],["$","$L7",null,{"href":"/aplicaciones/","className":"sx-btn sx-btn-ghost","children":"Aplicaciones"}]]}]]}]
+b:["$","section",null,{"lang":"en","children":[["$","h2",null,{"className":"sx-h2","children":["This page does not exist ",["$","span",null,{"className":"sx-em","children":"or has moved."}]]}],["$","div",null,{"className":"mt-8 flex flex-wrap gap-3","children":["$","$L7",null,{"href":"/en/","className":"sx-btn sx-btn-ghost","children":"Vesta in English"}]}]]}]
+c:["$","div",null,{"className":"relative z-10","children":["$","footer",null,{"data-site-footer":true,"className":"sx border-t border-night-600 bg-night-950","children":[["$","div",null,{"className":"sx-wrap grid gap-12 py-16 md:grid-cols-12 md:py-20","children":[["$","div",null,{"className":"md:col-span-4","children":[["$","span",null,{"className":"inline-flex items-baseline gap-[0.32em] font-[family-name:var(--font-grotesk)] leading-none text-[2rem] ","children":[["$","span",null,{"className":"font-bold tracking-[-0.035em] text-haze","children":"VESTA"}],["$","span",null,{"className":"font-normal tracking-[-0.02em] text-violet-300","children":"Security"}]]}],["$","p",null,{"className":"mt-5 max-w-xs text-[0.92rem] leading-relaxed text-mist","children":["Auditorías de seguridad y pruebas de penetración para pequeños negocios. Un proyecto de ","Nebula",", operado por"," ","FORBIDDEN S.A.S."," desde Santa Marta, Colombia."]}]]}],["$","nav",null,{"aria-label":"Navegación del pie","className":"grid gap-10 sm:grid-cols-3 md:col-span-8","children":[["$","div",null,{"children":[["$","h2",null,{"className":"sx-label","children":"Sitio"}],["$","ul",null,{"className":"mt-5 space-y-2.5","children":[["$","li","/",{"children":["$","$L7",null,{"className":"text-[0.92rem] text-mist hover:text-haze","href":"/","children":"Inicio"}]}],["$","li","/servicios/",{"children":["$","$L7",null,{"className":"text-[0.92rem] text-mist hover:text-haze","href":"/servicios/","children":"Servicios y precios"}]}],["$","li","/aplicaciones/",{"children":["$","$L7",null,{"className":"text-[0.92rem] text-mist hover:text-haze","href":"/aplicaciones/","children":"Aplicaciones"}]}],["$","li","/blog/",{"children":["$","$L7",null,{"className":"text-[0.92rem] text-mist hover:text-haze","href":"/blog/","children":"Blog"}]}],["$","li","/#contacto",{"children":["$","$L7",null,{"className":"text-[0.92rem] text-mist hover:text-haze","href":"/#contacto","children":"Contacto"}]}]]}]]}],["$","div",null,{"children":[["$","h2",null,{"className":"sx-label","children":"Aplicaciones"}],["$","ul",null,{"className":"mt-5 space-y-2.5","children":[["$","li","vesta",{"children":["$","$L7",null,{"className":"text-[0.92rem] text-mist hover:text-haze","href":"/control-parental/","children":["Vesta"," ",["$","span",null,{"className":"text-dim","children":["· ","Control parental"]}]]}]}],["$","li","financial",{"children":["$","$L7",null,{"className":"text-[0.92rem] text-mist hover:text-haze","href":"/aplicaciones/financial-security/","children":["Financial Security"," ",["$","span",null,{"className":"text-dim","children":["· ","Créditos y cobranza"]}]]}]}],["$","li","nebula-pdf",{"children":["$","$L7",null,{"className":"text-[0.92rem] text-mist hover:text-haze","href":"/aplicaciones/nebula-pdf/","children":["Nebula PDF"," ",["$","span",null,{"className":"text-dim","children":["· ","Traductor de PDF"]}]]}]}]]}],["$","h2",null,{"className":"sx-label mt-9","children":"Encuéntrame"}],["$","ul",null,{"className":"mt-5 space-y-2.5","children":[["$","li",null,{"children":["$","a",null,{"className":"text-[0.92rem] text-mist hover:text-haze","href":"https://github.com/s-Nebula","target":"_blank","rel":"noopener noreferrer","children":"GitHub"}]}],["$","li",null,{"children":["$","a",null,{"className":"text-[0.92rem] text-mist hover:text-haze","href":"https://www.tiktok.com/@nebulagnu","target":"_blank","rel":"noopener noreferrer","children":["TikTok ","@nebulagnu"]}]}]]}]]}],["$","div",null,{"children":[["$","h2",null,{"className":"sx-label","children":"Contacto"}],["$","address",null,{"className":"mt-5 space-y-2.5 text-[0.92rem] not-italic","children":[["$","p",null,{"className":"font-semibold text-haze","children":"FORBIDDEN S.A.S."}],["$","p",null,{"className":"text-mist","children":["NIT ","901653270-2"]}],["$","p",null,{"className":"text-mist","children":"Santa Marta, Magdalena, Colombia"}],["$","p",null,{"children":["$","a",null,{"className":"sx-link","href":"mailto:nebulagnu@proton.me","children":"nebulagnu@proton.me"}]}],["$","p",null,{"children":["$","a",null,{"className":"sx-link","href":"https://wa.me/573246167956?text=Hola%2C%20quiero%20agendar%20el%20diagn%C3%B3stico%20gratuito%20de%20seguridad%20para%20mi%20negocio.","target":"_blank","rel":"noopener noreferrer","children":["WhatsApp ","+57 324 616 7956"]}]}]]}]]}]]}]]}],["$","div",null,{"className":"border-t border-night-600","children":"$L1a"}]]}]}]
+e:["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+1b:T2a5d,  <p class="fecha">Vigente desde el 6 de diciembre de 2026 · Versión 1</p>
+
+  <div class="resumen">
+    <b>En pocas palabras</b>
+    <ul>
+      <li>FORBIDDEN S.A.S. (marca <b>Vesta Security</b>) presta servicios de auditoría de seguridad y pruebas de penetración. Para eso trata datos personales de dos grupos: quienes nos contactan o contratan, y las personas cuya información aparece en los sistemas que auditamos por encargo de un cliente.</li>
+      <li>Los datos a los que accedemos durante una auditoría <b>son del cliente</b>. Actuamos como <b>encargados</b>: solo los usamos para hacer la prueba y el informe, con autorización firmada, y los destruimos al cerrar el servicio.</li>
+      <li>No vendemos datos, no los compartimos con terceros ajenos al servicio y los guardamos cifrados.</li>
+      <li>Usted puede conocer, actualizar, rectificar o suprimir sus datos, y revocar su autorización, escribiendo a <a href="mailto:nebulagnu@proton.me">nebulagnu@proton.me</a>.</li>
+    </ul>
+  </div>
+
+  <h2 id="indice">Contenido</h2>
+  <ol class="indice">
+    <li><a href="#responsable">Quién es el responsable</a></li>
+    <li><a href="#alcance">A quién aplica y qué papel cumplimos</a></li>
+    <li><a href="#datos">Qué datos tratamos</a></li>
+    <li><a href="#finalidades">Para qué los usamos</a></li>
+    <li><a href="#auditorias">Datos durante las auditorías</a></li>
+    <li><a href="#sensibles">Datos sensibles y de menores</a></li>
+    <li><a href="#derechos">Sus derechos como titular</a></li>
+    <li><a href="#procedimiento">Cómo ejercer sus derechos (consultas y reclamos)</a></li>
+    <li><a href="#seguridad">Cómo protegemos los datos</a></li>
+    <li><a href="#proveedores">Proveedores y transferencias</a></li>
+    <li><a href="#conservacion">Cuánto tiempo los guardamos</a></li>
+    <li><a href="#web">Esta página web y las cookies</a></li>
+    <li><a href="#autoridad">Autoridad de control</a></li>
+    <li><a href="#cambios">Cambios a esta política</a></li>
+  </ol>
+
+  <h2 id="responsable">1. Quién es el responsable</h2>
+  <dl class="ficha">
+    <dt>Razón social</dt><dd>FORBIDDEN S.A.S.</dd>
+    <dt>Marca</dt><dd>Vesta Security</dd>
+    <dt>NIT</dt><dd>901.653.270-2</dd>
+    <dt>Dirección</dt><dd>Carrera 28 # 12-50, Santa Marta, Magdalena, Colombia</dd>
+    <dt>Correo electrónico</dt><dd><a href="mailto:nebulagnu@proton.me">nebulagnu@proton.me</a></dd>
+    <dt>Teléfono y WhatsApp</dt><dd><a href="https://wa.me/573246167956">+57 324 616 7956</a></dd>
+    <dt>Sitio web</dt><dd><a href="https://vestasecurity.date">vestasecurity.date</a></dd>
+  </dl>
+  <p>Esta política cumple la Ley 1273 de 2009, la Ley 1581 de 2012, el Decreto 1377 de 2013 (compilado en el
+    Decreto 1074 de 2015) y las demás normas colombianas sobre protección de datos personales. El correo y el
+    WhatsApp de arriba son también el canal para atender consultas y reclamos.</p>
+
+  <h2 id="alcance">2. A quién aplica y qué papel cumplimos</h2>
+  <p>Esta política aplica a los datos personales que trata FORBIDDEN S.A.S. en su actividad de auditoría de
+    seguridad. Cumplimos dos papeles distintos:</p>
+  <ul>
+    <li><b>Responsable.</b> De los datos de las personas que nos contactan, piden un diagnóstico, cotizan o
+      contratan: los solicitamos, decidimos para qué se usan y respondemos por ellos.</li>
+    <li><b>Encargado.</b> De los datos personales que haya en los sistemas que auditamos. Esos datos son del
+      cliente, que es su responsable. Nosotros solo los tratamos por su cuenta, dentro del alcance autorizado,
+      para ejecutar la prueba y entregar el informe. No los usamos para ninguna otra finalidad.</li>
+  </ul>
+
+  <h2 id="datos">3. Qué datos tratamos</h2>
+  <ul>
+    <li><b>De prospectos y clientes:</b> nombre, empresa, cargo, correo, teléfono, el contenido de sus mensajes
+      y los datos necesarios para la contratación y la facturación.</li>
+    <li><b>De la relación contractual:</b> alcance autorizado, contactos técnicos y de emergencia, credenciales
+      de prueba que el cliente nos entrega, y la bitácora de las pruebas.</li>
+    <li><b>Hallazgos de la auditoría:</b> pueden incluir, de forma mínima y solo como evidencia, datos
+      personales que aparezcan expuestos en los sistemas del cliente. Se toma la evidencia estrictamente
+      necesaria, tapando los datos que no hagan falta, y nunca se descargan bases completas.</li>
+    <li><b>Del sitio web:</b> datos técnicos básicos (dirección IP, tipo de navegador) que genera cualquier
+      visita, descritos en el punto 12.</li>
+  </ul>
+
+  <h2 id="finalidades">4. Para qué los usamos</h2>
+  <ul>
+    <li>Atender sus solicitudes, dar el diagnóstico gratuito y enviar propuestas.</li>
+    <li>Formalizar la contratación, ejecutar el servicio contratado y facturar.</li>
+    <li>Elaborar y entregar el informe, la carta de atestación y los documentos del servicio.</li>
+    <li>Cumplir obligaciones legales, contables y tributarias.</li>
+    <li>Comunicarnos con usted sobre el servicio y, solo si usted lo autoriza, enviarle información de otros
+      servicios.</li>
+  </ul>
+  <p>No tomamos decisiones automatizadas que le afecten, no hacemos perfilamiento con fines publicitarios y no
+    vendemos sus datos.</p>
+
+  <h2 id="auditorias">5. Datos durante las auditorías</h2>
+  <p>Toda prueba parte de una <b>autorización firmada</b> por quien puede otorgarla; sin ella no se ejecuta
+    ninguna prueba. Durante el servicio:</p>
+  <ul>
+    <li>Trabajamos solo dentro del alcance autorizado y por la ventana de tiempo acordada.</li>
+    <li>No realizamos pruebas de denegación de servicio ni modificamos o borramos datos reales.</li>
+    <li>Guardamos la información en una carpeta cifrada, con acceso restringido y registro de actividad.</li>
+    <li>Al cerrar el servicio, destruimos la evidencia y los datos de prueba (o se los entregamos al cliente
+      para que los borre) y lo dejamos constancia en el acta de cierre. Si por acuerdo se conserva alguna
+      evidencia, se guarda cifrada por el tiempo pactado y luego se destruye.</li>
+  </ul>
+
+  <h2 id="sensibles">6. Datos sensibles y de menores</h2>
+  <p>No solicitamos datos sensibles (salud, biometría, ideología, entre otros) ni datos de menores de edad para
+    prestar el servicio. Si durante una auditoría encontramos datos de ese tipo expuestos en los sistemas del
+    cliente, los tratamos con la reserva máxima, tomamos la evidencia mínima indispensable y los reportamos al
+    cliente como un hallazgo, sin divulgarlos.</p>
+
+  <h2 id="derechos">7. Sus derechos como titular</h2>
+  <p>Como titular de los datos, la ley le reconoce el derecho a:</p>
+  <ul>
+    <li>Conocer, actualizar y rectificar sus datos.</li>
+    <li>Solicitar prueba de la autorización que otorgó.</li>
+    <li>Ser informado sobre el uso que se da a sus datos.</li>
+    <li>Presentar quejas ante la Superintendencia de Industria y Comercio (SIC) por infracciones.</li>
+    <li>Revocar la autorización y solicitar la supresión de sus datos cuando no exista un deber legal o
+      contractual de conservarlos.</li>
+    <li>Acceder de forma gratuita a sus datos personales.</li>
+  </ul>
+
+  <h2 id="procedimiento">8. Cómo ejercer sus derechos (consultas y reclamos)</h2>
+  <p>Para ejercer cualquiera de estos derechos, escríbanos a <a href="mailto:nebulagnu@proton.me">nebulagnu@proton.me</a>
+    o por WhatsApp al <a href="https://wa.me/573246167956">+57 324 616 7956</a>, indicando su nombre, un medio de
+    contacto y la solicitud concreta.</p>
+  <ul>
+    <li><b>Consultas:</b> las atendemos en un máximo de <b>diez (10) días hábiles</b>. Si no es posible en ese
+      plazo, le avisamos y lo resolvemos dentro de los cinco (5) días hábiles siguientes.</li>
+    <li><b>Reclamos:</b> los resolvemos en un máximo de <b>quince (15) días hábiles</b> desde el día siguiente a
+      su recibo. Si no es posible, le informamos los motivos y la nueva fecha, que no superará ocho (8) días
+      hábiles más.</li>
+  </ul>
+  <p>Si su reclamo está incompleto, le pediremos que lo corrija dentro de los cinco (5) días siguientes.</p>
+
+  <h2 id="seguridad">9. Cómo protegemos los datos</h2>
+  <ul>
+    <li>Equipo de trabajo con disco cifrado y una carpeta de evidencias cifrada por cada cliente.</li>
+    <li>Acceso restringido según la necesidad, credenciales en un gestor de contraseñas y verificación en dos
+      pasos en las cuentas de trabajo.</li>
+    <li>Registro de actividad (bitácora) de cada prueba, con control de integridad.</li>
+    <li>Minimización: se trata solo la información necesaria y se tapan los datos que no hagan falta.</li>
+    <li>Destrucción de la información al cierre, según el punto 5.</li>
+  </ul>
+  <p>Ninguna medida es infalible; aplicamos las razonables y adecuadas al riesgo según las buenas prácticas del
+    sector.</p>
+
+  <h2 id="proveedores">10. Proveedores y transferencias</h2>
+  <p>Para operar usamos proveedores que pueden tratar datos por nuestra cuenta, como el alojamiento del sitio web,
+    el correo electrónico y la mensajería. Elegimos proveedores con medidas de seguridad adecuadas y les exigimos
+    usar los datos solo para prestarnos su servicio. No vendemos ni cedemos datos personales a terceros con fines
+    distintos a la prestación del servicio. Cuando un proveedor esté fuera de Colombia, nos aseguramos de que el
+    tratamiento cumpla las exigencias de la ley colombiana.</p>
+
+  <h2 id="conservacion">11. Cuánto tiempo los guardamos</h2>
+  <p>Conservamos los datos mientras exista la relación y durante los plazos que exijan las normas contables,
+    tributarias y de responsabilidad. La evidencia técnica de cada auditoría se destruye al cierre o en el plazo
+    pactado. Vencidos los plazos, los datos se eliminan o se anonimizan.</p>
+
+  <h2 id="web">12. Esta página web y las cookies</h2>
+  <p>El sitio <a href="https://vestasecurity.date">vestasecurity.date</a> usa solo cookies técnicas necesarias
+    para funcionar y mostrarse bien. No usamos cookies de publicidad ni de seguimiento de terceros. Una visita
+    genera datos técnicos básicos (dirección IP, tipo de navegador) que el proveedor de alojamiento registra para
+    seguridad y funcionamiento; no los usamos para identificarle.</p>
+
+  <h2 id="autoridad">13. Autoridad de control</h2>
+  <p>La autoridad colombiana de protección de datos es la <b>Superintendencia de Industria y Comercio (SIC)</b>.
+    Antes de acudir a ella, le agradecemos presentarnos su reclamo por los canales del punto 8, para resolverlo
+    directamente.</p>
+
+  <h2 id="cambios">14. Cambios a esta política</h2>
+  <p>Podemos actualizar esta política. Publicaremos la nueva versión en esta página con su fecha de vigencia. Los
+    cambios importantes se comunicarán por los medios de contacto habituales.</p>
+11:["$","$1","c",{"children":[["$","div",null,{"className":"sx-wrap max-w-[52rem] py-14 md:py-20","children":[["$","p",null,{"className":"sx-label","children":"Vesta Security"}],["$","h1",null,{"className":"mt-4 text-[clamp(2rem,1.4rem+2.4vw,3.2rem)] font-medium leading-[1.05] tracking-[-0.04em]","children":"Política de tratamiento de datos personales"}],["$","div",null,{"className":"sx-prose mt-6","dangerouslySetInnerHTML":{"__html":"$1b"}}]]}],null,"$L1c"]}]
+1d:I[87154,["$2","$6"],"Year"]
+1e:I[97367,["$2"],"OutletBoundary"]
+f:C
+1a:["$","div",null,{"className":"sx-wrap flex flex-col gap-3 py-6 text-xs text-dim sm:flex-row sm:items-center sm:justify-between","children":[["$","p",null,{"children":["© ",["$","$L1d",null,{"initial":2026}]," Vesta Security · ","FORBIDDEN S.A.S."," Todos los derechos reservados."]}],["$","nav",null,{"aria-label":"Legal","className":"flex flex-wrap gap-x-5 gap-y-1","children":[["$","$L7",null,{"className":"hover:text-haze","href":"/politica-de-tratamiento-de-datos/","children":"Política de datos"}],["$","$L7",null,{"className":"hover:text-haze","href":"/aviso-de-privacidad/","children":"Aviso de privacidad"}],["$","$L7",null,{"className":"hover:text-haze","href":"/politica-de-cookies/","children":"Cookies"}],["$","$L7",null,{"className":"hover:text-haze","href":"/terminos-del-servicio/","children":"Términos del servicio"}]]}],["$","p",null,{"children":"Matrícula mercantil 262746 · Cámara de Comercio de Santa Marta para el Magdalena"}]]}]
+1c:["$","$L1e",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@1f"}]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF"}]]
+20:I[27201,["$2"],"IconMark"]
+18:[["$","title","0",{"children":"Política de tratamiento de datos · Vesta Security"}],["$","meta","1",{"name":"description","content":"Cómo trata FORBIDDEN S.A.S. (Vesta Security) los datos personales: responsable, finalidades, derechos del titular, datos durante las auditorías, seguridad y conservación (Ley 1581 de 2012)."}],["$","meta","2",{"name":"application-name","content":"Vesta Security"}],["$","meta","3",{"name":"author","content":"FORBIDDEN S.A.S."}],["$","link","4",{"rel":"manifest","href":"/manifest.webmanifest","crossOrigin":"$undefined"}],["$","link","5",{"rel":"canonical","href":"https://vestasecurity.date/politica-de-tratamiento-de-datos/"}],["$","meta","6",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","7",{"property":"og:title","content":"Política de tratamiento de datos · Vesta Security"}],["$","meta","8",{"property":"og:description","content":"Cómo trata FORBIDDEN S.A.S. (Vesta Security) los datos personales: responsable, finalidades, derechos del titular, datos durante las auditorías, seguridad y conservación (Ley 1581 de 2012)."}],["$","meta","9",{"property":"og:url","content":"https://vestasecurity.date/politica-de-tratamiento-de-datos/"}],["$","meta","10",{"property":"og:site_name","content":"Vesta Security"}],["$","meta","11",{"property":"og:locale","content":"es_CO"}],["$","meta","12",{"property":"og:image","content":"https://vestasecurity.date/og-servicios.png?v=2"}],["$","meta","13",{"property":"og:image:width","content":"1200"}],["$","meta","14",{"property":"og:image:height","content":"630"}],["$","meta","15",{"property":"og:image:alt","content":"Política de tratamiento de datos · Vesta Security"}],["$","meta","16",{"property":"og:type","content":"website"}],["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","18",{"name":"twitter:title","content":"Política de tratamiento de datos · Vesta Security"}],["$","meta","19",{"name":"twitter:description","content":"Cómo trata FORBIDDEN S.A.S. (Vesta Security) los datos personales: responsable, finalidades, derechos del titular, datos durante las auditorías, seguridad y conservación (Ley 1581 de 2012)."}],["$","meta","20",{"name":"twitter:image","content":"https://vestasecurity.date/og-servicios.png?v=2"}],["$","link","21",{"rel":"icon","href":"/favicon.ico?v=3","sizes":"any"}],["$","link","22",{"rel":"icon","href":"/icon.svg?v=3","type":"image/svg+xml"}],["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png?v=3"}],["$","$L20","24",{}]]
+1f:null

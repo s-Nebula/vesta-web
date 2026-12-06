@@ -1,0 +1,139 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/1tgh6wy-ssdcn.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+e:"ViewportBoundary"
+f:I[97367,["$4"],"$e"]
+10:"MetadataBoundary"
+11:I[97367,["$4"],"$10"]
+12:"$Sreact.suspense"
+13:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+b:T1e73,  <p class="fecha">Vigente desde el 6 de diciembre de 2026 · Versión 1</p>
+
+  <div class="resumen">
+    <b>En pocas palabras</b>
+    <ul>
+      <li>Este sitio es de <b>FORBIDDEN S.A.S.</b> (marca Vesta Security) y presenta nuestros servicios de auditoría de seguridad. Su contenido es <b>informativo</b>: no es una oferta ni un contrato.</li>
+      <li>Los servicios se contratan aparte, con una propuesta y un <b>contrato o autorización firmada</b>. Lo pactado ahí manda sobre lo que diga la web.</li>
+      <li><b>No realizamos ninguna prueba de seguridad sin autorización escrita</b> de quien es dueño del sistema o está facultado para autorizarla (Ley 1273 de 2009).</li>
+      <li>Los informes y hallazgos son <b>confidenciales</b> y para uso del cliente. Nos rige la ley colombiana.</li>
+    </ul>
+  </div>
+
+  <h2 id="indice">Contenido</h2>
+  <ol class="indice">
+    <li><a href="#titular">Quién opera el sitio</a></li>
+    <li><a href="#objeto">Objeto y aceptación</a></li>
+    <li><a href="#contenido">Carácter del contenido y precios</a></li>
+    <li><a href="#contratacion">Cómo se contratan los servicios</a></li>
+    <li><a href="#autorizacion">Autorización y uso lícito</a></li>
+    <li><a href="#alcance">Alcance y límites del servicio</a></li>
+    <li><a href="#confidencialidad">Confidencialidad y datos</a></li>
+    <li><a href="#propiedad">Propiedad intelectual</a></li>
+    <li><a href="#responsabilidad">Responsabilidad</a></li>
+    <li><a href="#enlaces">Enlaces a terceros</a></li>
+    <li><a href="#ley">Ley aplicable y jurisdicción</a></li>
+    <li><a href="#cambios">Cambios y contacto</a></li>
+  </ol>
+
+  <h2 id="titular">1. Quién opera el sitio</h2>
+  <dl class="ficha">
+    <dt>Razón social</dt><dd>FORBIDDEN S.A.S.</dd>
+    <dt>Marca</dt><dd>Vesta Security</dd>
+    <dt>NIT</dt><dd>901.653.270-2</dd>
+    <dt>Dirección</dt><dd>Carrera 28 # 12-50, Santa Marta, Magdalena, Colombia</dd>
+    <dt>Correo electrónico</dt><dd><a href="mailto:nebulagnu@proton.me">nebulagnu@proton.me</a></dd>
+    <dt>Teléfono y WhatsApp</dt><dd><a href="https://wa.me/573246167956">+57 324 616 7956</a></dd>
+    <dt>Sitio web</dt><dd><a href="https://vestasecurity.date">vestasecurity.date</a></dd>
+  </dl>
+
+  <h2 id="objeto">2. Objeto y aceptación</h2>
+  <p>Estos términos regulan el uso del sitio <a href="https://vestasecurity.date">vestasecurity.date</a> y la
+    relación general con quienes consultan o contratan nuestros servicios de auditoría de seguridad y pruebas de
+    penetración. Al navegar por el sitio usted acepta estos términos; si no está de acuerdo, le pedimos no usarlo.
+    La prestación de cada servicio se rige, además, por la propuesta, el contrato y la autorización firmada
+    correspondientes.</p>
+
+  <h2 id="contenido">3. Carácter del contenido y precios</h2>
+  <p>La información del sitio (descripciones de servicios, metodologías, plazos y precios) tiene <b>fines
+    informativos y orientativos</b>. No constituye una oferta vinculante ni asesoría. Los precios publicados son
+    una referencia y pueden variar según el alcance real de cada caso; el valor, las condiciones y los entregables
+    definitivos se fijan en la propuesta aceptada por el cliente. En caso de diferencia, <b>prevalece lo pactado
+    por escrito</b> sobre lo publicado en la web.</p>
+
+  <h2 id="contratacion">4. Cómo se contratan los servicios</h2>
+  <p>El proceso habitual es: (1) contacto y diagnóstico inicial; (2) propuesta con alcance, precio y plazos;
+    (3) aceptación y <b>autorización firmada</b> de las pruebas; (4) pago según las condiciones acordadas;
+    (5) ejecución dentro del alcance y la ventana de tiempo pactados; (6) entrega del informe y de los documentos
+    del servicio; (7) cierre, con destrucción de la evidencia. Ningún servicio que implique pruebas sobre sistemas
+    comienza antes de contar con la autorización firmada.</p>
+
+  <h2 id="autorizacion">5. Autorización y uso lícito</h2>
+  <p>Las pruebas de seguridad solo se realizan <b>con autorización escrita</b> de quien es titular del sistema o
+    está legalmente facultado para otorgarla. Al contratarnos, el cliente declara y garantiza que tiene esa
+    facultad sobre los activos incluidos en el alcance. Trabajamos conforme a la <b>Ley 1273 de 2009</b> (delitos
+    informáticos) y a las demás normas aplicables en Colombia. Usted se compromete a usar el sitio y la
+    información que le entreguemos de forma lícita y a no emplearlos para acceder a sistemas sin autorización ni
+    para ninguna otra actividad ilegal.</p>
+
+  <h2 id="alcance">6. Alcance y límites del servicio</h2>
+  <ul>
+    <li>Una auditoría o prueba de penetración refleja <b>lo encontrado dentro del alcance y el tiempo acordados</b>;
+      no garantiza que no existan otras fallas.</li>
+    <li>Entregamos hallazgos y recomendaciones; aplicarlas y mantener la seguridad en el tiempo es responsabilidad
+      del cliente.</li>
+    <li>Salvo pacto expreso, no hacemos pruebas de denegación de servicio ni de ingeniería social, y no
+      modificamos ni borramos datos reales.</li>
+    <li>Las vulnerabilidades se demuestran solo lo necesario para evidenciar su impacto, sin afectar la operación.</li>
+  </ul>
+
+  <h2 id="confidencialidad">7. Confidencialidad y datos</h2>
+  <p>Los informes, hallazgos y la información del cliente a la que accedemos son <b>confidenciales</b> y se usan
+    solo para prestar el servicio. El tratamiento de datos personales se rige por nuestra
+    <a href="/politica-de-tratamiento-de-datos/">política de tratamiento de datos</a>. La evidencia técnica se
+    guarda cifrada y se destruye al cierre del servicio.</p>
+
+  <h2 id="propiedad">8. Propiedad intelectual</h2>
+  <p>La marca Vesta Security, el nombre, el logotipo, el diseño y los contenidos del sitio, así como nuestra
+    metodología y herramientas, pertenecen a FORBIDDEN S.A.S. o a sus titulares y están protegidos por la ley. No
+    puede copiarlos ni reutilizarlos sin autorización. Los informes que entregamos al cliente son para su uso
+    interno; el know-how y las herramientas empleadas para producirlos siguen siendo nuestros.</p>
+
+  <h2 id="responsabilidad">9. Responsabilidad</h2>
+  <p>El sitio se ofrece «tal cual», procurando que su información sea correcta y esté al día, sin garantizar que
+    esté libre de errores o siempre disponible. En la medida que permita la ley, FORBIDDEN S.A.S. no responde por
+    el uso que se dé a la información del sitio, por interrupciones temporales del servicio web, ni por daños
+    derivados del mal uso de la información o de no aplicar las recomendaciones entregadas. La responsabilidad por
+    los servicios contratados se rige por lo pactado en el contrato correspondiente y por la ley colombiana.</p>
+
+  <h2 id="enlaces">10. Enlaces a terceros</h2>
+  <p>El sitio puede enlazar a páginas de terceros (por ejemplo, GitHub o redes sociales). No controlamos esos
+    sitios ni respondemos por su contenido o sus prácticas de privacidad; al visitarlos, aplican sus propios
+    términos.</p>
+
+  <h2 id="ley">11. Ley aplicable y jurisdicción</h2>
+  <p>Estos términos y la relación con nuestros clientes se rigen por las leyes de la <b>República de Colombia</b>.
+    Cualquier controversia se tramitará ante los jueces competentes de <b>Santa Marta, Magdalena</b>, sin
+    perjuicio de las normas de protección al consumidor que resulten aplicables.</p>
+
+  <h2 id="cambios">12. Cambios y contacto</h2>
+  <p>Podemos actualizar estos términos; publicaremos la nueva versión en esta página con su fecha de vigencia. Para
+    cualquier duda escríbanos a <a href="mailto:nebulagnu@proton.me">nebulagnu@proton.me</a> o por WhatsApp al
+    <a href="https://wa.me/573246167956">+57 324 616 7956</a>.</p>
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"sx-wrap max-w-[52rem] py-14 md:py-20","children":[["$","p",null,{"className":"sx-label","children":"Vesta Security"}],["$","h1",null,{"className":"mt-4 text-[clamp(2rem,1.4rem+2.4vw,3.2rem)] font-medium leading-[1.05] tracking-[-0.04em]","children":"Términos del servicio"}],["$","div",null,{"className":"sx-prose mt-6","dangerouslySetInnerHTML":{"__html":"$b"}}]]}],null,"$Lc"]}],"p":"$@d","v":null,"s":"$9"}}]]
+2:[["children",{"s":"terminos-del-servicio","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(security)","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$Lf",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF"}]]}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Términos del servicio · Vesta Security"}],["$","meta","1",{"name":"description","content":"Términos de uso del sitio y de la relación con FORBIDDEN S.A.S. (Vesta Security): carácter del contenido, cómo se contratan los servicios, autorización de las pruebas (Ley 1273), confidencialidad y ley aplicable."}],["$","meta","2",{"name":"application-name","content":"Vesta Security"}],["$","meta","3",{"name":"author","content":"FORBIDDEN S.A.S."}],["$","link","4",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","5",{"rel":"canonical","href":"https://vestasecurity.date/terminos-del-servicio/"}],["$","meta","6",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","7",{"property":"og:title","content":"Términos del servicio · Vesta Security"}],["$","meta","8",{"property":"og:description","content":"Términos de uso del sitio y de la relación con FORBIDDEN S.A.S. (Vesta Security): carácter del contenido, cómo se contratan los servicios, autorización de las pruebas (Ley 1273), confidencialidad y ley aplicable."}],["$","meta","9",{"property":"og:url","content":"https://vestasecurity.date/terminos-del-servicio/"}],["$","meta","10",{"property":"og:site_name","content":"Vesta Security"}],["$","meta","11",{"property":"og:locale","content":"es_CO"}],["$","meta","12",{"property":"og:image","content":"https://vestasecurity.date/og-servicios.png?v=2"}],["$","meta","13",{"property":"og:image:width","content":"1200"}],["$","meta","14",{"property":"og:image:height","content":"630"}],["$","meta","15",{"property":"og:image:alt","content":"Términos del servicio · Vesta Security"}],["$","meta","16",{"property":"og:type","content":"website"}],["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","18",{"name":"twitter:title","content":"Términos del servicio · Vesta Security"}],["$","meta","19",{"name":"twitter:description","content":"Términos de uso del sitio y de la relación con FORBIDDEN S.A.S. (Vesta Security): carácter del contenido, cómo se contratan los servicios, autorización de las pruebas (Ley 1273), confidencialidad y ley aplicable."}],["$","meta","20",{"name":"twitter:image","content":"https://vestasecurity.date/og-servicios.png?v=2"}],["$","link","21",{"rel":"icon","href":"/favicon.ico?v=3","sizes":"any"}],["$","link","22",{"rel":"icon","href":"/icon.svg?v=3","type":"image/svg+xml"}],["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png?v=3"}],["$","$L13","24",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":null,"s":"$9"}},"a":"$@15","u":"$@16","b":"drA5Y3zuf9k7gKg1gMrkh"}
+17:I[97367,["$4"],"OutletBoundary"]
+c:["$","$L17",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]
+16:true
+9:300
+18:null
+9:C
+15:0
+7:"$undefined"
+14:"$undefined"
+d:"$undefined"
