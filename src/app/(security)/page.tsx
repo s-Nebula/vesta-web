@@ -44,6 +44,16 @@ const ribbon = [
   "Revisión de código",
 ];
 
+/** Estándares y metodologías internacionales en los que se apoya cada servicio. */
+const estandares = [
+  ["PTES · NIST SP 800-115", "La estructura de todo pentest: preparación, reconocimiento, explotación e informe."],
+  ["OWASP WSTG · ASVS · API Top 10", "La lista de chequeo para páginas web, tiendas en línea y APIs."],
+  ["OWASP MASVS · MASTG", "Qué verificar y cómo probarlo en aplicaciones móviles."],
+  ["CIS Controls v8", "Controles mínimos para redes y oficinas: Red Segura y Oficina Protegida."],
+  ["CVSS 3.1 (FIRST)", "Cómo califico la gravedad de cada hallazgo, igual en todos los informes."],
+  ["CWE (MITRE)", "Clasificación estándar del tipo de falla, para que tu técnico la ubique rápido."],
+];
+
 /** Un hallazgo de ejemplo, con el formato real de los informes. */
 function FindingCard() {
   return (
@@ -207,6 +217,37 @@ export default function Page() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Metodología y estándares */}
+      <section className="border-t border-night-600 py-20 md:py-28">
+        <div className="sx-wrap">
+          <Head
+            label="Metodología y estándares"
+            title={
+              <>
+                Trabajo con <span className="sx-em">estándares reconocidos.</span>
+              </>
+            }
+            lead="No improviso: cada servicio sigue metodologías internacionales y cumple la ley colombiana. Son marcos de trabajo, no una certificación ISO."
+          />
+          <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {estandares.map(([name, desc]) => (
+              <li key={name} className="sx-panel flex flex-col p-6 md:p-7">
+                <h3 className="sx-mono text-[0.95rem] font-semibold tracking-tight text-violet-200">{name}</h3>
+                <p className="mt-3 leading-relaxed text-mist">{desc}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-[0.92rem] text-mist">
+            Además cumplo la <b>Ley 1273 de 2009</b> (ninguna prueba sin autorización firmada) y la{" "}
+            <b>Ley 1581 de 2012</b> sobre protección de datos. Mira la{" "}
+            <Link href="/politica-de-tratamiento-de-datos/" className="sx-link">
+              política de tratamiento de datos
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
