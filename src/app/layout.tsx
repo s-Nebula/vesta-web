@@ -9,10 +9,12 @@ import { TEMA_SCRIPT } from "@/components/layout/TemaBoton";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} · Ciberseguridad para pequeños negocios`, template: `%s · ${site.name}` },
+  // El título por defecto y applicationName son la marca de la consultoría (sitio principal).
+  // La plantilla sigue usando site.name ("Vesta Security") para las páginas de la app parental.
+  title: { default: "Nebula Auditor · Ciberseguridad para pequeños negocios", template: `%s · ${site.name}` },
   description:
     "Auditorías de seguridad y pruebas de penetración para pequeños negocios en Santa Marta y toda Colombia. También, Vesta: protección digital familiar para Android.",
-  applicationName: site.name,
+  applicationName: "Nebula Auditor",
   authors: [{ name: "FORBIDDEN S.A.S." }],
   formatDetection: { telephone: false, email: false, address: false },
   icons: {

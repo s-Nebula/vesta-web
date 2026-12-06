@@ -1,5 +1,5 @@
 /**
- * Aplicaciones de Vesta Security. Cada una conserva su color de acento y su
+ * Aplicaciones de FORBIDDEN S.A.S. Cada una conserva su color de acento y su
  * logo; el marco (cabecera y pie) es el de la empresa.
  */
 export type AppInfo = {

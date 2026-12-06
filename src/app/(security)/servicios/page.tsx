@@ -150,7 +150,7 @@ export default function Page() {
               <div className="mt-6">
                 <Price value={plan.price} per="mes" />
               </div>
-              <a href={waLink(`Hola, me interesa el ${plan.name} de Vesta Security.`)} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-ghost mt-7">
+              <a href={waLink(`Hola, me interesa el ${plan.name} de Nebula Auditor.`)} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-ghost mt-7">
                 Preguntar por el plan <ArrowRight aria-hidden="true" className="size-4" />
               </a>
             </div>

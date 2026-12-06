@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* Modo oscuro de Vesta Security: lo activa el botón de la cabecera (TemaBoton), que pone
-   data-tema="oscuro" en <html>. Solo afecta al marco y a las páginas de Vesta Security
+/* Modo oscuro de Nebula Auditor: lo activa el botón de la cabecera (TemaBoton), que pone
+   data-tema="oscuro" en <html>. Solo afecta al marco y a las páginas de Nebula Auditor
    (.sx); el contenido de Control parental sigue claro. `dark:` sigue esa misma regla. */
 @custom-variant dark (&:where(html[data-tema="oscuro"] .sx, html[data-tema="oscuro"] .sx *));
 
@@ -41,7 +41,7 @@
   --color-warn: #8a5a14;
   --color-error: #a2434f;
 
-  /* Vesta Security (empresa): blanco + lila, texto grafito. Ver docs/IDENTIDAD.md §5.
+  /* Nebula Auditor (empresa): blanco + lila, texto grafito. Ver docs/IDENTIDAD.md §5.
      Los nombres vienen del tema oscuro anterior: «night» son ahora los fondos claros
      (900 = fondo de página, 950 = bandas lavanda) y «haze» el texto oscuro. */
   --color-night-950: #f3f0fc;
@@ -414,7 +414,7 @@
     color: var(--color-muted);
   }
 
-  /* ───────── Vesta Security (tema oscuro de la empresa) ───────── */
+  /* ───────── Nebula Auditor (tema oscuro de la empresa) ───────── */
   .sx {
     --nebula-pdf-texto: #1f64c4; /* azul de Nebula PDF oscurecido para texto sobre claro (AA) */
     background: var(--color-night-900);

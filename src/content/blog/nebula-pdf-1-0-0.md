@@ -6,7 +6,7 @@ tags: Nebula PDF, Novedades
 app: nebula-pdf
 ---
 
-Nebula PDF 1.0.0 es la primera versión pública del traductor de PDF de Vesta Security. Es una **beta**: funciona y se puede usar todos los días, pero todavía es una compilación de pruebas y no la versión firmada de publicación.
+Nebula PDF 1.0.0 es la primera versión pública del traductor de PDF de Nebula Auditor. Es una **beta**: funciona y se puede usar todos los días, pero todavía es una compilación de pruebas y no la versión firmada de publicación.
 
 ## Qué incluye
 
