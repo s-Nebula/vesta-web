@@ -2,20 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { site } from "@/content/site";
-import { contact, formatCop, sinIva, waLink, type QA, type Service } from "@/content/security";
+import { contact, formatCop, marca, sinIva, waLink, type QA, type Service } from "@/content/security";
 
-/** Metadatos de una página en español sin versión en inglés. */
+/**
+ * Metadatos de una página de la consultoría (Nebula Auditor), en español.
+ * El título se fija como «absolute» para no heredar la plantilla raíz, que
+ * sigue siendo «· Vesta Security» para las páginas de la app parental.
+ */
 export function securityMeta(title: string, description: string, path: string, absolute = false, image = "/og-servicios.png?v=2"): Metadata {
   const url = `${site.url}${path}`;
-  const full = absolute ? title : `${title} · ${site.name}`;
+  const full = absolute ? title : `${title} · ${marca}`;
   return {
-    title: absolute ? { absolute: title } : title,
+    title: { absolute: full },
     description,
     alternates: { canonical: url },
     openGraph: {
       type: "website",
       locale: "es_CO",
-      siteName: site.name,
+      siteName: marca,
       title: full,
       description,
       url,
@@ -86,7 +90,7 @@ export function ServiceCard({ s, index }: { s: Service; index: number }) {
 
 /** Ficha completa (página de servicios). */
 export function ServiceDetail({ s }: { s: Service }) {
-  const msg = `Hola, me interesa el servicio "${s.name}" de Vesta Security.`;
+  const msg = `Hola, me interesa el servicio "${s.name}" de Nebula Auditor.`;
   return (
     <article id={s.id} className="grid scroll-mt-28 gap-8 border-t border-night-600 py-12 lg:grid-cols-12">
       <div className="lg:col-span-4">

@@ -4,7 +4,7 @@ import { securityMeta } from "@/components/security/parts";
 
 export const metadata = securityMeta(
   "Política de tratamiento de datos",
-  "Cómo trata FORBIDDEN S.A.S. (Vesta Security) los datos personales: responsable, finalidades, derechos del titular, datos durante las auditorías, seguridad y conservación (Ley 1581 de 2012).",
+  "Cómo trata FORBIDDEN S.A.S. (Nebula Auditor) los datos personales: responsable, finalidades, derechos del titular, datos durante las auditorías, seguridad y conservación (Ley 1581 de 2012).",
   "/politica-de-tratamiento-de-datos/",
 );
 
@@ -21,7 +21,7 @@ if (etiqueta) {
 export default function Page() {
   return (
     <div className="sx-wrap max-w-[52rem] py-14 md:py-20">
-      <p className="sx-label">Vesta Security</p>
+      <p className="sx-label">Nebula Auditor</p>
       <h1 className="mt-4 text-[clamp(2rem,1.4rem+2.4vw,3.2rem)] font-medium leading-[1.05] tracking-[-0.04em]">
         Política de tratamiento de datos personales
       </h1>

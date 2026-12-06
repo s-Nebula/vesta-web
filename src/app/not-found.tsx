@@ -8,7 +8,7 @@ export default function NotFound() {
     <main className="sx relative min-h-dvh">
       <Nebula />
       <div className="sx-wrap relative z-10 py-16 md:py-28">
-        <Link href="/" aria-label="Vesta Security">
+        <Link href="/" aria-label="Nebula Auditor">
           <Wordmark size="lg" />
         </Link>
         <p className="sx-mono mt-16 text-[0.8rem] text-dim">HTTP 404</p>

@@ -19,7 +19,7 @@ if (etiqueta) {
 export default function Page() {
   return (
     <div className="sx-wrap max-w-[52rem] py-14 md:py-20">
-      <p className="sx-label">Vesta Security</p>
+      <p className="sx-label">Nebula Auditor</p>
       <h1 className="mt-4 text-[clamp(2rem,1.4rem+2.4vw,3.2rem)] font-medium leading-[1.05] tracking-[-0.04em]">
         Política de cookies
       </h1>

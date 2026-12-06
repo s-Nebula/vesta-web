@@ -5,12 +5,12 @@ import { JsonLd } from "@/lib/seo";
 import { allPosts, formatDate } from "@/lib/blog";
 import { site, company } from "@/content/site";
 import { apps } from "@/content/apps";
-import { certifications, faq, formatCop, segments, services, sinIva, steps, waLink } from "@/content/security";
+import { certifications, faq, formatCop, marca, segments, services, sinIva, steps, waLink } from "@/content/security";
 
 const desde = Math.min(...services.filter((s) => s.price > 0).map((s) => s.price));
 
 export const metadata = securityMeta(
-  "Vesta Security · Ciberseguridad para pequeños negocios en Santa Marta y Colombia",
+  "Nebula Auditor · Ciberseguridad para pequeños negocios en Santa Marta y Colombia",
   `Auditorías de seguridad y pruebas de penetración para comercios, tiendas en línea, consultorios y startups. Precios fijos desde ${formatCop(sinIva(desde))} + IVA. Diagnóstico gratuito.`,
   "/",
   true,
@@ -19,7 +19,7 @@ export const metadata = securityMeta(
 const schema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: site.name,
+  name: marca,
   legalName: company.legalName,
   url: site.url,
   email: company.email,

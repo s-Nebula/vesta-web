@@ -4,7 +4,7 @@ import { securityMeta } from "@/components/security/parts";
 
 export const metadata = securityMeta(
   "Aviso de privacidad",
-  "Aviso de privacidad de FORBIDDEN S.A.S. (Vesta Security): responsable, finalidades, derechos del titular y canal para ejercerlos (Ley 1581 de 2012).",
+  "Aviso de privacidad de FORBIDDEN S.A.S. (Nebula Auditor): responsable, finalidades, derechos del titular y canal para ejercerlos (Ley 1581 de 2012).",
   "/aviso-de-privacidad/",
 );
 
@@ -19,7 +19,7 @@ if (etiqueta) {
 export default function Page() {
   return (
     <div className="sx-wrap max-w-[52rem] py-14 md:py-20">
-      <p className="sx-label">Vesta Security</p>
+      <p className="sx-label">Nebula Auditor</p>
       <h1 className="mt-4 text-[clamp(2rem,1.4rem+2.4vw,3.2rem)] font-medium leading-[1.05] tracking-[-0.04em]">
         Aviso de privacidad
       </h1>

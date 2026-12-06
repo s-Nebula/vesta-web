@@ -1,5 +1,5 @@
 /**
- * Servicios de auditoría de Vesta Security (operado por FORBIDDEN S.A.S.).
+ * Servicios de auditoría de Nebula Auditor (marca de consultoría de FORBIDDEN S.A.S.).
  *
  * Precios en pesos colombianos con el IVA INCLUIDO (el total que paga el
  * cliente). FORBIDDEN S.A.S. es responsable de IVA (19 %): la web muestra el
@@ -7,6 +7,9 @@
  * se muestran solo con el total. Para cambiar un precio, cámbialo solo aquí.
  */
 import { company } from "@/content/site";
+
+/** Marca de la consultoría de seguridad (frente «Nebula» de FORBIDDEN S.A.S.). */
+export const marca = "Nebula Auditor";
 
 export const IVA = 0.19;
 
@@ -357,7 +360,7 @@ export const faq: QA[] = [
   {
     q: "¿Por qué los precios son más bajos que los de una empresa grande?",
     a: [
-      "Porque Vesta Security está empezando y se enfoca en pequeños negocios: alcances pequeños y bien definidos, sin intermediarios. La calidad de las pruebas es la misma: certificaciones internacionales y metodología OWASP y PTES.",
+      "Porque Nebula Auditor está empezando y se enfoca en pequeños negocios: alcances pequeños y bien definidos, sin intermediarios. La calidad de las pruebas es la misma: certificaciones internacionales y metodología OWASP y PTES.",
     ],
   },
   {
