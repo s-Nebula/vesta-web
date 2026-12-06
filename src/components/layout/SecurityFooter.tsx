@@ -79,10 +79,24 @@ export function SecurityFooter() {
         </nav>
       </div>
       <div className="border-t border-night-600">
-        <div className="sx-wrap flex flex-col gap-2 py-6 text-xs text-dim sm:flex-row sm:items-center sm:justify-between">
+        <div className="sx-wrap flex flex-col gap-3 py-6 text-xs text-dim sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <Year initial={year} /> Vesta Security · {company.legalName} Todos los derechos reservados.
           </p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-1">
+            <Link className="hover:text-haze" href="/politica-de-tratamiento-de-datos/">
+              Política de datos
+            </Link>
+            <Link className="hover:text-haze" href="/aviso-de-privacidad/">
+              Aviso de privacidad
+            </Link>
+            <Link className="hover:text-haze" href="/politica-de-cookies/">
+              Cookies
+            </Link>
+            <Link className="hover:text-haze" href="/terminos-del-servicio/">
+              Términos del servicio
+            </Link>
+          </nav>
           <p>{companyText.es.registry}</p>
         </div>
       </div>
