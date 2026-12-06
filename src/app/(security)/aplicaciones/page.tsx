@@ -5,7 +5,7 @@ import { apps } from "@/content/apps";
 
 export const metadata = securityMeta(
   "Aplicaciones",
-  "Vesta (control parental), Financial Security (créditos y cobranza) y Nebula PDF (traductor de PDF para libros de ciberseguridad): las aplicaciones de Vesta Security.",
+  "Vesta (control parental), Financial Security (créditos y cobranza) y Nebula PDF (traductor de PDF para libros de ciberseguridad): las aplicaciones de FORBIDDEN S.A.S.",
   "/aplicaciones/",
 );
 

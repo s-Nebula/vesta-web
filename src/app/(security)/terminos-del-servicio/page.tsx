@@ -4,7 +4,7 @@ import { securityMeta } from "@/components/security/parts";
 
 export const metadata = securityMeta(
   "Términos del servicio",
-  "Términos de uso del sitio y de la relación con FORBIDDEN S.A.S. (Vesta Security): carácter del contenido, cómo se contratan los servicios, autorización de las pruebas (Ley 1273), confidencialidad y ley aplicable.",
+  "Términos de uso del sitio y de la relación con FORBIDDEN S.A.S. (Nebula Auditor): carácter del contenido, cómo se contratan los servicios, autorización de las pruebas (Ley 1273), confidencialidad y ley aplicable.",
   "/terminos-del-servicio/",
 );
 
@@ -19,7 +19,7 @@ if (etiqueta) {
 export default function Page() {
   return (
     <div className="sx-wrap max-w-[52rem] py-14 md:py-20">
-      <p className="sx-label">Vesta Security</p>
+      <p className="sx-label">Nebula Auditor</p>
       <h1 className="mt-4 text-[clamp(2rem,1.4rem+2.4vw,3.2rem)] font-medium leading-[1.05] tracking-[-0.04em]">
         Términos del servicio
       </h1>

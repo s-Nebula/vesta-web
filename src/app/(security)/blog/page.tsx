@@ -5,7 +5,7 @@ import { allPosts, formatDate } from "@/lib/blog";
 
 export const metadata = securityMeta(
   "Blog",
-  "Artículos sobre ciberseguridad para pequeños negocios: WiFi, correo, tiendas en línea, Firebase, protección de datos y las aplicaciones de Vesta Security.",
+  "Artículos sobre ciberseguridad para pequeños negocios: WiFi, correo, tiendas en línea, Firebase, protección de datos y las aplicaciones de FORBIDDEN S.A.S.",
   "/blog/",
 );
 

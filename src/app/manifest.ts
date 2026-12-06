@@ -4,9 +4,9 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Vesta Security",
-    short_name: "Vesta",
-    description: "Ciberseguridad para pequeños negocios y aplicaciones de Vesta Security.",
+    name: "Nebula Auditor",
+    short_name: "Nebula",
+    description: "Ciberseguridad y pruebas de penetración para pequeños negocios. Una marca de FORBIDDEN S.A.S.",
     start_url: "/",
     display: "browser",
     background_color: "#0E1014",

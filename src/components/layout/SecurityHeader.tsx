@@ -18,8 +18,14 @@ function isActive(pathname: string, target: string) {
   return pathname.startsWith(target.replace(/\/$/, ""));
 }
 
-/** Cabecera común de todo el sitio en español: la de Vesta Security. */
-export function SecurityHeader() {
+/**
+ * Cabecera común de las páginas en español. Por defecto muestra la marca de la
+ * app de control parental («Vesta Security»); la consultoría la usa con
+ * brand="nebula" para mostrar «Nebula Auditor».
+ */
+export function SecurityHeader({ brand = "vesta" }: { brand?: "vesta" | "nebula" }) {
+  const nebula = brand === "nebula";
+  const marca = nebula ? "Nebula Auditor" : "Vesta Security";
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const [appsOpen, setAppsOpen] = useState(false);
@@ -60,8 +66,8 @@ export function SecurityHeader() {
         Saltar al contenido
       </a>
       <div className="sx-wrap flex h-[4.25rem] items-center justify-between gap-6">
-        <Link href="/" aria-label="Vesta Security, inicio" className="shrink-0">
-          <Wordmark />
+        <Link href="/" aria-label={`${marca}, inicio`} className="shrink-0">
+          {nebula ? <Wordmark mark="NEBULA" tail="Auditor" /> : <Wordmark />}
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">

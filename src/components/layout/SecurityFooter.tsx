@@ -5,15 +5,19 @@ import { company, companyText } from "@/content/site";
 import { contact, securityNav, waLink } from "@/content/security";
 import { apps } from "@/content/apps";
 
-/** Pie común de todo el sitio en español. */
-export function SecurityFooter() {
+/**
+ * Pie común de las páginas en español. Por defecto la marca de la app de
+ * control parental («Vesta Security»); la consultoría lo usa con brand="nebula".
+ */
+export function SecurityFooter({ brand = "vesta" }: { brand?: "vesta" | "nebula" }) {
+  const marca = brand === "nebula" ? "Nebula Auditor" : "Vesta Security";
   const year = new Date().getFullYear();
   const col = "text-[0.92rem] text-mist hover:text-haze";
   return (
     <footer data-site-footer className="sx border-t border-night-600 bg-night-950">
       <div className="sx-wrap grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-4">
-          <Wordmark size="lg" />
+          {brand === "nebula" ? <Wordmark size="lg" mark="NEBULA" tail="Auditor" /> : <Wordmark size="lg" />}
           <p className="mt-5 max-w-xs text-[0.92rem] leading-relaxed text-mist">
             Auditorías de seguridad y pruebas de penetración para pequeños negocios. Un proyecto de {company.author}, operado por{" "}
             {company.legalName} desde Santa Marta, Colombia.
@@ -81,7 +85,7 @@ export function SecurityFooter() {
       <div className="border-t border-night-600">
         <div className="sx-wrap flex flex-col gap-3 py-6 text-xs text-dim sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <Year initial={year} /> Vesta Security · {company.legalName} Todos los derechos reservados.
+            © <Year initial={year} /> {marca} · {company.legalName} Todos los derechos reservados.
           </p>
           <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-1">
             <Link className="hover:text-haze" href="/politica-de-tratamiento-de-datos/">
