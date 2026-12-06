@@ -80,8 +80,13 @@ fetch() {
   else
     git -C "$REPO" remote set-url origin "$REPO_URL"
   fi
-  git -C "$REPO" fetch -q --prune origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" \
-    || die "no se pudo descargar la rama $BRANCH de $REPO_URL (revisa la deploy key)"
+  # Reintenta: un fallo puntual de red/DNS no debe disparar la alerta de Telegram.
+  local intento
+  for intento in 1 2 3; do
+    git -C "$REPO" fetch -q --prune origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" && return 0
+    [ "$intento" -lt 3 ] && { echo "fetch falló (intento $intento/3); reintento en 30 s" >&2; sleep 30; }
+  done
+  die "no se pudo descargar la rama $BRANCH de $REPO_URL tras 3 intentos (revisa red/DNS o la deploy key)"
 }
 
 switch_to() {
