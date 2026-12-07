@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Wordmark } from "@/components/brand/Wordmark";
+import { NebulaSimbolo } from "@/components/brand/NebulaSimbolo";
 import { TemaBoton } from "@/components/layout/TemaBoton";
 import { securityNav, waLink } from "@/content/security";
 import { apps } from "@/content/apps";
@@ -66,8 +67,15 @@ export function SecurityHeader({ brand = "vesta" }: { brand?: "vesta" | "nebula"
         Saltar al contenido
       </a>
       <div className="sx-wrap flex h-[4.25rem] items-center justify-between gap-6">
-        <Link href="/" aria-label={`${marca}, inicio`} className="shrink-0">
-          {nebula ? <Wordmark mark="NEBULA" tail="Auditor" /> : <Wordmark />}
+        <Link href="/" aria-label={`${marca}, inicio`} className="nx-marca shrink-0">
+          {nebula ? (
+            <span className="flex items-center gap-2">
+              <NebulaSimbolo className="-my-2 h-11 w-11" animacion="entrada" />
+              <Wordmark mark="NEBULA" tail="Auditor" />
+            </span>
+          ) : (
+            <Wordmark />
+          )}
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/Wordmark";
+import { NebulaSimbolo } from "@/components/brand/NebulaSimbolo";
 import { Year } from "@/components/ui/Year";
 import { company, companyText } from "@/content/site";
 import { contact, securityNav, waLink } from "@/content/security";
@@ -17,7 +18,14 @@ export function SecurityFooter({ brand = "vesta" }: { brand?: "vesta" | "nebula"
     <footer data-site-footer className="sx border-t border-night-600 bg-night-950">
       <div className="sx-wrap grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-4">
-          {brand === "nebula" ? <Wordmark size="lg" mark="NEBULA" tail="Auditor" /> : <Wordmark size="lg" />}
+          {brand === "nebula" ? (
+            <span className="nx-marca flex items-center gap-2.5">
+              <NebulaSimbolo className="-my-3 h-14 w-14" />
+              <Wordmark size="lg" mark="NEBULA" tail="Auditor" />
+            </span>
+          ) : (
+            <Wordmark size="lg" />
+          )}
           <p className="mt-5 max-w-xs text-[0.92rem] leading-relaxed text-mist">
             Auditorías de seguridad y pruebas de penetración para pequeños negocios. Un proyecto de {company.author}, operado por{" "}
             {company.legalName} desde Santa Marta, Colombia.

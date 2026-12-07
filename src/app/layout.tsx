@@ -17,9 +17,11 @@ export const metadata: Metadata = {
   applicationName: "Nebula Auditor",
   authors: [{ name: "FORBIDDEN S.A.S." }],
   formatDetection: { telephone: false, email: false, address: false },
+  // Íconos de Nebula Auditor (símbolo «Horizonte», ver Marca/kit). Las páginas de la app
+  // Vesta (control parental) declaran los suyos en (es)/layout.tsx y en/layout.tsx.
   icons: {
-    icon: [{ url: "/favicon.ico?v=3", sizes: "any" }, { url: "/icon.svg?v=3", type: "image/svg+xml" }],
-    apple: "/apple-touch-icon.png?v=3",
+    icon: [{ url: "/favicon.ico?v=4", sizes: "48x48" }, { url: "/icon.svg?v=4", type: "image/svg+xml" }],
+    apple: "/apple-touch-icon.png?v=4",
   },
   manifest: "/manifest.webmanifest",
 };
