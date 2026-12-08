@@ -7,12 +7,13 @@
  * (Ley 1581 de 2012, art. 9; Decreto 1377 de 2013, art. 7).
  */
 
-export const autorizacionVersion = "2026-12-08-v1";
+export const autorizacionVersion = "2026-12-08-v2";
 
 /** Texto junto a la casilla (la casilla va SIN marcar por defecto). */
 export const autorizacion =
   "Autorizo a FORBIDDEN S.A.S. (Nebula Auditor), NIT 901.653.270-2, a tratar mi nombre, correo y empresa para enviarme el checklist " +
-  "y, máximo dos veces al mes, información sobre seguridad digital, novedades y ofertas de sus servicios. Sé que puedo conocer, " +
+  "y, máximo dos veces al mes, información sobre seguridad digital, novedades y ofertas de sus servicios, y a medir si abro esos correos y en qué " +
+  "enlaces doy clic. Sé que puedo conocer, " +
   "actualizar, rectificar y suprimir mis datos, y retirar esta autorización cuando quiera con el enlace de baja de cada correo o " +
   "escribiendo a nebulagnu@proton.me.";
 

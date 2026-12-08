@@ -15,7 +15,7 @@ import { PASOS, SITIO, aviso, correo } from "./correos.js";
 
 /** Versión del texto de autorización que muestra el formulario. Si cambias el
  * texto en src/content/security/captacion.ts, cambia también esta versión. */
-const TEXTO_VERSION = "2026-12-08-v1";
+const TEXTO_VERSION = "2026-12-08-v2";
 const CORREO_OK = /^[^\s@<>"']{1,64}@[^\s@<>"']+\.[a-z]{2,}$/i;
 
 export default {
