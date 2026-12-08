@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: u.includes("politica") ? 0.5 : 0.85,
     })),
+    { url: `${site.url}/checklist-seguridad/`, lastModified: new Date("2026-12-08"), changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${site.url}/blog/`, lastModified: new Date("2026-11-26"), changeFrequency: "weekly" as const, priority: 0.8 },
     ...allPosts().map((p) => ({ url: `${site.url}/blog/${p.slug}/`, lastModified: new Date(p.date), changeFrequency: "yearly" as const, priority: 0.7 })),
   ];
