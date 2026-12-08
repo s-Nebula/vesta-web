@@ -20,6 +20,8 @@ npx wrangler login                                   # abre el navegador
 npx wrangler d1 create nebula-suscripciones          # copia el database_id a wrangler.toml
 npx wrangler d1 execute nebula-suscripciones --remote --file=schema.sql
 npx wrangler deploy
+# Bases creadas antes del 2026-12-08 sin la tabla envios:
+npx wrangler d1 execute nebula-suscripciones --remote --file=migraciones/0002-envios.sql
 ```
 
 Comprueba: llena el formulario en https://vestasecurity.date/checklist-seguridad/ y mira la fila:
@@ -27,6 +29,46 @@ Comprueba: llena el formulario en https://vestasecurity.date/checklist-seguridad
 ```bash
 npx wrangler d1 execute nebula-suscripciones --remote --command "SELECT correo, autorizado_en, revocado_en FROM suscriptores"
 ```
+
+## Correos automáticos (Brevo)
+
+El Worker envía, por la API de Brevo (`src/correos.js`):
+
+| Cuándo | Correo |
+|---|---|
+| Al suscribirse | Bienvenida con el enlace al checklist y «¿cuántos marcaste?» |
+| Al suscribirse | Aviso a `AVISO_A` (tu correo) con los datos del suscriptor nuevo |
+| Día 4 | Correos falsos (SPF, DKIM, DMARC) → Chequeo Digital Express |
+| Día 12 | Invitación al diagnóstico gratuito |
+
+Los días 4 y 12 los manda un cron diario (9:00 a. m. de Colombia) y solo a quien no se dio de
+baja. La tabla `envios` evita duplicados. Así se cumple el «máximo dos veces al mes» del texto de
+autorización: la bienvenida entrega lo que pidió y no cuenta. Cada correo trae el enlace de baja
+y la cabecera `List-Unsubscribe` (baja con un clic desde Gmail o Outlook). Las respuestas llegan a
+`RESPONDER_A`.
+
+### Configurar Brevo (una sola vez)
+
+1. Crea la cuenta en https://www.brevo.com (el plan gratis permite 300 correos al día).
+2. **Senders, Domains & Dedicated IPs → Domains → Add a domain**: `vestasecurity.date`.
+   Elige la autenticación automática con Cloudflare, o copia en Cloudflare DNS los registros
+   que indique (código de Brevo, DKIM y DMARC). Espera a que salga «Authenticated».
+3. **Senders → Add a sender**: `hola@vestasecurity.date`, nombre «Nebula · Nebula Auditor».
+4. **SMTP & API → API Keys → Generate a new API key**, y guárdala en el Worker (no la pegues
+   en ningún chat ni archivo):
+   ```bash
+   npx wrangler secret put BREVO_API_KEY
+   ```
+5. Prueba: llena el formulario con tu propio correo. Debe llegarte la bienvenida y el aviso.
+
+Si un envío falla, queda en el registro del Worker (`npx wrangler tail`) y se reintenta en el
+siguiente cron (pasos 4 y 12). La bienvenida no se reintenta.
+
+### Probar en local sin enviar correos
+
+`.dev.vars` (ignorado por git) con `BREVO_API_KEY=cualquiera` y `BREVO_API=http://127.0.0.1:9999`
+apunta el Worker a un servidor falso. `npx wrangler dev --local --test-scheduled` y luego
+`curl localhost:8787/__scheduled` ejecuta el cron.
 
 ## Sacar la lista para un envío
 
@@ -45,7 +87,7 @@ npx wrangler d1 execute nebula-suscripciones --remote --json --command \
 - Solo a la lista de arriba. Nunca a correos sacados de redes sociales, comprados o «encontrados».
 - Máximo dos correos al mes (es lo que dice el texto que aceptaron).
 - Cada correo lleva el enlace de baja personal y quién lo envía (FORBIDDEN S.A.S., NIT, dirección).
-- Usa un servicio de envío masivo (Brevo, MailerLite…) y no tu buzón personal: importa la lista
+- Para boletines aparte de la secuencia, usa las campañas de Brevo y no tu buzón personal: importa la lista
   con el enlace de baja como campo personalizado. Si el servicio da su propio enlace de baja,
   marca aquí también las bajas que se registren allá.
 
