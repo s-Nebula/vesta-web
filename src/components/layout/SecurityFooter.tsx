@@ -43,6 +43,13 @@ export function SecurityFooter({ brand = "vesta" }: { brand?: "vesta" | "nebula"
                   </Link>
                 </li>
               ))}
+              {brand === "nebula" && (
+                <li>
+                  <Link className={col} href="/checklist-seguridad/">
+                    Checklist gratis
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
           <div>
