@@ -56,11 +56,11 @@ export function correo(paso, { nombre, baja }) {
         cuerpo: `<p>${hola}</p>
 <p>Gracias por descargar el checklist. Aquí lo tienes para volver a él cuando quieras:</p>
 ${boton(url, "Abrir el checklist")}
-<p>Tómate 15 minutos y marca lo que ya tienes. <b>Lo que quede sin marcar es tu lista de pendientes</b>, y está en orden: empieza por arriba.</p>
+<p>Tómate 15 minutos y marca lo que ya tienes. <b>Lo que quede sin marcar es tu lista de pendientes</b>, y está en orden: empieza por arriba. Al terminar, descarga tu <b>informe en PDF</b>: trae tu puntaje, tus 3 prioridades y qué te recomiendo.</p>
 <p>Y una pregunta: <b>¿cuántos de los 20 marcaste?</b> Respóndeme este correo solo con el número. Leo cada respuesta y te digo, sin costo, por cuál pendiente empezaría yo en tu caso.</p>
 ${firma}`,
       }),
-      texto: `${holaTxt}\n\nGracias por descargar el checklist. Aquí lo tienes: ${url}\n\nMarca lo que ya tienes. Lo que quede sin marcar es tu lista de pendientes, en orden: empieza por arriba.\n\nUna pregunta: ¿cuántos de los 20 marcaste? Respóndeme solo con el número y te digo por cuál pendiente empezaría yo en tu caso.\n\nUn saludo,\nNebula — Nebula Auditor${pie}`,
+      texto: `${holaTxt}\n\nGracias por descargar el checklist. Aquí lo tienes: ${url}\n\nMarca lo que ya tienes. Lo que quede sin marcar es tu lista de pendientes, en orden: empieza por arriba. Al terminar, descarga tu informe en PDF con tu puntaje, tus 3 prioridades y qué te recomiendo.\n\nUna pregunta: ¿cuántos de los 20 marcaste? Respóndeme solo con el número y te digo por cuál pendiente empezaría yo en tu caso.\n\nUn saludo,\nNebula — Nebula Auditor${pie}`,
     };
   }
 
