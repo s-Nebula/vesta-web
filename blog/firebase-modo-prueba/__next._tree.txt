@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/3_gs0lpp4qiic.css","style"]
+:HL["/_next/static/chunks/35qxirnvd-coj.css","style"]
 :HC["/",""]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"firebase-modo-prueba","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":"blog","h":131136,"c":"$Q3"}]]
 1:[["children",{"s":"(security)","h":131104,"c":"$Q2"}]]
-0:{"b":"oCnkBjXf7i5Wxfs5veB6O","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"aeSnlwjnwB1myVKCZeiig","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
