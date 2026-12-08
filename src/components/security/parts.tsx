@@ -221,3 +221,28 @@ export function ContactBand({ id = "contacto" }: { id?: string }) {
     </section>
   );
 }
+
+/** Franja que invita a descargar el checklist gratuito (/checklist-seguridad/). */
+export function ChecklistBand() {
+  return (
+    <section className="pb-4 pt-20 md:pt-28">
+      <div className="sx-wrap">
+        <div className="sx-panel flex flex-col gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-10">
+          <div className="max-w-2xl">
+            <p className="sx-label">Gratis</p>
+            <h2 className="mt-3 text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)] font-medium leading-tight tracking-[-0.03em]">
+              ¿No sabes por dónde empezar? Revisa estos <span className="sx-em">20 controles.</span>
+            </h2>
+            <p className="mt-3 text-mist">
+              Un checklist en lenguaje simple para saber en 15 minutos qué tiene tu negocio y qué le falta: correo, contraseñas, red, web y
+              copias de seguridad.
+            </p>
+          </div>
+          <Link href="/checklist-seguridad/" className="sx-btn sx-btn-primary shrink-0 self-start md:self-center">
+            Descargar el checklist <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
