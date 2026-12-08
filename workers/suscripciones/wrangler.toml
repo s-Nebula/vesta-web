@@ -1,0 +1,18 @@
+# Worker que recibe el formulario de /checklist-seguridad/ y guarda la suscripción
+# con la prueba de la autorización (Ley 1581 de 2012, art. 9; Decreto 1377 de 2013, art. 7).
+# Vive en el mismo dominio que el sitio, así la CSP (form-action 'self') no cambia.
+# Ver README.md.
+name = "nebula-suscripciones"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "vestasecurity.date/api/suscripcion*", zone_name = "vestasecurity.date" },
+  { pattern = "www.vestasecurity.date/api/suscripcion*", zone_name = "vestasecurity.date" },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nebula-suscripciones"
+database_id = "REEMPLAZAR-CON-EL-ID-QUE-DA-wrangler-d1-create"
