@@ -5,7 +5,7 @@ import { JsonLd } from "@/lib/seo";
 import { allPosts, formatDate } from "@/lib/blog";
 import { site, company } from "@/content/site";
 import { apps } from "@/content/apps";
-import { certifications, faq, formatCop, marca, segments, services, sinIva, steps, waLink } from "@/content/security";
+import { certifications, faq, formatCop, marca, segments, services, sinIva, steps } from "@/content/security";
 
 const desde = Math.min(...services.filter((s) => s.price > 0).map((s) => s.price));
 
@@ -102,13 +102,14 @@ export default function Page() {
               operación. Te entrego qué encontré, qué tan grave es y cómo corregirlo, en palabras que se entienden.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-primary">
-                Diagnóstico gratis por WhatsApp <ArrowRight aria-hidden="true" className="size-4" />
-              </a>
+              <Link href="/checklist-seguridad/" className="sx-btn sx-btn-primary">
+                Haz el test de seguridad gratis <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
               <Link href="/servicios/" className="sx-btn sx-btn-ghost">
                 Servicios y precios
               </Link>
             </div>
+            <p className="mt-4 text-[0.86rem] text-mist">20 preguntas · 15 minutos · tu puntaje y un informe en PDF con qué arreglar primero.</p>
           </div>
           <div className="lg:col-span-5 lg:pt-6">
             <FindingCard />
