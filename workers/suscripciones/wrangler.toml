@@ -12,6 +12,16 @@ routes = [
   { pattern = "www.vestasecurity.date/api/suscripcion*", zone_name = "vestasecurity.date" },
 ]
 
+# Todos los días a las 9:00 a. m. de Colombia (14:00 UTC): pasos 4 y 12 de la secuencia.
+[triggers]
+crons = ["0 14 * * *"]
+
+[vars]
+REMITENTE = "hola@vestasecurity.date"     # dominio verificado en Brevo
+RESPONDER_A = "nebulagnu@proton.me"       # las respuestas llegan aquí
+AVISO_A = "nebulagnu@proton.me"           # aviso de cada suscriptor nuevo
+# BREVO_API_KEY es un secreto: npx wrangler secret put BREVO_API_KEY
+
 [[d1_databases]]
 binding = "DB"
 database_name = "nebula-suscripciones"

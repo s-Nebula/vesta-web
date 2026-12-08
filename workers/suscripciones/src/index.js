@@ -2,26 +2,36 @@
 //
 //   POST /api/suscripcion       formulario de /checklist-seguridad/
 //   GET  /api/suscripcion/baja?t=TOKEN   enlace de baja que va en cada correo
+//   POST /api/suscripcion/baja?t=TOKEN   baja con un clic desde el gestor de correo (RFC 8058)
+//   cron diario                 envía los pasos 4 y 12 de la secuencia (ver correos.js)
 //
 // Sin JavaScript en el navegador: el formulario es HTML normal y aquí se responde
 // con una redirección (303) a la página de gracias o de error del sitio estático.
+//
+// Los correos salen por la API de Brevo (secreto BREVO_API_KEY). Sin la llave,
+// todo lo demás funciona y los correos simplemente no se envían.
+
+import { PASOS, SITIO, aviso, correo } from "./correos.js";
 
 /** Versión del texto de autorización que muestra el formulario. Si cambias el
  * texto en src/content/security/captacion.ts, cambia también esta versión. */
 const TEXTO_VERSION = "2026-12-08-v1";
-const SITIO = "https://vestasecurity.date";
 const CORREO_OK = /^[^\s@<>"']{1,64}@[^\s@<>"']+\.[a-z]{2,}$/i;
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (url.pathname === "/api/suscripcion" && req.method === "POST") return suscribir(req, env);
+    if (url.pathname === "/api/suscripcion" && req.method === "POST") return suscribir(req, env, ctx);
     if (url.pathname === "/api/suscripcion/baja" && req.method === "GET") return baja(url, env);
+    if (url.pathname === "/api/suscripcion/baja" && req.method === "POST") return baja(url, env, true);
     return new Response("No encontrado", { status: 404 });
+  },
+  async scheduled(_evento, env, ctx) {
+    ctx.waitUntil(secuencia(env));
   },
 };
 
-async function suscribir(req, env) {
+async function suscribir(req, env, ctx) {
   // Solo formularios enviados desde el propio sitio.
   const origen = req.headers.get("Origin");
   if (origen && !/^https:\/\/(www\.)?vestasecurity\.date$/.test(origen)) return ir("/checklist-seguridad/error/");
@@ -50,6 +60,10 @@ async function suscribir(req, env) {
   const agente = (req.headers.get("User-Agent") ?? "").slice(0, 300);
   const token = crypto.randomUUID();
 
+  // Si se había dado de baja y vuelve a autorizar, la secuencia empieza de nuevo.
+  const previo = await env.DB.prepare(`SELECT revocado_en FROM suscriptores WHERE correo = ?1`).bind(correo).first();
+  if (previo?.revocado_en) await env.DB.prepare(`DELETE FROM envios WHERE correo = ?1`).bind(correo).run();
+
   // Si ya existía (o se había dado de baja), queda la autorización nueva.
   await env.DB.batch([
     env.DB.prepare(
@@ -64,10 +78,85 @@ async function suscribir(req, env) {
       `texto ${TEXTO_VERSION}; ip ${ip ?? "-"}`,
     ),
   ]);
+  // Bienvenida y aviso al dueño sin hacer esperar la redirección.
+  ctx.waitUntil(
+    (async () => {
+      const fila = await env.DB.prepare(`SELECT nombre, correo, token_baja FROM suscriptores WHERE correo = ?1`).bind(correo).first();
+      await enviarPaso(env, fila, 0);
+      if (!previo && env.AVISO_A) {
+        const a = aviso({ nombre, correo, empresa, ip });
+        await brevo(env, { to: env.AVISO_A, asunto: a.asunto, html: a.html, texto: a.texto, etiqueta: "aviso-suscriptor" });
+      }
+    })().catch((e) => console.error("bienvenida:", e)),
+  );
   return ir("/checklist-seguridad/gracias/");
 }
 
-async function baja(url, env) {
+const enlaceBaja = (token) => `${SITIO}/api/suscripcion/baja?t=${token}`;
+
+/** Envía un paso de la secuencia si no se ha enviado ya. */
+async function enviarPaso(env, fila, paso) {
+  const ya = await env.DB.prepare(`SELECT 1 FROM envios WHERE correo = ?1 AND paso = ?2`).bind(fila.correo, paso).first();
+  if (ya) return false;
+  const baja = enlaceBaja(fila.token_baja);
+  const c = correo(paso, { nombre: fila.nombre, baja });
+  const id = await brevo(env, { to: fila.correo, nombre: fila.nombre, asunto: c.asunto, html: c.html, texto: c.texto, baja, etiqueta: `checklist-paso-${paso}` });
+  if (!id) return false;
+  await env.DB.prepare(`INSERT OR IGNORE INTO envios (correo, paso, enviado_en, mensaje_id) VALUES (?1, ?2, ?3, ?4)`)
+    .bind(fila.correo, paso, new Date().toISOString(), id)
+    .run();
+  return true;
+}
+
+/** Tarea diaria: pasos 4 y 12 a quien le toque y no se haya dado de baja. */
+async function secuencia(env) {
+  for (const paso of PASOS.filter((p) => p > 0)) {
+    // Ventana de 7 días: si el cron falló unos días, se pone al día; nunca escribe a suscriptores muy viejos.
+    const { results } = await env.DB.prepare(
+      `SELECT s.nombre, s.correo, s.token_baja FROM suscriptores s
+       WHERE s.revocado_en IS NULL
+         AND julianday('now') - julianday(s.autorizado_en) BETWEEN ?1 AND ?1 + 7
+         AND EXISTS (SELECT 1 FROM envios e WHERE e.correo = s.correo AND e.paso = 0)
+         AND NOT EXISTS (SELECT 1 FROM envios e WHERE e.correo = s.correo AND e.paso = ?1)
+       LIMIT 100`,
+    )
+      .bind(paso)
+      .all();
+    let n = 0;
+    for (const fila of results) if (await enviarPaso(env, fila, paso).catch((e) => console.error(`paso ${paso}:`, e))) n++;
+    console.log(`secuencia paso ${paso}: ${n} de ${results.length}`);
+  }
+}
+
+/** Envía un correo por la API de Brevo. Devuelve el id del mensaje, o null. */
+async function brevo(env, { to, nombre, asunto, html, texto, baja, etiqueta }) {
+  if (!env.BREVO_API_KEY) {
+    console.log(`sin BREVO_API_KEY: no se envía «${asunto}»`);
+    return null;
+  }
+  const cuerpo = {
+    sender: { name: "Nebula · Nebula Auditor", email: env.REMITENTE },
+    to: [nombre ? { email: to, name: nombre } : { email: to }],
+    replyTo: { email: env.RESPONDER_A },
+    subject: asunto,
+    htmlContent: html,
+    textContent: texto,
+    tags: [etiqueta],
+  };
+  if (baja) cuerpo.headers = { "List-Unsubscribe": `<${baja}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" };
+  const r = await fetch(`${env.BREVO_API ?? "https://api.brevo.com"}/v3/smtp/email`, {
+    method: "POST",
+    headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify(cuerpo),
+  });
+  if (!r.ok) {
+    console.error(`Brevo ${r.status}: ${(await r.text()).slice(0, 300)}`);
+    return null;
+  }
+  return (await r.json()).messageId ?? "ok";
+}
+
+async function baja(url, env, unClic = false) {
   const t = url.searchParams.get("t") ?? "";
   if (!/^[0-9a-f-]{36}$/.test(t)) return pagina("Enlace no válido", "El enlace de baja no es válido. Escríbenos a nebulagnu@proton.me y te retiramos de la lista.", 400);
   const fila = await env.DB.prepare(`SELECT correo, revocado_en FROM suscriptores WHERE token_baja = ?1`).bind(t).first();
@@ -79,6 +168,7 @@ async function baja(url, env) {
       env.DB.prepare(`INSERT INTO eventos (correo, tipo, en, detalle) VALUES (?1, 'revocacion', ?2, 'enlace de baja')`).bind(fila.correo, ahora),
     ]);
   }
+  if (unClic) return new Response("ok");
   return pagina(
     "Listo, te diste de baja",
     "No te enviaremos más correos informativos de Nebula Auditor. Si además quieres que borremos tus datos, escríbenos a nebulagnu@proton.me.",
