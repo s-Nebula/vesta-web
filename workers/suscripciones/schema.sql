@@ -25,3 +25,12 @@ CREATE TABLE IF NOT EXISTS eventos (
   en         TEXT NOT NULL,
   detalle    TEXT
 );
+
+-- Correos de la secuencia ya enviados (uno por paso y persona).
+CREATE TABLE IF NOT EXISTS envios (
+  correo      TEXT NOT NULL COLLATE NOCASE,
+  paso        INTEGER NOT NULL,
+  enviado_en  TEXT NOT NULL,
+  mensaje_id  TEXT,
+  PRIMARY KEY (correo, paso)
+);
