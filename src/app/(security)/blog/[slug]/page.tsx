@@ -58,6 +58,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div className="sx-prose" dangerouslySetInnerHTML={{ __html: p.html }} />
 
           {app ? (
+            <>
             <aside className="sx-panel mt-16 flex flex-wrap items-center gap-5 p-7">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={app.logo} alt="" width={48} height={48} className="size-12 rounded-xl" />
@@ -69,15 +70,28 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 Ver la app <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
             </aside>
+            <p className="mt-6 text-[0.95rem] text-mist">
+              ¿Y la seguridad de tu negocio?{" "}
+              <Link href="/checklist-seguridad/" className="sx-link">
+                Revísala con el checklist gratuito de 20 controles
+              </Link>
+              .
+            </p>
+            </>
           ) : (
             <aside className="sx-glass mt-16 p-8">
               <p className="text-[1.35rem] font-medium tracking-[-0.02em]">
                 ¿Quieres saber cómo está <span className="sx-em">tu negocio?</span>
               </p>
               <p className="mt-2 text-mist">El diagnóstico es gratuito: 30 minutos y una revisión de lo que se ve desde internet.</p>
-              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-primary mt-6">
-                Agendar por WhatsApp <ArrowRight aria-hidden="true" className="size-4" />
-              </a>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={waLink()} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-primary">
+                  Agendar por WhatsApp <ArrowRight aria-hidden="true" className="size-4" />
+                </a>
+                <Link href="/checklist-seguridad/" className="sx-btn sx-btn-ghost">
+                  Descargar el checklist gratis
+                </Link>
+              </div>
             </aside>
           )}
 
