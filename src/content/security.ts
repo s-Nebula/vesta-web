@@ -63,13 +63,15 @@ export type Service = {
   featured?: boolean;
 };
 
-export const segments: { id: SegmentId; name: string; who: string; risk: string; pick: string }[] = [
+/** Fotos: public/img/seguridad/<id>-480|960.webp (CC0, ver docs/FOTOS.md). */
+export const segments: { id: SegmentId; name: string; who: string; risk: string; pick: string; alt: string }[] = [
   {
     id: "comercios",
     name: "Comercios con WiFi y datáfono",
     who: "Restaurantes, tiendas, hoteles y hostales, droguerías.",
     risk: "La WiFi de los clientes suele ser la misma red de la caja, el datáfono y las cámaras. Un cliente con malas intenciones queda a un paso de todo.",
     pick: "red",
+    alt: "Interior de una cafetería con mostrador y mesas",
   },
   {
     id: "tiendas",
@@ -77,6 +79,7 @@ export const segments: { id: SegmentId; name: string; who: string; risk: string;
     who: "WooCommerce, Shopify o una tienda hecha a la medida.",
     risk: "Cupones que se aplican dos veces, precios que se cambian desde el navegador o pedidos de otros clientes a la vista. Fallos que cuestan dinero.",
     pick: "tienda",
+    alt: "Mano con tarjeta de crédito frente a una tienda en línea en el portátil",
   },
   {
     id: "oficinas",
@@ -84,6 +87,7 @@ export const segments: { id: SegmentId; name: string; who: string; risk: string;
     who: "Médicos, odontólogos, contadores, abogados, inmobiliarias.",
     risk: "Manejan historias clínicas, cédulas y datos financieros. Un correo falso o un portátil sin cifrar basta para una filtración y una sanción.",
     pick: "oficina",
+    alt: "Médico escribiendo en su escritorio junto al computador",
   },
   {
     id: "startups",
@@ -91,6 +95,7 @@ export const segments: { id: SegmentId; name: string; who: string; risk: string;
     who: "Emprendimientos con app web o móvil, API o Firebase.",
     risk: "Antes de lanzar o de mostrarle el producto a un inversionista, conviene saber si un usuario puede ver los datos de otro.",
     pick: "pentest-web",
+    alt: "Equipo de trabajo reunido con portátiles",
   },
 ];
 
