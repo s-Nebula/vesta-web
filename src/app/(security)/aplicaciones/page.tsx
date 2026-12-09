@@ -32,6 +32,18 @@ export default function Page() {
           {apps.map((a, i) => (
             <article key={a.id} className="sx-panel grid gap-8 overflow-hidden p-7 md:p-10 lg:grid-cols-12" style={{ boxShadow: `inset 3px 0 0 ${a.accent}` }}>
               <div className="lg:col-span-5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`/img/seguridad/app-${a.id}-960.webp`}
+                  srcSet={`/img/seguridad/app-${a.id}-480.webp 480w, /img/seguridad/app-${a.id}-960.webp 960w`}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  alt={a.photoAlt}
+                  width={960}
+                  height={640}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="mb-7 aspect-[16/9] w-full rounded-2xl border border-night-600 object-cover"
+                />
                 <div className="flex items-center gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={a.logo} alt="" width={64} height={64} className="size-16 rounded-2xl" />

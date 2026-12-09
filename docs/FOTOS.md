@@ -29,8 +29,16 @@ solo permite `img-src 'self' data:`).
 | servicio-android | android | https://stocksnap.io/photo/iphone-smartphone-ODN23L0AC9 | Adrianna Calvo |
 | servicio-codigo | codigo | https://stocksnap.io/photo/computer-keyboard-A28WZDTYEY | Luca Bravo |
 
+### Página de aplicaciones (`app-<id>-480|960.webp`)
+
+| Archivo | App | Original | Autor |
+|---|---|---|---|
+| app-vesta | vesta | https://stocksnap.io/photo/kids-father-9WQZIXIHTA | Direct Media |
+| app-financial | financial | https://stocksnap.io/photo/man-reading-Q8ZB5OUXFY | LinkedIn Sales Navigator |
+| app-nebula-pdf | nebula-pdf | https://stocksnap.io/photo/books-reading-DU0O1PCIMH | Raymond Sam |
+
 Para cambiar una por una foto propia: exportarla a 960 y 480 px de ancho en WebP con
-el mismo nombre y actualizar el texto `alt` (portada: `segments` en src/content/security.ts; servicios: `serviceFotos` en src/components/security/illustrations.tsx).
+el mismo nombre y actualizar el texto `alt` (portada: `segments` en src/content/security.ts; servicios: `serviceFotos` en src/components/security/illustrations.tsx; aplicaciones: `photoAlt` en src/content/apps.ts).
 No usar fotos donde se vea la cara de Nebula.
 
 ## Ilustraciones
