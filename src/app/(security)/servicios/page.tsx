@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ContactBand, Head, Price, ServiceDetail, SxFaq, securityMeta } from "@/components/security/parts";
 import { enterprise, extras, faq, formatCop, legal, payment, plan, segments, services, sinIva, waLink } from "@/content/security";
@@ -257,13 +256,6 @@ export default function Page() {
           <Head className="lg:col-span-4" label="Preguntas frecuentes" title="Dudas comunes." />
           <div className="lg:col-span-8">
             <SxFaq items={faq} />
-            <p className="mt-8 text-[0.9rem] text-mist">
-              ¿Quieres leer más antes de decidir? Revisa el{" "}
-              <Link href="/blog/" className="sx-link">
-                blog
-              </Link>
-              .
-            </p>
           </div>
         </div>
       </section>
