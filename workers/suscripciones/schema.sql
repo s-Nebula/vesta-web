@@ -34,3 +34,23 @@ CREATE TABLE IF NOT EXISTS envios (
   mensaje_id  TEXT,
   PRIMARY KEY (correo, paso)
 );
+
+-- Formulario de contacto (ver migraciones/0003-contactos.sql).
+CREATE TABLE IF NOT EXISTS contactos (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  en             TEXT NOT NULL,
+  nombre         TEXT NOT NULL,
+  correo         TEXT,
+  telefono       TEXT,
+  empresa        TEXT,
+  ciudad         TEXT,
+  servicio       TEXT,
+  urgente        INTEGER NOT NULL DEFAULT 0,
+  mensaje        TEXT NOT NULL,
+  texto_version  TEXT NOT NULL,
+  origen         TEXT,
+  ip             TEXT,
+  agente         TEXT,
+  avisado        INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS contactos_ip_en ON contactos (ip, en);

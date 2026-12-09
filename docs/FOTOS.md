@@ -37,6 +37,20 @@ solo permite `img-src 'self' data:`).
 | app-financial | financial | https://stocksnap.io/photo/man-reading-Q8ZB5OUXFY | LinkedIn Sales Navigator |
 | app-nebula-pdf | nebula-pdf | https://stocksnap.io/photo/books-reading-DU0O1PCIMH | Raymond Sam |
 
+### Página de Santa Marta (`sm-<id>-640|1280|1920.webp`)
+
+Estas **no son CC0**: son CC BY o CC BY-SA de Wikimedia Commons y exigen dar crédito.
+Los créditos se muestran al final de /ciberseguridad-santa-marta/ (datos en
+`fotosSantaMarta` de src/content/security/santa-marta.ts). Si se usan en otra página,
+hay que poner allí también el crédito.
+
+| Archivo | Original | Autor | Licencia |
+|---|---|---|---|
+| sm-bahia | https://commons.wikimedia.org/w/index.php?curid=35774646 | Cesar Ivan Noreña Vega | CC BY-SA 3.0 |
+| sm-rodadero | https://commons.wikimedia.org/w/index.php?curid=45689815 | Sheisale | CC BY-SA 4.0 |
+| sm-noche | https://commons.wikimedia.org/w/index.php?curid=57716347 | Juan Carlos A. Cabas Arismendy | CC BY-SA 4.0 |
+| sm-playa | https://commons.wikimedia.org/w/index.php?curid=26374947 | Julieth Gómez Durán | CC BY 2.0 |
+
 Para cambiar una por una foto propia: exportarla a 960 y 480 px de ancho en WebP con
 el mismo nombre y actualizar el texto `alt` (portada: `segments` en src/content/security.ts; servicios: `serviceFotos` en src/components/security/illustrations.tsx; aplicaciones: `photoAlt` en src/content/apps.ts).
 No usar fotos donde se vea la cara de Nebula.

@@ -124,3 +124,44 @@ export function aviso({ nombre, correo: email, empresa, ip }) {
     texto: `Suscriptor nuevo desde /checklist-seguridad/:\n${filas.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nSu autorización cubre solo correos (máximo 2 al mes).`,
   };
 }
+
+const NOMBRES_SERVICIO = {
+  diagnostico: "Diagnóstico gratuito",
+  express: "Chequeo Digital Express",
+  red: "Red Segura para Comercios",
+  oficina: "Oficina Protegida (incluye Microsoft 365 / Google Workspace)",
+  tienda: "Tienda en Línea Segura",
+  firebase: "Auditoría de Firebase",
+  "pentest-web": "Pentest de app web o API",
+  android: "Pentest de app Android",
+  codigo: "Revisión de código seguro",
+  vigia: "Plan Vigía",
+  urgente: "URGENTE: incidente en curso",
+  otro: "Otro / no sé",
+};
+
+/** Aviso al dueño de una solicitud del formulario de contacto. */
+export function avisoContacto({ nombre, correo: email, telefono, empresa, ciudad, servicio, urgente, mensaje, origen, ip, en }) {
+  const filas = [
+    ["Nombre", nombre],
+    ["Correo", email || "—"],
+    ["Teléfono / WhatsApp", telefono || "—"],
+    ["Empresa", empresa || "—"],
+    ["Ciudad", ciudad || "—"],
+    ["Servicio", NOMBRES_SERVICIO[servicio] ?? "—"],
+    ["Página", origen || "—"],
+    ["Recibido", en],
+    ["IP", ip || "—"],
+  ];
+  const marca = urgente ? "🚨 URGENTE · " : "";
+  return {
+    asunto: `${marca}Contacto: ${nombre}${empresa ? ` (${empresa})` : ""}`,
+    html: `<p>${urgente ? "<b style=\"color:#b42318\">Marcó la solicitud como URGENTE: el sitio promete respuesta en menos de 24 horas.</b><br>" : ""}Llegó una solicitud desde el formulario de contacto.${email ? " Si respondes a este correo, le llega a la persona." : ""}</p>
+<table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">${filas
+      .map(([k, v]) => `<tr><td style="color:#6a687e">${k}</td><td><b>${esc(v)}</b></td></tr>`)
+      .join("")}</table>
+<p style="font-family:sans-serif;font-size:14px;white-space:pre-wrap;border-left:3px solid #5944c2;padding-left:12px">${esc(mensaje)}</p>
+<p style="font-size:13px;color:#6a687e">Autorizó el uso de sus datos solo para responder esta solicitud: no lo agregues a la lista de correos.</p>`,
+    texto: `${urgente ? "URGENTE (respuesta prometida en menos de 24 h)\n\n" : ""}Solicitud del formulario de contacto:\n${filas.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nMensaje:\n${mensaje}\n\nAutorizó el uso de sus datos solo para responder esta solicitud.`,
+  };
+}

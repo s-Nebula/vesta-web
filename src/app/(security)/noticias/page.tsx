@@ -27,7 +27,7 @@ export default function Page() {
               <>
                 Alertas y noticias recientes de fuentes reconocidas, actualizadas cada día. Cada titular lleva a la
                 publicación original. Si una te preocupa para tu negocio,{" "}
-                <Link href="/#contacto" className="underline underline-offset-4 hover:text-violet-200">
+                <Link href="/contacto/" className="underline underline-offset-4 hover:text-violet-200">
                   escríbeme
                 </Link>
                 .
