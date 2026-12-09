@@ -13,6 +13,8 @@ export type AppInfo = {
   /** Color de acento de la app (sobre fondo oscuro). */
   accent: string;
   logo: string;
+  /** Texto alternativo de la foto public/img/seguridad/app-<id>-480|960.webp (CC0, ver docs/FOTOS.md). */
+  photoAlt: string;
 };
 
 export const apps: AppInfo[] = [
@@ -26,6 +28,7 @@ export const apps: AppInfo[] = [
     platform: "Android 7.0+",
     accent: "#DD9AA2",
     logo: "/brand/vesta_simbolo.svg",
+    photoAlt: "Un papá en el sofá con sus dos hijos, que miran el celular",
   },
   {
     id: "financial",
@@ -37,6 +40,7 @@ export const apps: AppInfo[] = [
     platform: "Android 7+ · Windows 10/11",
     accent: "#E9B949",
     logo: "/brand/financial_logo.svg",
+    photoAlt: "Persona revisando cuentas en una tableta sobre la mesa",
   },
   {
     id: "nebula-pdf",
@@ -48,6 +52,7 @@ export const apps: AppInfo[] = [
     platform: "Android 8.0+",
     accent: "#6CB3FF",
     logo: "/brand/nebula_pdf_icon.svg",
+    photoAlt: "Libro abierto con notas junto a un portátil y una taza de café",
   },
 ];
 
