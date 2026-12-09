@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Plus, ShieldCheck } from "lucide-react";
-import { IconBadge, serviceIcons } from "@/components/security/illustrations";
+import { IconBadge, serviceFotos, serviceIcons } from "@/components/security/illustrations";
 import { site } from "@/content/site";
 import { contact, formatCop, marca, sinIva, waLink, type QA, type Service } from "@/content/security";
 
@@ -95,6 +95,19 @@ export function ServiceDetail({ s }: { s: Service }) {
   return (
     <article id={s.id} className="grid scroll-mt-28 gap-8 border-t border-night-600 py-12 lg:grid-cols-12">
       <div className="lg:col-span-4">
+        {serviceFotos[s.id] && (
+          <img
+            src={`/img/seguridad/servicio-${s.id}-960.webp`}
+            srcSet={`/img/seguridad/servicio-${s.id}-480.webp 480w, /img/seguridad/servicio-${s.id}-960.webp 960w`}
+            sizes="(min-width: 1024px) 30vw, 100vw"
+            alt={serviceFotos[s.id]}
+            width={960}
+            height={640}
+            loading="lazy"
+            decoding="async"
+            className="mb-7 aspect-[16/9] w-full rounded-2xl border border-night-600 object-cover"
+          />
+        )}
         <h3 className="sx-h3 !text-[1.6rem]">{s.name}</h3>
         <div className="mt-5">
           <Price value={s.price} per={s.per} />

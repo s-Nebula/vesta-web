@@ -34,6 +34,22 @@ export const serviceIcons: Record<string, LucideIcon> = {
   codigo: Code,
 };
 
+/**
+ * Foto de cada servicio en /servicios/: public/img/seguridad/servicio-<id>-480|960.webp
+ * (CC0, ver docs/FOTOS.md). El valor es el texto alternativo.
+ */
+export const serviceFotos: Record<string, string> = {
+  diagnostico: "Dos personas conversando frente a un portátil con una libreta de notas",
+  express: "Portátil abierto mostrando gráficas sobre un escritorio",
+  red: "Barista atendiendo detrás del mostrador de una cafetería",
+  oficina: "Médico atendiendo a un paciente en su consultorio con computador",
+  tienda: "Persona empacando una caja para un envío junto a su portátil",
+  firebase: "Código de programación en una pantalla oscura",
+  "pentest-web": "Manos escribiendo código en un portátil",
+  android: "Mano sosteniendo un teléfono celular",
+  codigo: "Código fuente en la pantalla de un portátil",
+};
+
 /** Íconos de los 6 pasos de «Cómo trabajo», en orden. */
 export const stepIcons: LucideIcon[] = [MessageCircle, FileText, PenLine, ScanSearch, FileChartColumn, RefreshCw];
 
