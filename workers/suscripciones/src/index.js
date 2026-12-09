@@ -17,6 +17,10 @@ import { PASOS, SITIO, aviso, correo } from "./correos.js";
  * texto en src/content/security/captacion.ts, cambia también esta versión. */
 const TEXTO_VERSION = "2026-12-08-v2";
 const CORREO_OK = /^[^\s@<>"']{1,64}@[^\s@<>"']+\.[a-z]{2,}$/i;
+/** Frenos contra bots que inscriben correos ajenos: cada inscripción hace que
+ * Brevo envíe una bienvenida desde nuestro dominio. */
+const MAX_POR_IP_HORA = 3;
+const MAX_POR_DIA = 200;
 
 export default {
   async fetch(req, env, ctx) {
@@ -32,9 +36,10 @@ export default {
 };
 
 async function suscribir(req, env, ctx) {
-  // Solo formularios enviados desde el propio sitio.
+  // Solo formularios enviados desde el propio sitio. Los navegadores siempre
+  // mandan Origin en un POST; un script que no lo manda no es un visitante.
   const origen = req.headers.get("Origin");
-  if (origen && !/^https:\/\/(www\.)?vestasecurity\.date$/.test(origen)) return ir("/checklist-seguridad/error/");
+  if (!origen || !/^https:\/\/(www\.)?vestasecurity\.date$/.test(origen)) return ir("/checklist-seguridad/error/");
 
   let f;
   try {
@@ -57,6 +62,7 @@ async function suscribir(req, env, ctx) {
 
   const ahora = new Date().toISOString();
   const ip = req.headers.get("CF-Connecting-IP");
+  if (await demasiadas(env, ip)) return ir("/checklist-seguridad/error/");
   const agente = (req.headers.get("User-Agent") ?? "").slice(0, 300);
   const token = crypto.randomUUID();
 
@@ -90,6 +96,23 @@ async function suscribir(req, env, ctx) {
     })().catch((e) => console.error("bienvenida:", e)),
   );
   return ir("/checklist-seguridad/gracias/");
+}
+
+/** Límite por IP (por hora) y total (por día), contando las autorizaciones registradas. */
+async function demasiadas(env, ip) {
+  const hace = (ms) => new Date(Date.now() - ms).toISOString();
+  const dia = await env.DB.prepare(`SELECT count(*) AS n FROM eventos WHERE tipo = 'autorizacion' AND en > ?1`)
+    .bind(hace(86_400_000))
+    .first();
+  if (dia.n >= MAX_POR_DIA) {
+    console.error(`tope diario de ${MAX_POR_DIA} inscripciones alcanzado`);
+    return true;
+  }
+  if (!ip) return false;
+  const hora = await env.DB.prepare(`SELECT count(*) AS n FROM suscriptores WHERE ip = ?2 AND autorizado_en > ?1`)
+    .bind(hace(3_600_000), ip)
+    .first();
+  return hora.n >= MAX_POR_IP_HORA;
 }
 
 const enlaceBaja = (token) => `${SITIO}/api/suscripcion/baja?t=${token}`;
