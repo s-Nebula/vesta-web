@@ -30,6 +30,7 @@ export const securityNav = [
   { href: "/servicios/", label: "Servicios y precios" },
   { href: "/aplicaciones/", label: "Aplicaciones" },
   { href: "/blog/", label: "Blog" },
+  { href: "/noticias/", label: "Noticias" },
   { href: "/#contacto", label: "Contacto" },
 ] as const;
 

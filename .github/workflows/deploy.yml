@@ -15,6 +15,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  # Una vez al día (6:15 a. m. en Colombia) para refrescar /noticias/.
+  schedule:
+    - cron: "15 11 * * *"
 
 permissions:
   contents: read
@@ -38,6 +41,14 @@ jobs:
 
       - name: Instalar dependencias
         run: npm ci
+
+      # Titulares de las fuentes de noticias (scripts/noticias.mjs). Si las fuentes
+      # fallan, se compila con el noticias.json que ya está en el repositorio.
+      - name: Actualizar noticias
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node scripts/noticias.mjs
 
       - name: Comprobar tipos
         run: npm run typecheck
