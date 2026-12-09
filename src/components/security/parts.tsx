@@ -213,9 +213,9 @@ export function ContactBand({ id = "contacto" }: { id?: string }) {
               <a href={waLink()} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-primary">
                 Escribir por WhatsApp <ArrowRight aria-hidden="true" className="size-4" />
               </a>
-              <a href={`mailto:${contact.email}?subject=${encodeURIComponent("Diagnóstico de seguridad")}`} className="sx-btn sx-btn-ghost">
-                {contact.email}
-              </a>
+              <Link href="/contacto/" className="sx-btn sx-btn-ghost">
+                Escribir por el formulario
+              </Link>
             </div>
           </div>
           <dl className="grid content-end gap-5 text-sm lg:col-span-5">

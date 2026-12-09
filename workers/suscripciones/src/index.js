@@ -4,6 +4,7 @@
 //   GET  /api/suscripcion/baja?t=TOKEN   enlace de baja que va en cada correo
 //   POST /api/suscripcion/baja?t=TOKEN   baja con un clic desde el gestor de correo (RFC 8058)
 //   cron diario                 envía los pasos 4 y 12 de la secuencia (ver correos.js)
+//   POST /api/contacto          formulario de contacto (/contacto/ y /ciberseguridad-santa-marta/)
 //
 // Sin JavaScript en el navegador: el formulario es HTML normal y aquí se responde
 // con una redirección (303) a la página de gracias o de error del sitio estático.
@@ -11,7 +12,7 @@
 // Los correos salen por la API de Brevo (secreto BREVO_API_KEY). Sin la llave,
 // todo lo demás funciona y los correos simplemente no se envían.
 
-import { PASOS, SITIO, aviso, correo } from "./correos.js";
+import { PASOS, SITIO, aviso, avisoContacto, correo } from "./correos.js";
 
 /** Versión del texto de autorización que muestra el formulario. Si cambias el
  * texto en src/content/security/captacion.ts, cambia también esta versión. */
@@ -22,12 +23,22 @@ const CORREO_OK = /^[^\s@<>"']{1,64}@[^\s@<>"']+\.[a-z]{2,}$/i;
 const MAX_POR_IP_HORA = 3;
 const MAX_POR_DIA = 200;
 
+/** Formulario de contacto. Si cambias el texto de la casilla en
+ * src/content/security/contacto.ts, cambia también esta versión. */
+const CONTACTO_VERSION = "2026-12-09-v1";
+const CONTACTO_MAX_IP_HORA = 5;
+const CONTACTO_MAX_DIA = 100;
+const SERVICIOS_CONTACTO = new Set([
+  "diagnostico", "express", "red", "oficina", "tienda", "firebase", "pentest-web", "android", "codigo", "vigia", "urgente", "otro",
+]);
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === "/api/suscripcion" && req.method === "POST") return suscribir(req, env, ctx);
     if (url.pathname === "/api/suscripcion/baja" && req.method === "GET") return baja(url, env);
     if (url.pathname === "/api/suscripcion/baja" && req.method === "POST") return baja(url, env, true);
+    if (url.pathname === "/api/contacto" && req.method === "POST") return contacto(req, env, ctx);
     return new Response("No encontrado", { status: 404 });
   },
   async scheduled(_evento, env, ctx) {
@@ -98,6 +109,86 @@ async function suscribir(req, env, ctx) {
   return ir("/checklist-seguridad/gracias/");
 }
 
+/**
+ * Formulario de contacto: guarda la solicitud y avisa a AVISO_A por correo.
+ * A quien escribe no se le envía nada automático (evita que un bot use el
+ * formulario para mandar correos a terceros desde nuestro dominio).
+ */
+async function contacto(req, env, ctx) {
+  const origen = req.headers.get("Origin");
+  if (!origen || !/^https:\/\/(www\.)?vestasecurity\.date$/.test(origen)) return ir("/contacto/error/");
+
+  let f;
+  try {
+    f = await req.formData();
+  } catch {
+    return ir("/contacto/error/");
+  }
+  const campo = (k, max) => String(f.get(k) ?? "").trim().slice(0, max);
+
+  // Trampa para bots.
+  if (campo("sitio_web", 200)) return ir("/contacto/gracias/");
+
+  const nombre = campo("nombre", 120);
+  const correo = campo("correo", 254).toLowerCase() || null;
+  const telefono = campo("telefono", 40).replace(/[^\d+ ()-]/g, "") || null;
+  const empresa = campo("empresa", 160) || null;
+  const ciudad = campo("ciudad", 80) || null;
+  const servicioPedido = campo("servicio", 40);
+  const servicio = SERVICIOS_CONTACTO.has(servicioPedido) ? servicioPedido : null;
+  const urgente = f.get("urgente") === "si" || servicio === "urgente";
+  const mensaje = campo("mensaje", 4000);
+  const autoriza = f.get("autorizacion") === "si";
+  const pagina = campo("origen", 120).replace(/[^\w/-]/g, "") || null;
+
+  // Hace falta al menos una forma de responder, el mensaje y la autorización.
+  const correoOk = correo && CORREO_OK.test(correo);
+  const telefonoOk = telefono && telefono.replace(/\D/g, "").length >= 7;
+  if (!nombre || !mensaje || !autoriza || (!correoOk && !telefonoOk) || (correo && !correoOk)) return ir("/contacto/error/");
+
+  const ip = req.headers.get("CF-Connecting-IP");
+  if (await demasiadosContactos(env, ip)) return ir("/contacto/error/");
+  const agente = (req.headers.get("User-Agent") ?? "").slice(0, 300);
+  const en = new Date().toISOString();
+
+  const fila = await env.DB.prepare(
+    `INSERT INTO contactos (en, nombre, correo, telefono, empresa, ciudad, servicio, urgente, mensaje, texto_version, origen, ip, agente)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13) RETURNING id`,
+  )
+    .bind(en, nombre, correo, telefono, empresa, ciudad, servicio, urgente ? 1 : 0, mensaje, CONTACTO_VERSION, pagina, ip, agente)
+    .first();
+
+  if (env.AVISO_A) {
+    ctx.waitUntil(
+      (async () => {
+        const a = avisoContacto({ nombre, correo, telefono, empresa, ciudad, servicio, urgente, mensaje, origen: pagina, ip, en });
+        const id = await brevo(env, {
+          to: env.AVISO_A,
+          asunto: a.asunto,
+          html: a.html,
+          texto: a.texto,
+          etiqueta: "aviso-contacto",
+          responderA: correoOk ? correo : undefined,
+        });
+        if (id) await env.DB.prepare(`UPDATE contactos SET avisado = 1 WHERE id = ?1`).bind(fila.id).run();
+      })().catch((e) => console.error("aviso contacto:", e)),
+    );
+  }
+  return ir("/contacto/gracias/");
+}
+
+async function demasiadosContactos(env, ip) {
+  const hace = (ms) => new Date(Date.now() - ms).toISOString();
+  const dia = await env.DB.prepare(`SELECT count(*) AS n FROM contactos WHERE en > ?1`).bind(hace(86_400_000)).first();
+  if (dia.n >= CONTACTO_MAX_DIA) {
+    console.error(`tope diario de ${CONTACTO_MAX_DIA} contactos alcanzado`);
+    return true;
+  }
+  if (!ip) return false;
+  const hora = await env.DB.prepare(`SELECT count(*) AS n FROM contactos WHERE ip = ?2 AND en > ?1`).bind(hace(3_600_000), ip).first();
+  return hora.n >= CONTACTO_MAX_IP_HORA;
+}
+
 /** Límite por IP (por hora) y total (por día), contando las autorizaciones registradas. */
 async function demasiadas(env, ip) {
   const hace = (ms) => new Date(Date.now() - ms).toISOString();
@@ -152,7 +243,7 @@ async function secuencia(env) {
 }
 
 /** Envía un correo por la API de Brevo. Devuelve el id del mensaje, o null. */
-async function brevo(env, { to, nombre, asunto, html, texto, baja, etiqueta }) {
+async function brevo(env, { to, nombre, asunto, html, texto, baja, etiqueta, responderA }) {
   if (!env.BREVO_API_KEY) {
     console.log(`sin BREVO_API_KEY: no se envía «${asunto}»`);
     return null;
@@ -160,7 +251,7 @@ async function brevo(env, { to, nombre, asunto, html, texto, baja, etiqueta }) {
   const cuerpo = {
     sender: { name: "Nebula · Nebula Auditor", email: env.REMITENTE },
     to: [nombre ? { email: to, name: nombre } : { email: to }],
-    replyTo: { email: env.RESPONDER_A },
+    replyTo: { email: responderA ?? env.RESPONDER_A },
     subject: asunto,
     htmlContent: html,
     textContent: texto,

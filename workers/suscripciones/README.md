@@ -102,3 +102,30 @@ npx wrangler d1 execute nebula-suscripciones --remote --json --command \
 
 Cambia `autorizacion` en `src/content/security/captacion.ts`, sube `autorizacionVersion` allí
 y `TEXTO_VERSION` en `src/index.js` al mismo valor, y publica los dos (sitio y Worker).
+
+## Formulario de contacto (`POST /api/contacto`, desde 2026-12-09)
+
+Lo usan `/contacto/` y `/ciberseguridad-santa-marta/`. Guarda cada solicitud en la tabla
+`contactos` (con la versión del texto de autorización, IP y página) y envía un aviso a
+`AVISO_A` por Brevo; si respondes ese aviso, la respuesta le llega a quien escribió.
+A quien escribe **no** se le envía nada automático ni queda suscrito a la lista.
+
+Frenos: Origin obligatorio, campo trampa `sitio_web`, 5 solicitudes por IP por hora y 100
+al día. Pide nombre, mensaje, la casilla de autorización y al menos correo o teléfono.
+
+Para activarlo (una vez, desde tu equipo):
+
+```sh
+npx wrangler d1 execute nebula-suscripciones --remote --file=migraciones/0003-contactos.sql
+npx wrangler deploy          # agrega las rutas /api/contacto*
+```
+
+**Despliega el Worker ANTES de publicar el sitio** con el formulario: sin la ruta, el
+formulario llega al servidor web y devuelve la página 404.
+
+Ver las solicitudes:
+
+```sh
+npx wrangler d1 execute nebula-suscripciones --remote --command \
+  "SELECT en, nombre, correo, telefono, servicio, urgente, avisado FROM contactos ORDER BY id DESC LIMIT 20"
+```

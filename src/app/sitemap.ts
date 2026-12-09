@@ -28,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: u.includes("politica") ? 0.5 : 0.85,
     })),
     { url: `${site.url}/checklist-seguridad/`, lastModified: new Date("2026-12-08"), changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${site.url}/ciberseguridad-santa-marta/`, lastModified: new Date("2026-12-09"), changeFrequency: "monthly" as const, priority: 0.9 },
+    { url: `${site.url}/contacto/`, lastModified: new Date("2026-12-09"), changeFrequency: "yearly" as const, priority: 0.7 },
     { url: `${site.url}/noticias/`, lastModified: new Date(actualizado), changeFrequency: "daily" as const, priority: 0.6 },
   ];
   return [

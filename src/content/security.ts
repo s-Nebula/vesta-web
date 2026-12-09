@@ -30,7 +30,8 @@ export const securityNav = [
   { href: "/servicios/", label: "Servicios y precios" },
   { href: "/aplicaciones/", label: "Aplicaciones" },
   { href: "/noticias/", label: "Noticias" },
-  { href: "/#contacto", label: "Contacto" },
+  { href: "/ciberseguridad-santa-marta/", label: "Santa Marta" },
+  { href: "/contacto/", label: "Contacto" },
 ] as const;
 
 /** Enlace de WhatsApp con un mensaje inicial ya escrito. */
@@ -159,15 +160,17 @@ export const services: Service[] = [
     id: "oficina",
     name: "Oficina Protegida",
     segment: "oficinas",
-    price: 640_000,
+    price: 768_000,
     featured: true,
-    summary: "Para negocios que guardan datos sensibles de sus clientes: equipos, cuentas de correo, copias de seguridad y una prueba de phishing a tu equipo, con una charla para que nadie vuelva a caer.",
-    duration: "5 días hábiles",
+    summary: "Para negocios que guardan datos sensibles de sus clientes: equipos, tu Microsoft 365 o Google Workspace revisado a fondo, copias de seguridad y una prueba de phishing a tu equipo, con una charla para que nadie vuelva a caer.",
+    duration: "5 a 7 días hábiles",
     modality: "Presencial - remoto",
-    scope: "Hasta 10 equipos y 10 cuentas de correo.",
+    scope: "Hasta 10 equipos y 10 cuentas de correo de Microsoft 365 o Google Workspace.",
     includes: [
       "Equipos: actualizaciones, antivirus, disco cifrado, quién es administrador",
-      "Google Workspace o Microsoft 365: verificación en dos pasos, reenvíos ocultos y archivos compartidos de más",
+      "Auditoría de Microsoft 365 o Google Workspace: verificación en dos pasos, administradores y permisos de más, reglas de reenvío ocultas y aplicaciones conectadas",
+      "Archivos compartidos con enlace público en OneDrive, SharePoint o Google Drive",
+      "Protección del correo: SPF, DKIM y DMARC, filtros contra phishing y alertas de inicio de sesión sospechoso",
       "Copias de seguridad, con una prueba real de restauración",
       "Red de la oficina e impresoras",
       "Simulación de phishing a tu equipo y charla de 1 hora con los resultados",
