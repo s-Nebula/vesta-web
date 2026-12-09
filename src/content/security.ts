@@ -18,6 +18,8 @@ export const contact = {
   city: "Santa Marta, Magdalena",
   coverage: "Presencial en Santa Marta · Remoto en toda Colombia",
   github: "https://github.com/s-Nebula",
+  /** Enlace para dejar una reseña en el Perfil de Empresa de Google. */
+  resenasGoogle: "https://g.page/r/CeBjTn2cxyX-EAI/review",
   tiktok: "https://www.tiktok.com/@nebulagnu",
   tiktokHandle: "@nebulagnu",
   email: company.email,

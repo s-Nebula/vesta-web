@@ -75,6 +75,11 @@ export function SecurityFooter({ brand = "vesta" }: { brand?: "vesta" | "nebula"
                   TikTok {contact.tiktokHandle}
                 </a>
               </li>
+              <li>
+                <a className={col} href={contact.resenasGoogle} target="_blank" rel="noopener noreferrer">
+                  Reseñas en Google
+                </a>
+              </li>
             </ul>
           </div>
           <div>

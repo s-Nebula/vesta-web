@@ -28,7 +28,7 @@ import { ContactForm } from "@/components/security/ContactForm";
 import { IconBadge } from "@/components/security/illustrations";
 import { JsonLd } from "@/lib/seo";
 import { site, company } from "@/content/site";
-import { services, waLink } from "@/content/security";
+import { contact, services, waLink } from "@/content/security";
 import {
   cifrasSantaMarta,
   faqSantaMarta,
@@ -369,7 +369,12 @@ export default function Page() {
       {/* Preguntas */}
       <section className="border-t border-night-600 py-16 md:py-24">
         <div className="sx-wrap grid gap-12 lg:grid-cols-12">
-          <Head className="lg:col-span-4" label="Preguntas frecuentes" title="Lo que más me preguntan en Santa Marta." />
+          <div className="lg:col-span-4">
+            <Head label="Preguntas frecuentes" title="Lo que más me preguntan en Santa Marta." />
+            <a href={contact.resenasGoogle} target="_blank" rel="noopener noreferrer" className="sx-arrow mt-8">
+              ¿Ya trabajamos juntos? Déjame una reseña en Google <ArrowRight aria-hidden="true" className="size-4" />
+            </a>
+          </div>
           <div className="lg:col-span-8">
             <SxFaq items={faqSantaMarta} />
           </div>
