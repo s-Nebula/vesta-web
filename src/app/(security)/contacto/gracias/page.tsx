@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { securityMeta } from "@/components/security/parts";
-import { waLink } from "@/content/security";
+import { contact, waLink } from "@/content/security";
 
 export const metadata = {
   ...securityMeta("Recibí tu mensaje", "Confirmación del formulario de contacto.", "/contacto/gracias/"),
@@ -31,6 +31,13 @@ export default function Page() {
           Volver al inicio
         </Link>
       </div>
+      <p className="mt-12 border-t border-night-600 pt-6 text-[0.95rem] text-mist">
+        ¿Ya trabajamos juntos?{" "}
+        <a href={contact.resenasGoogle} target="_blank" rel="noopener noreferrer" className="text-violet-300 underline underline-offset-4 hover:text-violet-200">
+          Déjame una reseña en Google
+        </a>
+        : es lo que más ayuda a que otros negocios me encuentren.
+      </p>
     </div>
   );
 }
