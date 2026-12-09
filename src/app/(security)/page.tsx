@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ChecklistBand, ContactBand, Head, Ribbon, ServiceCard, SxFaq, securityMeta } from "@/components/security/parts";
+import { AuditIllustration, IconBadge, stepIcons } from "@/components/security/illustrations";
 import { JsonLd } from "@/lib/seo";
 import { allPosts, formatDate } from "@/lib/blog";
 import { site, company } from "@/content/site";
@@ -152,7 +153,22 @@ export default function Page() {
             {segments.map((seg, i) => {
               const pick = services.find((s) => s.id === seg.pick)!;
               return (
-                <li key={seg.id} className="sx-panel flex flex-col p-7 md:p-8">
+                <li key={seg.id} className="sx-panel flex flex-col overflow-hidden">
+                  <div className="relative aspect-[16/7] overflow-hidden border-b border-night-600">
+                    <img
+                      src={`/img/seguridad/${seg.id}-960.webp`}
+                      srcSet={`/img/seguridad/${seg.id}-480.webp 480w, /img/seguridad/${seg.id}-960.webp 960w`}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      alt={seg.alt}
+                      width={960}
+                      height={640}
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-cover"
+                    />
+                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-violet-700/35 via-transparent to-transparent mix-blend-multiply" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-7 md:p-8">
                   <div className="flex items-baseline justify-between gap-4">
                     <h3 className="sx-h3">{seg.name}</h3>
                     <span className="sx-mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
@@ -162,6 +178,7 @@ export default function Page() {
                   <Link href={`/servicios/#${pick.id}`} className="sx-arrow mt-6">
                     {pick.name} <ArrowRight aria-hidden="true" className="size-4" />
                   </Link>
+                  </div>
                 </li>
               );
             })}
@@ -197,8 +214,8 @@ export default function Page() {
       {/* Cómo trabajo */}
       <section className="py-20 md:py-28">
         <div className="sx-wrap grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
           <Head
-            className="lg:col-span-5"
             label="Cómo trabajo"
             title={
               <>
@@ -207,10 +224,27 @@ export default function Page() {
             }
             lead="Siempre con autorización por escrito. Si encuentro algo crítico durante las pruebas, te aviso ese mismo día."
           />
+          <figure className="mt-10 overflow-hidden rounded-2xl border border-night-600">
+            <img
+              src="/img/seguridad/trabajo-960.webp"
+              srcSet="/img/seguridad/trabajo-480.webp 480w, /img/seguridad/trabajo-960.webp 960w"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              alt="Manos escribiendo código en un portátil"
+              width={960}
+              height={640}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </figure>
+          </div>
           <ol className="lg:col-span-7">
             {steps.map((st, i) => (
               <li key={st.title} className="grid grid-cols-[3.2rem_1fr] gap-4 border-t border-night-600 py-6 last:border-b">
-                <span className="sx-mono pt-1 text-sm text-violet-300">{String(i + 1).padStart(2, "0")}</span>
+                <div className="flex flex-col items-start gap-2">
+                  <IconBadge icon={stepIcons[i]} />
+                  <span className="sx-mono text-xs text-violet-300">{String(i + 1).padStart(2, "0")}</span>
+                </div>
                 <div>
                   <h3 className="text-[1.15rem] font-semibold tracking-[-0.015em]">{st.title}</h3>
                   <p className="mt-1 text-mist">{st.text}</p>
@@ -224,7 +258,9 @@ export default function Page() {
       {/* Metodología y estándares */}
       <section className="border-t border-night-600 py-20 md:py-28">
         <div className="sx-wrap">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
           <Head
+            className="lg:col-span-7"
             label="Metodología y estándares"
             title={
               <>
@@ -233,6 +269,8 @@ export default function Page() {
             }
             lead="No improviso: cada servicio sigue metodologías internacionales y cumple la ley colombiana. Son marcos de trabajo, no una certificación ISO."
           />
+          <AuditIllustration className="mx-auto hidden w-full max-w-md lg:col-span-5 lg:block" />
+          </div>
           <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {estandares.map(([name, desc]) => (
               <li key={name} className="sx-panel flex flex-col p-6 md:p-7">

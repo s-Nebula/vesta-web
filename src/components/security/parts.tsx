@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus, ShieldCheck } from "lucide-react";
+import { IconBadge, serviceIcons } from "@/components/security/illustrations";
 import { site } from "@/content/site";
 import { contact, formatCop, marca, sinIva, waLink, type QA, type Service } from "@/content/security";
 
@@ -75,10 +76,10 @@ export function ServiceCard({ s, index }: { s: Service; index: number }) {
   return (
     <Link href={`/servicios/#${s.id}`} className="sx-panel group flex h-full flex-col p-6 transition-colors hover:border-violet-500/60">
       <div className="flex items-start justify-between gap-4">
-        <span className="sx-mono text-xs text-dim">{String(index + 1).padStart(2, "0")}</span>
+        <IconBadge icon={serviceIcons[s.id] ?? ShieldCheck} />
         <span className="sx-chip">{s.modality}</span>
       </div>
-      <h3 className="sx-h3 mt-8">{s.name}</h3>
+      <h3 className="sx-h3 mt-6">{s.name}</h3>
       <p className="mt-3 flex-1 text-[0.93rem] leading-relaxed text-mist">{s.summary}</p>
       <div className="mt-7 flex items-end justify-between gap-4 border-t border-night-600 pt-5">
         <Price value={s.price} per={s.per} size="sm" />
