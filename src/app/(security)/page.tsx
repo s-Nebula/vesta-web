@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ChecklistBand, ContactBand, Head, Ribbon, ServiceCard, SxFaq, securityMeta } from "@/components/security/parts";
 import { AuditIllustration, IconBadge, stepIcons } from "@/components/security/illustrations";
 import { JsonLd } from "@/lib/seo";
-import { allPosts, formatDate } from "@/lib/blog";
+import { fechaCo, noticias } from "@/lib/noticias";
 import { site, company } from "@/content/site";
 import { apps } from "@/content/apps";
 import { certifications, faq, formatCop, marca, segments, services, sinIva, steps } from "@/content/security";
@@ -83,7 +83,7 @@ function FindingCard() {
 
 export default function Page() {
   const featured = services.filter((s) => s.featured);
-  const posts = allPosts().slice(0, 3);
+  const ultimas = noticias().slice(0, 3);
 
   return (
     <>
@@ -379,35 +379,36 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Blog */}
-      {posts.length > 0 && (
+      {/* Noticias */}
+      {ultimas.length > 0 && (
         <section className="py-20 md:py-28">
           <div className="sx-wrap">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <Head
-                label="Blog"
+                label="Noticias"
                 title={
                   <>
-                    Seguridad explicada <span className="sx-em">sin tecnicismos.</span>
+                    Lo que está pasando <span className="sx-em">en ciberseguridad.</span>
                   </>
                 }
               />
-              <Link href="/blog/" className="sx-arrow">
-                Todos los artículos <ArrowRight aria-hidden="true" className="size-4" />
+              <Link href="/noticias/" className="sx-arrow">
+                Todas las noticias <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
             </div>
             <ul className="mt-12 grid gap-10 md:grid-cols-3">
-              {posts.map((p) => (
-                <li key={p.slug} className="border-t border-night-500 pt-5">
+              {ultimas.map((n) => (
+                <li key={n.enlace} className="border-t border-night-500 pt-5">
                   <p className="sx-mono text-[0.8rem] text-dim">
-                    {formatDate(p.date)} · {p.minutes} min
+                    {fechaCo(n.fecha)} · {n.origen.nombre}
                   </p>
                   <h3 className="mt-3 text-[1.2rem] font-medium leading-snug tracking-[-0.02em]">
-                    <Link href={`/blog/${p.slug}/`} className="hover:text-violet-200">
-                      {p.title}
-                    </Link>
+                    <a href={n.enlace} target="_blank" rel="noopener noreferrer nofollow" className="hover:text-violet-200">
+                      {n.titulo}
+                      <ArrowUpRight aria-hidden="true" className="ml-1 inline size-4 align-baseline text-dim" />
+                    </a>
                   </h3>
-                  <p className="mt-3 text-[0.92rem] leading-relaxed text-mist">{p.description}</p>
+                  {n.resumen && <p className="mt-3 text-[0.92rem] leading-relaxed text-mist">{n.resumen}</p>}
                 </li>
               ))}
             </ul>

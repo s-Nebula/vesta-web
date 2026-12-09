@@ -1,10 +1,12 @@
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { Head, securityMeta } from "@/components/security/parts";
 import { JsonLd } from "@/lib/seo";
-import { allPosts, formatDate } from "@/lib/blog";
 import { site, company } from "@/content/site";
 import { nebulaPdf } from "@/content/apps";
+
+/** AAAA-MM-DD → «9 de diciembre de 2026». */
+const formatDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export const metadata = securityMeta(
   "Nebula PDF · Traduce libros de ciberseguridad sin romper los comandos",
@@ -123,7 +125,6 @@ function BeforeAfter() {
 }
 
 export default function Page() {
-  const posts = allPosts().filter((p) => p.app === "nebula-pdf");
   return (
     <>
       <JsonLd
@@ -257,11 +258,7 @@ export default function Page() {
             <p className="sx-mono mt-1 break-all text-[0.85rem] text-mist">{nebulaPdf.certSha256}</p>
             <p className="mt-6 border-l pl-4 text-[0.95rem] text-mist" style={{ borderColor: BLUE }}>
               Versión firmada por FORBIDDEN S.A.S. Si instalaste la beta 1.0.0, desinstálala antes: la firma cambió y Android no deja instalar una
-              encima de la otra.{" "}
-              <Link href="/blog/nebula-pdf-1-0-1/" className="sx-link">
-                Más detalles
-              </Link>
-              .
+              encima de la otra.
             </p>
           </div>
           <div className="sx-panel p-8 md:p-10 lg:col-span-5">
@@ -280,39 +277,6 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Artículos */}
-      <section className="border-t border-night-600 py-20 md:py-24">
-        <div className="sx-wrap">
-          <Head
-            label="Blog de Nebula PDF"
-            title={
-              <>
-                Novedades y <span className="sx-em">guías.</span>
-              </>
-            }
-          />
-          {posts.length === 0 ? (
-            <p className="mt-8 text-mist">Pronto habrá artículos.</p>
-          ) : (
-            <ul className="mt-12 grid gap-4 md:grid-cols-2">
-              {posts.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/blog/${p.slug}/`} className="sx-panel group flex h-full flex-col p-7 transition-colors hover:border-night-500">
-                    <p className="sx-mono text-[0.8rem] text-dim">
-                      {formatDate(p.date)} · {p.minutes} min
-                    </p>
-                    <h3 className="mt-3 text-[1.3rem] font-medium leading-snug tracking-[-0.025em]">{p.title}</h3>
-                    <p className="mt-3 flex-1 text-[0.93rem] leading-relaxed text-mist">{p.description}</p>
-                    <span className="sx-arrow mt-5" style={{ color: BLUE_TEXT }}>
-                      Leer <ArrowRight aria-hidden="true" className="size-4" />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
     </>
   );
 }

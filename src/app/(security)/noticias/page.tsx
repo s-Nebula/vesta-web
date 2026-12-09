@@ -84,11 +84,7 @@ export default function Page() {
                 </a>
               </span>
             ))}
-            . Vesta Security no está afiliada a estas fuentes. Para análisis propios, mira el{" "}
-            <Link href="/blog/" className="underline underline-offset-4 hover:text-mist">
-              blog
-            </Link>
-            .
+            . Vesta Security no está afiliada a estas fuentes.
           </p>
         </div>
       </section>
