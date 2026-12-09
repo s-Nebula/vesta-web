@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { docHref, href, locales, type DocKey, type PageKey } from "@/i18n";
 import { allPosts } from "@/lib/blog";
+import { actualizado } from "@/lib/noticias";
 
 export const dynamic = "force-static";
 
@@ -28,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: u.includes("politica") ? 0.5 : 0.85,
     })),
     { url: `${site.url}/checklist-seguridad/`, lastModified: new Date("2026-12-08"), changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${site.url}/noticias/`, lastModified: new Date(actualizado), changeFrequency: "daily" as const, priority: 0.6 },
     { url: `${site.url}/blog/`, lastModified: new Date("2026-11-26"), changeFrequency: "weekly" as const, priority: 0.8 },
     ...allPosts().map((p) => ({ url: `${site.url}/blog/${p.slug}/`, lastModified: new Date(p.date), changeFrequency: "yearly" as const, priority: 0.7 })),
   ];
