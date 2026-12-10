@@ -1093,3 +1093,10 @@
     }
   }
 }
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .tabla-entra > tr {
+      animation: iv-entra 260ms var(--sx-ease) both;
+    }
+  }
+}

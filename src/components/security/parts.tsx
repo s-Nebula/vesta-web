@@ -105,10 +105,10 @@ export function ServiceDetail({ s }: { s: Service }) {
             height={640}
             loading="lazy"
             decoding="async"
-            className="mb-7 aspect-[16/9] w-full rounded-2xl border border-night-600 object-cover"
+            className="mb-6 aspect-[16/9] w-full rounded-xl border border-night-600 object-cover"
           />
         )}
-        <h3 className="sx-h3 !text-[1.6rem]">{s.name}</h3>
+        <h3 className="sx-h3 !text-[1.5rem]">{s.name}</h3>
         <div className="mt-5">
           <Price value={s.price} per={s.per} />
         </div>
@@ -129,7 +129,7 @@ export function ServiceDetail({ s }: { s: Service }) {
         <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
           {s.includes.map((i) => (
             <li key={i} className="flex gap-3 text-[0.95rem]">
-              <span aria-hidden="true" className="sx-mono mt-[0.2rem] text-xs text-violet-400">
+              <span aria-hidden="true" className="sx-mono mt-0.5 text-xs text-dim">
                 +
               </span>
               <span>{i}</span>
@@ -137,7 +137,7 @@ export function ServiceDetail({ s }: { s: Service }) {
           ))}
         </ul>
         {(s.needs || s.note) && (
-          <div className="mt-7 space-y-2 border-l border-violet-500/50 pl-5 text-[0.9rem] text-mist">
+          <div className="mt-7 space-y-2 border-l border-night-500 pl-5 text-[0.9rem] text-mist">
             {s.needs && (
               <p>
                 <span className="text-haze">Lo que necesito de ti:</span> {s.needs}
