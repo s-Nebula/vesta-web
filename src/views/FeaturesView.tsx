@@ -8,7 +8,7 @@ import { docHref, type Locale } from "@/i18n";
 const copy = {
   es: {
     kicker: "Funcionalidades",
-    title: "Cada función, con su propósito y sus límites.",
+    title: "Cada función, con su propósito y sus límites",
     lead: "Lo que hacen Vesta Padre y Vesta Tracker en la versión 1.1: para qué sirve cada función, cómo se usa, dónde se gestiona y qué autorización necesita.",
     index: "Índice",
     indexAria: "Índice de funcionalidades",
@@ -25,7 +25,7 @@ const copy = {
   },
   en: {
     kicker: "Features",
-    title: "Every feature, with its purpose and its limits.",
+    title: "Every feature, with its purpose and its limits",
     lead: "What Vesta Parent and Vesta Tracker do in version 1.1: what each feature is for, how to use it, where it is managed and what authorisation it needs.",
     index: "Contents",
     indexAria: "Feature index",

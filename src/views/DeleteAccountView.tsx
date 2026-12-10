@@ -6,7 +6,7 @@ import { docHref, type Locale } from "@/i18n";
 const copy = {
   es: {
     kicker: "Eliminar cuenta",
-    title: "Eliminar tu cuenta de Vesta y sus datos.",
+    title: "Eliminar tu cuenta de Vesta y sus datos",
     lead: `Vesta Padre y Vesta Tracker son apps de Vesta Security, operadas por ${company.legalName}. Puedes eliminar tu cuenta desde la app en un minuto o pedirlo por correo sin tenerla instalada.`,
     appTitle: "Desde la app (inmediato)",
     appSteps: [
@@ -45,7 +45,7 @@ const copy = {
   },
   en: {
     kicker: "Delete account",
-    title: "Delete your Vesta account and its data.",
+    title: "Delete your Vesta account and its data",
     lead: `Vesta Parent and Vesta Tracker are Vesta Security apps, operated by ${company.legalName}. You can delete your account from the app in a minute, or ask for it by e-mail without having the app installed.`,
     appTitle: "From the app (immediate)",
     appSteps: [

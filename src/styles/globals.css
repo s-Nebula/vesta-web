@@ -1100,3 +1100,14 @@
     }
   }
 }
+@layer components {
+  /* Vesta: los teléfonos del encabezado entran una vez, suave y escalonado. */
+  @media (prefers-reduced-motion: no-preference) {
+    .dev-entra {
+      animation: iv-entra 600ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+    }
+    .dev-entra + .dev-entra {
+      animation-delay: 300ms;
+    }
+  }
+}

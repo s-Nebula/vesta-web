@@ -23,7 +23,7 @@ export function Device({ shot, className = "", priority = false, sizesAttr }: Pr
   const dims = isPhone ? { width: s, height: Math.round((s * 2340) / 1080) } : { width: s, height: Math.round(s * 0.6573) };
   return (
     <div
-      className={`${isPhone ? "rounded-[2.1rem] p-[7px]" : "rounded-[1.4rem] p-[9px]"} bg-wine-950 shadow-[0_30px_60px_-30px_rgba(44,16,27,.55),0_0_0_1px_rgba(44,16,27,.9)] ${className}`}
+      className={`${isPhone ? "rounded-[2.1rem] p-[7px]" : "rounded-[1.4rem] p-[9px]"} bg-wine-950 shadow-[0_24px_48px_-24px_rgba(0,0,0,.35),0_0_0_1px_rgba(0,0,0,.6)] ${priority ? "dev-entra" : ""} ${className}`}
     >
       <img
         src={url(s)}

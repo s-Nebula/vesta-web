@@ -21,7 +21,7 @@ const WEB_APP_URL = "https://app.vestasecurity.date";
 const copy = {
   es: {
     eyebrow: "Para familias con hijos en Android",
-    title: "Saber que tu hijo está bien, sin tener que espiar su teléfono.",
+    title: "Saber que tu hijo está bien, sin tener que espiar su teléfono",
     lead: (
       <>
         Vesta son dos aplicaciones: <strong className="font-semibold text-ink">Vesta Padre</strong>, en tu teléfono, y{" "}
@@ -31,7 +31,7 @@ const copy = {
     ),
     cta: "Descargar aplicaciones",
     webCta: "Abrir Vesta Padre en la web",
-    webTitle: "Vesta Padre también en el navegador.",
+    webTitle: "Vesta Padre también en el navegador",
     webLead: "Consulta el panel desde el ordenador, un iPhone o cualquier navegador, con tu misma cuenta de tutor. El teléfono del menor sigue necesitando Vesta Tracker para Android.",
     more: "Cómo funciona",
     shotTracker: "Vesta Tracker en el dispositivo del menor",
@@ -45,7 +45,7 @@ const copy = {
       ["Documentos", "Versión 1.1 · 22 nov. 2026"],
     ],
     whatLabel: "Qué es Vesta",
-    whatTitle: "Una forma de cuidar el teléfono de tu hijo que él también entiende.",
+    whatTitle: "Una forma de cuidar el teléfono de tu hijo que él también entiende",
     problemTitle: "Lo que vemos en casa",
     problem:
       "Los niños tienen teléfono cada vez antes. Queremos saber si llegaron al colegio, cuánto rato pasan en cada aplicación o si alguna no es para su edad. Muchas herramientas lo resuelven recopilando todo, en silencio.",
@@ -54,7 +54,7 @@ const copy = {
       "Solo activa lo que autorizas, explica cada función antes de usarla y deja que tu hijo vea qué se comparte, pida permiso o más tiempo, y avise si necesita ayuda. Si quitas una autorización, esa función se apaga.",
     note: "Vesta no sustituye la conversación en familia ni los servicios de emergencia.",
     platformLabel: "La plataforma",
-    platformTitle: "Una app para ti, otra para tu hijo.",
+    platformTitle: "Una app para ti, otra para tu hijo",
     platformLead: "Vesta Padre decide y consulta. Vesta Tracker informa y aplica las reglas, incluso sin conexión.",
     padreWhere: "En el teléfono del padre, la madre o el tutor.",
     trackerWhere: "En el teléfono o la tableta del menor.",
@@ -82,14 +82,14 @@ const copy = {
     exchangeAria: "Qué circula entre las aplicaciones",
     platformLink: "Ver la plataforma en detalle",
     howLabel: "Cómo empezar",
-    howTitle: "Cinco pasos y unos diez minutos.",
+    howTitle: "Cinco pasos y unos diez minutos",
     howLead: "Todo se hace desde Vesta Padre menos la vinculación, que se completa en el teléfono del menor escaneando un código QR.",
     featuresLabel: "Funcionalidades",
-    featuresTitle: "Qué puede hacer Vesta.",
+    featuresTitle: "Qué puede hacer Vesta",
     featuresLead: "Cada función explicada con su propósito, cómo se usa y sus límites.",
     newTag: "Nuevo",
     privacyLabel: "Privacidad",
-    privacyTitle: "Nada se recopila sin una autorización expresa.",
+    privacyTitle: "Nada se recopila sin una autorización expresa",
     privacyLead:
       "Conceder un permiso de Android no basta: tratar los datos de un menor requiere la autorización de su representante legal, finalidad por finalidad.",
     privacyItems: [
@@ -104,10 +104,10 @@ const copy = {
     aboutLabel: "Quiénes somos",
     aboutLink: "Nuestros valores y compromisos",
     downloadsLabel: "Descarga",
-    downloadsTitle: "Vesta Padre y Vesta Tracker.",
+    downloadsTitle: "Vesta Padre y Vesta Tracker",
     downloadsLead: "Vesta se distribuye para Android como archivos APK. Revisa los requisitos antes de instalar.",
     faqLabel: "Preguntas frecuentes",
-    faqTitle: "Antes de empezar.",
+    faqTitle: "Antes de empezar",
     faqMore: (
       <>
         ¿No encuentras tu respuesta? Consulta la{" "}
@@ -120,7 +120,7 @@ const copy = {
   },
   en: {
     eyebrow: "For families with children on Android",
-    title: "Know your child is okay, without spying on their phone.",
+    title: "Know your child is okay, without spying on their phone",
     lead: (
       <>
         Vesta is two apps: <strong className="font-semibold text-ink">Vesta Parent</strong>, on your phone, and{" "}
@@ -141,7 +141,7 @@ const copy = {
       ["Documents", "Version 1.1 · 22 Nov 2026"],
     ],
     whatLabel: "What Vesta is",
-    whatTitle: "A way to look after your child's phone that they understand too.",
+    whatTitle: "A way to look after your child's phone that they understand too",
     problemTitle: "What we see at home",
     problem:
       "Children get phones earlier and earlier. We want to know whether they got to school, how long they spend in each app, or whether an app isn't right for their age. Many tools solve this by quietly collecting everything.",
@@ -150,7 +150,7 @@ const copy = {
       "It only turns on what you authorise, explains each feature before it is used, and lets your child see what is shared, ask for permission or more time, and call for help. If you withdraw an authorisation, that feature switches off.",
     note: "Vesta does not replace family conversations or emergency services.",
     platformLabel: "The platform",
-    platformTitle: "One app for you, one for your child.",
+    platformTitle: "One app for you, one for your child",
     platformLead: "Vesta Parent decides and checks. Vesta Tracker reports and applies the rules, even offline.",
     padreWhere: "On the parent's or guardian's phone.",
     trackerWhere: "On the minor's phone or tablet.",
@@ -178,14 +178,14 @@ const copy = {
     exchangeAria: "What travels between the apps",
     platformLink: "See the platform in detail",
     howLabel: "Getting started",
-    howTitle: "Five steps and about ten minutes.",
+    howTitle: "Five steps and about ten minutes",
     howLead: "Everything is done from Vesta Parent except linking, which is completed on the minor's phone by scanning a QR code.",
     featuresLabel: "Features",
-    featuresTitle: "What Vesta can do.",
+    featuresTitle: "What Vesta can do",
     featuresLead: "Each feature explained with its purpose, how to use it and its limits.",
     newTag: "New",
     privacyLabel: "Privacy",
-    privacyTitle: "Nothing is collected without express authorisation.",
+    privacyTitle: "Nothing is collected without express authorisation",
     privacyLead:
       "Granting an Android permission is not enough: processing a minor's data requires authorisation from their legal representative, purpose by purpose.",
     privacyItems: [
@@ -200,13 +200,13 @@ const copy = {
     aboutLabel: "About us",
     aboutLink: "Our values and commitments",
     webCta: "Open Vesta Parent on the web",
-    webTitle: "Vesta Parent in your browser too.",
+    webTitle: "Vesta Parent in your browser too",
     webLead: "Use the dashboard from a computer, an iPhone or any browser, with the same guardian account. The minor's phone still needs Vesta Tracker for Android.",
     downloadsLabel: "Download",
-    downloadsTitle: "Vesta Parent and Vesta Tracker.",
+    downloadsTitle: "Vesta Parent and Vesta Tracker",
     downloadsLead: "Vesta is distributed for Android as APK files. Check the requirements before installing.",
     faqLabel: "Frequently asked questions",
-    faqTitle: "Before you start.",
+    faqTitle: "Before you start",
     faqMore: (
       <>
         Can't find your answer? See the{" "}
