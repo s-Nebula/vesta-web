@@ -11,7 +11,7 @@ import { docHref, href, type Locale } from "@/i18n";
 const copy = {
   es: {
     kicker: "Descargas",
-    title: "Vesta Padre y Vesta Tracker para Android.",
+    title: "Vesta Padre y Vesta Tracker para Android",
     lead: "Se instalan en teléfonos distintos: Vesta Padre en el del adulto responsable y Vesta Tracker en el del menor. Ambas requieren Android 7.0 o superior.",
     appsAria: "Aplicaciones",
     apkTitle: "Instalación desde APK",
@@ -52,7 +52,7 @@ const copy = {
   },
   en: {
     kicker: "Downloads",
-    title: "Vesta Parent and Vesta Tracker for Android.",
+    title: "Vesta Parent and Vesta Tracker for Android",
     lead: "They are installed on different phones: Vesta Parent on the responsible adult's and Vesta Tracker on the minor's. Both require Android 7.0 or later.",
     appsAria: "Apps",
     apkTitle: "Installing from an APK",

@@ -10,7 +10,7 @@ import { docHref, href, type Locale } from "@/i18n";
 
 const copy = {
   es: {
-    title: "Dos aplicaciones que trabajan juntas.",
+    title: "Dos aplicaciones que trabajan juntas",
     lead: "Vesta Padre es la aplicación del adulto responsable y Vesta Tracker se instala en el teléfono del menor. Se vinculan con un código QR y se coordinan a través de los servidores de Vesta.",
     relation: "Cómo se relacionan",
     padreBox: "Crea perfiles y códigos, define reglas, autoriza finalidades, consulta la información y responde peticiones.",
@@ -55,9 +55,9 @@ const copy = {
     shotLink: "Vinculación",
     shotActive: "Protección activa",
     howLabel: "Cómo empezar",
-    howTitle: "Cinco pasos, dos teléfonos.",
+    howTitle: "Cinco pasos, dos teléfonos",
     permLabel: "Requisitos y permisos",
-    permTitle: "Qué pide Android y para qué.",
+    permTitle: "Qué pide Android y para qué",
     permLead:
       "Dos teléfonos con Android 7.0 o superior e internet. Cada permiso del sistema se pide para una función concreta y no sustituye la autorización de la finalidad.",
     permHead: ["Permiso de Android", "Aplicación", "Para qué se usa", "Finalidad"],
@@ -70,7 +70,7 @@ const copy = {
       ["Notificaciones", "Ambas", "Recibir alertas y peticiones, y avisar de que la protección está activa.", "Alertas y eventos"],
     ],
     limitsLabel: "Límites",
-    limitsTitle: "Lo que Vesta no puede garantizar.",
+    limitsTitle: "Lo que Vesta no puede garantizar",
     limitsLead: "Lo decimos claro, como en los Términos y condiciones.",
     limitsLink: "Términos, sección 8",
     limits: [
@@ -86,7 +86,7 @@ const copy = {
     guide: "Leer la guía de usuario",
   },
   en: {
-    title: "Two apps that work together.",
+    title: "Two apps that work together",
     lead: "Vesta Parent is the responsible adult's app, and Vesta Tracker is installed on the minor's phone. They are linked with a QR code and coordinate through Vesta's servers.",
     relation: "How they relate",
     padreBox: "Creates profiles and codes, sets rules, authorises purposes, views information and answers requests.",
@@ -131,9 +131,9 @@ const copy = {
     shotLink: "Linking",
     shotActive: "Protection active",
     howLabel: "Getting started",
-    howTitle: "Five steps, two phones.",
+    howTitle: "Five steps, two phones",
     permLabel: "Requirements and permissions",
-    permTitle: "What Android asks for, and why.",
+    permTitle: "What Android asks for, and why",
     permLead:
       "Two phones with Android 7.0 or later and an Internet connection. Each system permission is requested for a specific feature and does not replace the purpose's authorisation.",
     permHead: ["Android permission", "App", "What it is used for", "Purpose"],
@@ -146,7 +146,7 @@ const copy = {
       ["Notifications", "Both", "Receive alerts and requests, and show that protection is active.", "Alerts and events"],
     ],
     limitsLabel: "Limits",
-    limitsTitle: "What Vesta cannot guarantee.",
+    limitsTitle: "What Vesta cannot guarantee",
     limitsLead: "We say it plainly, as the Terms and Conditions do.",
     limitsLink: "Terms, section 8",
     limits: [

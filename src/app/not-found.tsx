@@ -15,7 +15,7 @@ export default function NotFound() {
         <div className="mt-6 grid gap-16 md:grid-cols-2">
           <section lang="es">
             <h1 className="sx-h2">
-              Esta página no existe <span className="sx-em">o cambió de lugar.</span>
+              Esta página no existe <span className="sx-em-hero">o cambió de lugar</span>
             </h1>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/" className="sx-btn sx-btn-primary">
@@ -28,7 +28,7 @@ export default function NotFound() {
           </section>
           <section lang="en">
             <h2 className="sx-h2">
-              This page does not exist <span className="sx-em">or has moved.</span>
+              This page does not exist <span className="sx-em-hero">or has moved</span>
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/en/" className="sx-btn sx-btn-ghost">

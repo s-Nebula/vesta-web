@@ -18,7 +18,7 @@ export default function Page() {
           label="Contacto"
           title={
             <>
-              Cuéntame qué <span className="sx-em">quieres proteger.</span>
+              Cuéntame qué <span className="sx-em-hero">quieres proteger</span>
             </>
           }
           lead="El primer paso es un diagnóstico gratuito de 30 minutos. Te respondo yo, no un vendedor."

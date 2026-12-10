@@ -11,7 +11,7 @@ import { docHref, type Locale } from "@/i18n";
 const copy = {
   es: {
     kicker: "Ayuda",
-    title: "Lo más habitual, resuelto en pocos pasos.",
+    title: "Lo más habitual, resuelto en pocos pasos",
     lead: "Instrucciones breves para los problemas frecuentes. Para el detalle completo, consulta la guía de usuario.",
     topicsAria: "Temas de ayuda",
     faqChip: "Preguntas frecuentes",
@@ -21,7 +21,7 @@ const copy = {
     moreTail: "cubre también alertas que no llegan, modo estudio y límites, apps o sitios que no se bloquean y servicios que se detienen.",
     faqTitle: "Preguntas frecuentes",
     contactLabel: "Contacto y soporte",
-    contactTitle: "Escríbenos.",
+    contactTitle: "Escríbenos",
     contactLead: "Canal oficial para soporte, consultas, reclamos y solicitudes sobre datos personales.",
     email: "Correo",
     phone: "Teléfono",
@@ -30,7 +30,7 @@ const copy = {
   },
   en: {
     kicker: "Help",
-    title: "The usual questions, solved in a few steps.",
+    title: "The usual questions, solved in a few steps",
     lead: "Short instructions for common problems. For full detail, see the user guide.",
     topicsAria: "Help topics",
     faqChip: "FAQ",
@@ -40,7 +40,7 @@ const copy = {
     moreTail: "also covers alerts that don't arrive, study mode and limits, apps or sites that aren't blocked, and services that stop.",
     faqTitle: "Frequently asked questions",
     contactLabel: "Contact and support",
-    contactTitle: "Write to us.",
+    contactTitle: "Write to us",
     contactLead: "The official channel for support, enquiries, complaints and requests about personal data.",
     email: "Email",
     phone: "Phone",

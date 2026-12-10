@@ -143,7 +143,6 @@ export default function Page() {
 
       {/* Portada */}
       <section className="relative overflow-hidden border-b border-night-600">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-0 size-[38rem] rounded-full blur-3xl" style={{ background: `${BLUE}14` }} />
         <div className="sx-wrap relative grid items-center gap-14 pb-16 pt-16 md:pb-24 md:pt-20 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="flex flex-wrap items-center gap-2">
@@ -153,7 +152,7 @@ export default function Page() {
               {nebulaPdf.beta && <span className="sx-chip">Beta</span>}
             </p>
             <h1 className="sx-display mt-7">
-              Traduce libros de hacking <span className="sx-em">sin romper los comandos.</span>
+              Traduce libros de hacking <span className="sx-em-hero" style={{ color: BLUE_TEXT }}>sin romper los comandos</span>
             </h1>
             <p className="sx-lead mt-7 max-w-xl">
               Nebula PDF toma un PDF en inglés (un artículo, un manual o un libro entero) y genera el mismo PDF en español: mismas páginas, mismas
@@ -181,7 +180,7 @@ export default function Page() {
             label="Modo ciberseguridad"
             title={
               <>
-                Lo técnico se queda <span className="sx-em">en inglés.</span>
+                Lo técnico se queda en inglés
               </>
             }
             lead="Un traductor normal convierte «reverse shell» en «concha inversa» y rompe los comandos. Nebula PDF los protege antes de traducir."
@@ -195,7 +194,7 @@ export default function Page() {
       {/* Características */}
       <section className="border-y border-night-600 bg-night-950/60 py-20 md:py-24">
         <div className="sx-wrap">
-          <Head label="Qué hace" title="Pensado para libros técnicos." />
+          <Head label="Qué hace" title="Pensado para libros técnicos" />
           <dl className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {features.map(([t, d]) => (
               <div key={t} className="sx-panel p-6">
@@ -217,7 +216,7 @@ export default function Page() {
             label="Por dentro"
             title={
               <>
-                Tu PDF <span className="sx-em">nunca sale</span> del teléfono.
+                Tu PDF nunca sale del teléfono
               </>
             }
             lead="La traducción y el OCR se hacen en el dispositivo. La app solo usa internet una vez, para descargar el modelo de idioma inglés-español."

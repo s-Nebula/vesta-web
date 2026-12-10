@@ -19,7 +19,7 @@ export default function Page() {
         <div className="lg:col-span-6">
           <p className="sx-label">Gratis · Nebula Auditor</p>
           <h1 className="sx-display mt-4">
-            {total} controles de seguridad que tu negocio <span className="sx-em">debería tener</span>.
+            {total} controles de seguridad que tu negocio <span className="sx-em-hero">debería tener</span>
           </h1>
           <p className="sx-lead mt-6 max-w-xl">
             Un checklist en lenguaje simple, pensado para comercios, oficinas y tiendas en línea en Colombia. Lo revisas en 15 minutos y sabes

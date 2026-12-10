@@ -113,11 +113,11 @@ export default function Page() {
       {/* Cabecera con foto de la bahía */}
       <section className="relative isolate overflow-hidden border-b border-night-600">
         <Imagen f={bahia} sizes="100vw" eager className="absolute inset-0 -z-10 size-full object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#120f24]/90 via-[#120f24]/70 to-[#120f24]/20" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0d14]/90 via-[#0b0d14]/70 to-[#0b0d14]/20" />
         <div className="sx-wrap py-20 text-white md:py-28">
-          <p className="sx-mono text-[0.8rem] uppercase tracking-[0.18em] text-violet-100">Santa Marta · Magdalena</p>
-          <h1 className="mt-5 max-w-3xl text-[clamp(2.3rem,1.5rem+3.6vw,4.4rem)] font-medium leading-[1.02] tracking-[-0.045em]">
-            Ciberseguridad en Santa Marta <span className="font-serif italic text-violet-100">para tu negocio.</span>
+          <p className="sx-mono text-[0.8rem] text-white/70">Santa Marta · Magdalena</p>
+          <h1 className="mt-5 max-w-3xl text-[clamp(2.3rem,1.5rem+3.6vw,4.4rem)] font-medium leading-[1.04] tracking-[-0.03em]">
+            Ciberseguridad en Santa Marta <span className="text-[#c6bcf4]">para tu negocio</span>
           </h1>
           <p className="mt-6 max-w-2xl text-[1.1rem] leading-relaxed text-white/85">
             Reviso la WiFi de tu local, tu datáfono, tu correo, tu página web y tu tienda en línea como lo haría un atacante, con autorización y
@@ -127,7 +127,7 @@ export default function Page() {
             <a href={waLink("Hola, tengo un negocio en Santa Marta y quiero el diagnóstico gratuito de seguridad.")} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-primary">
               Diagnóstico gratis por WhatsApp <ArrowRight aria-hidden="true" className="size-4" />
             </a>
-            <a href="#formulario" className="sx-btn border border-white/40 text-white hover:border-white">
+            <a href="#formulario" className="sx-btn border border-white/40 text-white hover:bg-white/10">
               Escribir por el formulario
             </a>
           </div>
@@ -140,7 +140,7 @@ export default function Page() {
           <dl className="grid gap-px overflow-hidden rounded-2xl border border-night-600 bg-night-600 sm:grid-cols-2 lg:grid-cols-4">
             {cifrasSantaMarta.map((c) => (
               <div key={c.valor} className="bg-night-900 p-6 md:p-7">
-                <dt className="text-[clamp(1.9rem,1.4rem+1.4vw,2.6rem)] font-medium tracking-[-0.04em] text-violet-300">{c.valor}</dt>
+                <dt className="text-[clamp(1.9rem,1.4rem+1.4vw,2.6rem)] font-medium tabular-nums tracking-[-0.02em] text-haze">{c.valor}</dt>
                 <dd className="mt-2 text-[0.92rem] leading-snug text-mist">{c.texto}</dd>
               </div>
             ))}
@@ -166,7 +166,7 @@ export default function Page() {
               label="La ciudad"
               title={
                 <>
-                  Santa Marta vive del turismo <span className="sx-em">y de sus pequeños negocios.</span>
+                  Santa Marta vive del turismo y de sus pequeños negocios
                 </>
               }
             />
@@ -203,7 +203,7 @@ export default function Page() {
               label="Sectores clave"
               title={
                 <>
-                  Los pequeños negocios <span className="sx-em">son mi prioridad.</span>
+                  Los pequeños negocios son mi prioridad
                 </>
               }
               lead="Son los que más ataques reciben y los que menos acceso tienen a una auditoría seria. Estos son los que más atiendo en Santa Marta:"
@@ -232,7 +232,7 @@ export default function Page() {
             label="Qué protegemos"
             title={
               <>
-                Todo lo que un atacante <span className="sx-em">buscaría en tu negocio.</span>
+                Todo lo que un atacante buscaría en tu negocio
               </>
             }
             lead="No vendo software ni equipos: reviso lo que ya tienes, te digo qué está mal y cómo arreglarlo, y vuelvo a probar cuando lo corrijas."
@@ -260,7 +260,7 @@ export default function Page() {
                 <Siren aria-hidden="true" className="size-4" /> Servicio urgente
               </p>
               <h2 className="sx-h2 mt-4">
-                ¿Te hackearon? <span className="sx-em">Respuesta en menos de 24 horas.</span>
+                ¿Te hackearon? Respuesta en menos de 24 horas
               </h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-mist">
                 Cuenta de WhatsApp o Instagram robada, correos enviados en tu nombre, archivos cifrados, una transferencia que no hiciste. Mientras
@@ -287,7 +287,7 @@ export default function Page() {
               label="Servicios"
               title={
                 <>
-                  Precio cerrado, <span className="sx-em">en pesos y con IVA.</span>
+                  Precio cerrado, en pesos y con IVA
                 </>
               }
               lead="Los que más piden los negocios de Santa Marta. Fuera de la ciudad se hacen en remoto o se suman los gastos de viaje, acordados antes."
@@ -311,14 +311,14 @@ export default function Page() {
             label="Cumplimiento"
             title={
               <>
-                ¿Te lo piden para <span className="sx-em">cumplir una norma?</span>
+                ¿Te lo piden para cumplir una norma?
               </>
             }
             lead="Un cliente grande, un banco, un pliego o un auditor te pide «evidencia de seguridad». Te entrego las pruebas técnicas, los hallazgos y la verificación de que los corregiste."
           />
           {(["Colombia", "Internacional"] as const).map((g) => (
             <div key={g} className="mt-12">
-              <h3 className="sx-mono text-[0.8rem] uppercase tracking-[0.16em] text-dim">{g === "Colombia" ? "Normas colombianas" : "Normas y marcos internacionales"}</h3>
+              <h3 className="sx-mono text-[0.8rem] text-dim">{g === "Colombia" ? "Normas colombianas" : "Normas y marcos internacionales"}</h3>
               <ul className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {normas
                   .filter((n) => n.grupo === g)
@@ -327,7 +327,7 @@ export default function Page() {
                       <h4 className="text-[1.05rem] font-semibold tracking-tight text-violet-200">{n.nombre}</h4>
                       <p className="mt-2 flex-1 text-[0.93rem] leading-relaxed text-mist">{n.que}</p>
                       <p className="mt-4 border-t border-night-600 pt-3 text-[0.9rem]">
-                        <span className="sx-mono text-[0.75rem] uppercase tracking-wider text-violet-300">Cómo ayudo · </span>
+                        <span className="sx-mono text-[0.78rem] text-dim">Cómo ayudo · </span>
                         {n.ayudo}
                       </p>
                     </li>
@@ -350,7 +350,7 @@ export default function Page() {
               label="Contacto"
               title={
                 <>
-                  Empieza con un <span className="sx-em">diagnóstico gratuito.</span>
+                  Empieza con un diagnóstico gratuito
                 </>
               }
               lead="30 minutos para conocer tu negocio y revisar lo que se ve desde internet. Te digo los tres riesgos más importantes, aunque no me contrates."
@@ -370,7 +370,7 @@ export default function Page() {
       <section className="border-t border-night-600 py-16 md:py-24">
         <div className="sx-wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Head label="Preguntas frecuentes" title="Lo que más me preguntan en Santa Marta." />
+            <Head label="Preguntas frecuentes" title="Lo que más me preguntan en Santa Marta" />
             <a href={contact.resenasGoogle} target="_blank" rel="noopener noreferrer" className="sx-arrow mt-8">
               ¿Ya trabajamos juntos? Déjame una reseña en Google <ArrowRight aria-hidden="true" className="size-4" />
             </a>
