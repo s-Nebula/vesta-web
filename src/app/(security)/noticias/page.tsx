@@ -20,7 +20,7 @@ export default function Page() {
             label="Noticias"
             title={
               <>
-                Lo que está pasando <span className="sx-em">en ciberseguridad.</span>
+                Lo que está pasando <span className="sx-em-hero">en ciberseguridad</span>
               </>
             }
             lead={

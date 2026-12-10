@@ -93,7 +93,7 @@ function Steps({ items }: { items: [string, string][] }) {
     <ol className="mt-6 space-y-0">
       {items.map(([t, d], i) => (
         <li key={t} className="grid grid-cols-[2.2rem_1fr] gap-3 border-t border-fin-linea py-4">
-          <span className="flex size-7 items-center justify-center rounded-full bg-[#0B6E4F] text-[0.86rem] font-bold text-white">{i + 1}</span>
+          <span className="flex size-7 items-center justify-center rounded-full bg-[#0B6E4F] text-[0.86rem] font-semibold text-white">{i + 1}</span>
           <div>
             <p className="font-semibold">{t}</p>
             <p className="mt-0.5 text-[0.93rem] text-fin-texto">{d}</p>
@@ -116,7 +116,7 @@ function PhoneMock() {
     <figure className="mx-auto w-full max-w-[20rem]">
       <div className="rounded-[2.2rem] border-[10px] border-[#16211d] bg-[#F5F8F6] p-4 text-[#16211d] shadow-2xl shadow-[#0B6E4F]/25">
         <div className="flex items-center justify-between">
-          <p className="font-bold">Cobros de hoy</p>
+          <p className="font-semibold">Cobros de hoy</p>
           <span className="rounded-full bg-[#E6F2EC] px-2 py-0.5 text-[0.78rem] font-semibold text-[#0B6E4F]">Al día</span>
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
@@ -127,19 +127,19 @@ function PhoneMock() {
           ].map(([k, v]) => (
             <div key={k} className="rounded-xl bg-white p-2 shadow-sm">
               <p className="text-[0.6rem] text-[#4b5d55]">{k}</p>
-              <p className="text-[0.88rem] font-bold">{v}</p>
+              <p className="text-[0.88rem] font-semibold">{v}</p>
             </div>
           ))}
         </div>
         <ul className="mt-3 space-y-2">
           {rows.map(([n, s, v, late]) => (
             <li key={n} className="flex items-center gap-2.5 rounded-xl bg-white p-2.5 shadow-sm">
-              <span className={`flex size-8 items-center justify-center rounded-full text-[0.86rem] font-bold ${late ? "bg-[#f9dedc] text-[#b3261e]" : "bg-[#E6F2EC] text-[#0B6E4F]"}`}>{n[0]}</span>
+              <span className={`flex size-8 items-center justify-center rounded-full text-[0.86rem] font-semibold ${late ? "bg-[#f9dedc] text-[#b3261e]" : "bg-[#E6F2EC] text-[#0B6E4F]"}`}>{n[0]}</span>
               <span className="flex-1">
                 <span className="block text-[0.86rem] font-semibold">{n}</span>
                 <span className={`block text-[0.76rem] ${late ? "text-[#b3261e]" : "text-[#4b5d55]"}`}>{s}</span>
               </span>
-              <span className="text-[0.86rem] font-bold">{v}</span>
+              <span className="text-[0.86rem] font-semibold">{v}</span>
             </li>
           ))}
         </ul>
@@ -153,7 +153,7 @@ function PhoneMock() {
 function Download_({ title, req, file, sha, label }: { title: string; req: string; file: string; sha: string; label: string }) {
   return (
     <div className="rounded-2xl border border-fin-linea bg-fin-tarjeta p-6">
-      <h3 className="text-xl font-bold">{title}</h3>
+      <h3 className="text-xl font-medium">{title}</h3>
       <p className="mt-1 text-[0.92rem] text-fin-texto">
         Versión {financial.version} · {req}.
       </p>
@@ -189,7 +189,7 @@ export default function Page() {
             <div className="lg:col-span-7">
               <p className="inline-flex rounded-full bg-fin-suave px-3 py-1 text-[0.88rem] font-semibold text-fin-acento">App de cobros para prestamistas</p>
               <h1 className="mt-6 font-[family-name:var(--font-grotesk)] text-[clamp(2.4rem,1.4rem+3.8vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
-                Sus cobros al día, sin cuadernos y <span className="text-fin-acento">sin perder un peso.</span>
+                Sus cobros al día, sin cuadernos y <span className="text-fin-acento">sin perder un peso</span>
               </h1>
               <p className="mt-6 max-w-xl text-[1.12rem] leading-relaxed text-fin-texto">
                 El cobrador registra cada pago en el celular, aunque no tenga señal. Usted ve en el computador cuánto se cobró, cuánto está en mora y
@@ -223,7 +223,7 @@ export default function Page() {
               {parts.map((p) => (
                 <li key={p.title} className="rounded-2xl border border-fin-linea bg-fin-tarjeta p-7">
                   <p.icon aria-hidden="true" className="size-7 text-fin-acento" />
-                  <h3 className="mt-5 text-lg font-bold">{p.title}</h3>
+                  <h3 className="mt-5 text-lg font-medium">{p.title}</h3>
                   <p className="mt-2 text-fin-texto">{p.text}</p>
                 </li>
               ))}
@@ -239,7 +239,7 @@ export default function Page() {
             <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
               {features.map(([t, d]) => (
                 <div key={t} className="border-l-[3px] border-[#E9B949] pl-5">
-                  <dt className="text-lg font-bold">{t}</dt>
+                  <dt className="text-lg font-medium">{t}</dt>
                   <dd className="mt-1.5 text-fin-texto">{d}</dd>
                 </div>
               ))}
@@ -254,11 +254,11 @@ export default function Page() {
             <p className="mt-4 max-w-2xl text-[1.05rem] text-fin-texto">Empezar toma unos minutos. Nosotros creamos su negocio y su usuario de dueño.</p>
             <div className="mt-10 grid gap-12 lg:grid-cols-2">
               <div>
-                <h3 className="text-xl font-bold">El dueño</h3>
+                <h3 className="text-xl font-medium">El dueño</h3>
                 <Steps items={owner} />
               </div>
               <div>
-                <h3 className="text-xl font-bold">El cobrador</h3>
+                <h3 className="text-xl font-medium">El cobrador</h3>
                 <Steps items={collector} />
               </div>
             </div>
@@ -282,7 +282,7 @@ export default function Page() {
             <ul className="grid gap-3 self-center sm:grid-cols-2 lg:col-span-7">
               {planItems.map((i) => (
                 <li key={i} className="flex gap-3 rounded-xl bg-white/10 p-4">
-                  <span aria-hidden="true" className="font-bold text-[#E9B949]">✓</span>
+                  <span aria-hidden="true" className="font-semibold text-[#E9B949]">✓</span>
                   {i}
                 </li>
               ))}
@@ -306,11 +306,11 @@ export default function Page() {
             </div>
             <div className="mt-12 grid gap-12 lg:grid-cols-2">
               <div>
-                <h3 className="text-xl font-bold">Cómo instalar en Android</h3>
+                <h3 className="text-xl font-medium">Cómo instalar en Android</h3>
                 <Steps items={installAndroid} />
               </div>
               <div>
-                <h3 className="text-xl font-bold">Cómo instalar en Windows</h3>
+                <h3 className="text-xl font-medium">Cómo instalar en Windows</h3>
                 <Steps items={installWindows} />
               </div>
             </div>
