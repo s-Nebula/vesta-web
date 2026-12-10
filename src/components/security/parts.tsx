@@ -74,7 +74,7 @@ export function Price({ value, per, size = "lg" }: { value: number; per?: "mes";
 /** Tarjeta compacta (portada). */
 export function ServiceCard({ s, index }: { s: Service; index: number }) {
   return (
-    <Link href={`/servicios/#${s.id}`} className="sx-panel group flex h-full flex-col p-6 transition-colors hover:border-violet-500/60">
+    <Link href={`/servicios/#${s.id}`} className="sx-panel group flex h-full flex-col p-6 transition-colors hover:border-night-500">
       <div className="flex items-start justify-between gap-4">
         <IconBadge icon={serviceIcons[s.id] ?? ShieldCheck} />
         <span className="sx-chip">{s.modality}</span>
@@ -83,7 +83,7 @@ export function ServiceCard({ s, index }: { s: Service; index: number }) {
       <p className="mt-3 flex-1 text-[0.93rem] leading-relaxed text-mist">{s.summary}</p>
       <div className="mt-7 flex items-end justify-between gap-4 border-t border-night-600 pt-5">
         <Price value={s.price} per={s.per} size="sm" />
-        <ArrowUpRight aria-hidden="true" className="size-5 shrink-0 text-violet-300 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <ArrowUpRight aria-hidden="true" className="size-[18px] shrink-0 text-dim transition-[transform,color] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-haze" />
       </div>
     </Link>
   );
@@ -113,11 +113,11 @@ export function ServiceDetail({ s }: { s: Service }) {
           <Price value={s.price} per={s.per} />
         </div>
         <dl className="mt-7 grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2.5 text-[0.9rem]">
-          <dt className="sx-mono text-[0.8rem] uppercase tracking-wider text-dim">Duración</dt>
+          <dt className="sx-mono text-[0.8rem] text-dim">Duración</dt>
           <dd>{s.duration}</dd>
-          <dt className="sx-mono text-[0.8rem] uppercase tracking-wider text-dim">Modalidad</dt>
+          <dt className="sx-mono text-[0.8rem] text-dim">Modalidad</dt>
           <dd>{s.modality}</dd>
-          <dt className="sx-mono text-[0.8rem] uppercase tracking-wider text-dim">Alcance</dt>
+          <dt className="sx-mono text-[0.8rem] text-dim">Alcance</dt>
           <dd>{s.scope}</dd>
         </dl>
         <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-ghost mt-7">
@@ -158,7 +158,7 @@ export function SxFaq({ items }: { items: QA[] }) {
         <details key={item.q} className="group border-b border-night-600">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
             <h3 className="text-[1.15rem] font-medium leading-snug tracking-[-0.02em] md:text-[1.3rem]">{item.q}</h3>
-            <Plus aria-hidden="true" className="mt-1 size-5 shrink-0 text-violet-300 transition-transform duration-300 group-open:rotate-45" />
+            <Plus aria-hidden="true" className="mt-1 size-[18px] shrink-0 text-dim transition-transform duration-200 group-open:rotate-45" />
           </summary>
           <div className="max-w-3xl pb-7 pr-10 text-[0.98rem] leading-relaxed text-mist">
             {item.a.map((p) => (
@@ -173,23 +173,15 @@ export function SxFaq({ items }: { items: QA[] }) {
   );
 }
 
-/** Cinta inclinada con palabras (se duplica para el desplazamiento continuo). */
+/** Franja quieta con los nombres de lo que se revisa. */
 export function Ribbon({ words }: { words: string[] }) {
-  const row = (hidden: boolean) =>
-    words.map((w, i) => (
-      <span key={`${hidden}-${i}`} className="inline-flex items-center gap-[2.4rem]" aria-hidden={hidden || undefined}>
-        {w}
-        <span aria-hidden="true">/</span>
-      </span>
-    ));
   return (
-    <div className="relative my-2 overflow-hidden py-8">
-      <div className="sx-ribbon -mx-8">
-        <p className="sx-ribbon-track">
-          {row(false)}
-          {row(true)}
-        </p>
-      </div>
+    <div className="sx-wrap">
+      <ul className="sx-ribbon sx-ribbon-track">
+        {words.map((w) => (
+          <li key={w}>{w}</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -203,7 +195,7 @@ export function ContactBand({ id = "contacto" }: { id?: string }) {
           <div className="lg:col-span-7">
             <p className="sx-label">Contacto</p>
             <h2 className="sx-h2 mt-4">
-              Empieza con un <span className="sx-em">diagnóstico</span> gratuito.
+              Empieza con un diagnóstico gratuito
             </h2>
             <p className="sx-lead mt-6 max-w-xl">
               Escríbeme por WhatsApp y cuéntame a qué se dedica tu negocio. En 30 minutos te digo qué riesgos veo y qué harías primero, sin
@@ -244,8 +236,8 @@ export function ChecklistBand() {
         <div className="sx-panel flex flex-col gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-10">
           <div className="max-w-2xl">
             <p className="sx-label">Gratis</p>
-            <h2 className="mt-3 text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)] font-medium leading-tight tracking-[-0.03em]">
-              ¿No sabes por dónde empezar? Revisa estos <span className="sx-em">20 controles.</span>
+            <h2 className="mt-3 text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)] font-medium leading-tight tracking-[-0.02em]">
+              ¿No sabes por dónde empezar? Revisa estos 20 controles
             </h2>
             <p className="mt-3 text-mist">
               Un checklist en lenguaje simple para saber en 15 minutos qué tiene tu negocio y qué le falta: correo, contraseñas, red, web y
