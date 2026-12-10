@@ -44,15 +44,16 @@
   /* Nebula Auditor (empresa): blanco + lila, texto grafito. Ver docs/IDENTIDAD.md §5.
      Los nombres vienen del tema oscuro anterior: «night» son ahora los fondos claros
      (900 = fondo de página, 950 = bandas lavanda) y «haze» el texto oscuro. */
-  --color-night-950: #f3f0fc;
-  --color-night-900: #ffffff;
-  --color-night-800: #fbfaff;
-  --color-night-700: #f1eefa;
-  --color-night-600: #e4e0f1;
-  --color-night-500: #cdc6e3;
-  --color-haze: #17161f;
-  --color-mist: #4e4c60;
-  --color-dim: #6a687e;
+  /* Neutros fríos casi grises (rampa «tinta»): el violeta queda solo como acento. */
+  --color-night-950: #f1f3f6;
+  --color-night-900: #f8f9fb;
+  --color-night-800: #ffffff;
+  --color-night-700: #eef0f4;
+  --color-night-600: #e2e5eb;
+  --color-night-500: #cbd0da;
+  --color-haze: #12141c;
+  --color-mist: #4b5263;
+  --color-dim: #687083;
   --color-violet-200: #4a3aa3;
   --color-violet-300: #5944c2;
   --color-violet-400: #7a66d8;
@@ -366,6 +367,7 @@
 
   /* ───────── Nebula Auditor (tema oscuro de la empresa) ───────── */
   .sx {
+    --sx-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --nebula-pdf-texto: #1f64c4; /* azul de Nebula PDF oscurecido para texto sobre claro (AA) */
     background: var(--color-night-900);
     color: var(--color-haze);
@@ -398,42 +400,41 @@
     }
   }
   .sx-display {
-    font-size: clamp(2.5rem, 1.3rem + 4.2vw, 4.75rem);
-    line-height: 0.98;
-    letter-spacing: -0.045em;
+    font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
     font-weight: 500;
   }
   .sx-h2 {
-    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
     font-weight: 500;
   }
   .sx-h3 {
-    font-size: 1.35rem;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    font-weight: 500;
   }
-  /* Palabra destacada: cursiva serif, como una nota a mano en un informe. */
+  /* Antes: cursiva serif violeta en cada título. Ahora solo el título principal
+     lleva el acento (.sx-em-hero); en el resto la palabra se lee como el título. */
   .sx-em {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    color: inherit;
+  }
+  .sx-em-hero {
     color: var(--color-violet-300);
   }
   .sx-lead {
-    font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem);
+    font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
     line-height: 1.6;
     color: var(--color-mist);
   }
   .sx-label {
     font-family: var(--font-mono);
     font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-violet-300);
+    letter-spacing: 0;
+    color: var(--color-dim);
   }
   .sx-muted {
     color: var(--color-mist);
@@ -441,7 +442,7 @@
   .sx-panel {
     background: var(--color-night-800);
     border: 1px solid var(--color-night-600);
-    border-radius: 1.25rem;
+    border-radius: 1rem;
   }
   .sx-line {
     border-color: var(--color-night-600);
@@ -450,11 +451,11 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    border: 1px solid var(--color-night-500);
-    border-radius: 999px;
-    padding: 0.3rem 0.8rem;
-    font-size: 0.84rem;
-    font-weight: 500;
+    border-radius: 0.375rem;
+    padding: 0.2rem 0.5rem;
+    background: var(--color-night-700);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
     color: var(--color-mist);
     white-space: nowrap;
   }
@@ -462,36 +463,36 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
-    min-height: 3rem;
-    padding: 0.75rem 1.4rem;
-    border-radius: 999px;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.625rem;
     font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 500;
     transition:
-      background 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease,
-      transform 0.2s ease;
+      background-color 160ms var(--sx-ease),
+      color 160ms var(--sx-ease),
+      border-color 160ms var(--sx-ease),
+      transform 160ms var(--sx-ease);
+  }
+  .sx-btn:active {
+    transform: scale(0.98);
   }
   .sx-btn-primary {
-    background: linear-gradient(180deg, var(--color-violet-500), var(--color-violet-600));
+    background: var(--color-violet-600);
     color: #fff;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.3),
-      0 6px 18px -8px rgb(89 68 194 / 0.55);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
   }
   .sx-btn-primary:hover {
     background: var(--color-violet-700);
   }
   .sx-btn-ghost {
+    background: var(--color-night-800);
     border: 1px solid var(--color-night-500);
     color: var(--color-haze);
   }
   .sx-btn-ghost:hover {
-    border-color: var(--color-violet-400);
-    color: var(--color-violet-200);
+    background: var(--color-night-700);
   }
   .sx-input {
     width: 100%;
@@ -530,54 +531,26 @@
   .sx-arrow:hover svg {
     transform: translateX(3px);
   }
-  /* Degradé lavanda de las tarjetas destacadas. */
+  /* Bloque destacado: una superficie elevada con filete, sin degradé. */
   .sx-glass {
-    background:
-      radial-gradient(120% 90% at 0% 0%, rgb(169 155 235 / 0.28), transparent 55%),
-      linear-gradient(160deg, #f1edff 0%, #f8f6ff 55%, #ffffff 100%);
-    border: 1px solid rgb(122 102 216 / 0.25);
-    border-radius: 1.5rem;
+    background: var(--color-night-800);
+    border: 1px solid var(--color-night-600);
+    border-radius: 1.25rem;
   }
-  /* Rejilla de fondo muy tenue, solo en la portada. */
-  .sx-grid-bg {
-    background-image:
-      linear-gradient(rgb(23 22 31 / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(23 22 31 / 0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 80% 70% at 75% 20%, #000 20%, transparent 75%);
-  }
-  /* Cinta inclinada con los servicios. */
+  /* Cinta con los servicios (recta y quieta). */
   .sx-ribbon {
-    transform: rotate(-2.2deg);
-    background: var(--color-night-700);
-    border-block: 1px solid var(--color-night-500);
-    overflow: hidden;
-    white-space: nowrap;
+    border-block: 1px solid var(--color-night-600);
   }
   .sx-ribbon-track {
     display: flex;
-    width: max-content;
-    gap: 2.4rem;
-    padding: 1rem 0;
-    font-family: var(--font-grotesk);
-    font-weight: 600;
-    font-size: 1.02rem;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: var(--color-haze);
-  }
-  .sx-ribbon-track > span {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .sx-ribbon-track span[aria-hidden] {
-    color: var(--color-violet-400);
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 1.5rem;
+    row-gap: 0.5rem;
+    padding: 1.25rem 0;
     font-family: var(--font-mono);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .sx-ribbon-track {
-      animation: sx-marquee 60s linear infinite;
-    }
+    font-size: 0.85rem;
+    color: var(--color-mist);
   }
   /* Cinta de certificaciones (CertRibbon). */
   .sx-certs {
@@ -735,9 +708,6 @@
     contain: strict;
     transform: translateZ(0); /* capa propia: al desplazar no se repinta */
   }
-  .nebula-gas {
-    background: var(--color-night-900) url("/img/nebula-claro.webp") center / 100% 100% no-repeat;
-  }
   .nebula-stars {
     background-image:
       radial-gradient(1px 1px at 12% 18%, rgb(23 22 31 / 0.28), transparent 60%),
@@ -755,47 +725,21 @@
     background-position: 140px 260px;
     opacity: 0.7;
   }
-  /* Movimiento solo en pantallas grandes: en celular la nebulosa queda quieta. */
-  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
-    .nebula-gas {
-      will-change: transform;
-      animation: nebula-drift 140s ease-in-out infinite alternate;
-    }
-    .nebula-stars-2 {
-      animation: nebula-twinkle 9s ease-in-out infinite alternate;
-    }
-  }
-  @keyframes nebula-drift {
-    from {
-      transform: translate3d(-2%, -1%, 0) rotate(-1.5deg) scale(1);
-    }
-    to {
-      transform: translate3d(3%, 2%, 0) rotate(2deg) scale(1.06);
-    }
-  }
-  @keyframes nebula-twinkle {
-    from {
-      opacity: 0.35;
-    }
-    to {
-      opacity: 0.9;
-    }
-  }
 }
 
 /* ───────── Modo oscuro (grafito + violeta, el tema anterior al PR #10) ───────── */
 @layer components {
   html[data-tema="oscuro"] .sx {
     color-scheme: dark;
-    --color-night-950: #0a0b0e;
-    --color-night-900: #0e1014;
-    --color-night-800: #14171c;
-    --color-night-700: #1b1e25;
-    --color-night-600: #262a33;
-    --color-night-500: #343947;
-    --color-haze: #eceaf3;
-    --color-mist: #a6a4b5;
-    --color-dim: #8b899e;
+    --color-night-950: #08090e;
+    --color-night-900: #0b0d14;
+    --color-night-800: #11141c;
+    --color-night-700: #1a1e28;
+    --color-night-600: #232836;
+    --color-night-500: #313849;
+    --color-haze: #eef0f5;
+    --color-mist: #a3a9b8;
+    --color-dim: #7f879a;
     --color-violet-200: #ddd6fb;
     --color-violet-300: #c6bcf4;
     --color-violet-400: #a99beb;
@@ -811,26 +755,16 @@
   /* Sin esto, al estirar la página en el celular asoma el fondo claro. */
   html[data-tema="oscuro"]:has(body > .sx),
   html[data-tema="oscuro"]:has(body > .sx) body {
-    background: #0e1014;
+    background: #0b0d14;
   }
+  /* En oscuro el botón principal es lavanda con texto oscuro (contraste AA). */
   html[data-tema="oscuro"] .sx-btn-primary {
-    background: linear-gradient(180deg, var(--color-violet-300), var(--color-violet-400));
+    background: var(--color-violet-300);
     color: var(--color-night-950);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
   }
   html[data-tema="oscuro"] .sx-btn-primary:hover {
     background: var(--color-violet-200);
-  }
-  html[data-tema="oscuro"] .sx-glass {
-    background:
-      radial-gradient(120% 90% at 0% 0%, rgb(198 188 244 / 0.22), transparent 55%),
-      linear-gradient(160deg, #2a2445 0%, #1a1729 55%, #14141c 100%);
-    border-color: rgb(198 188 244 / 0.18);
-  }
-  html[data-tema="oscuro"] .sx-grid-bg {
-    background-image:
-      linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
   }
   html[data-tema="oscuro"] .sx-prose {
     color: #d8d6e2;
@@ -838,9 +772,6 @@
   html[data-tema="oscuro"] .sx-prose pre {
     background: var(--color-night-950);
     border-color: var(--color-night-600);
-  }
-  html[data-tema="oscuro"] .nebula-gas {
-    background-image: url("/img/nebula-oscuro.webp");
   }
   html[data-tema="oscuro"] .nebula-stars {
     background-image:
@@ -929,7 +860,7 @@
     height: auto;
     right: -12vmin;
     bottom: -16vmin;
-    opacity: 0.11;
+    opacity: 0.13;
   }
   html[data-tema="oscuro"] .nebula-simbolo {
     opacity: 0.16;
@@ -967,13 +898,32 @@
       filter: drop-shadow(0 0 5px rgb(139 122 224 / 0.55));
     }
   }
-  /* Fondo: respiración lenta, solo en pantallas grandes (en celular queda quieto). */
-  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
-    .nx-orbita .nx-halo {
-      animation: nx-respira 9s ease-in-out infinite alternate;
+  /* Fondo: el símbolo entra al cargar, el disco oscila despacio y, al desplazarse,
+     el agujero negro gira e inclina el disco (solo transform y opacity). */
+  @media (prefers-reduced-motion: no-preference) {
+    .nx-orbita .nx-cuerpo {
+      animation: nx-aparece 1.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
     .nx-orbita .nx-disco {
-      animation: nx-oscila 26s ease-in-out infinite alternate;
+      animation:
+        nx-disco-entra 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards,
+        nx-oscila 14s ease-in-out 2.1s infinite alternate;
+    }
+    @supports (animation-timeline: scroll()) {
+      .nebula-simbolo {
+        animation: nx-gira linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    .nx-orbita .nx-halo {
+      animation: nx-respira 7s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes nx-gira {
+    to {
+      transform: translateY(-8vh) rotate(-28deg);
     }
   }
   @keyframes nx-aparece {
@@ -998,11 +948,148 @@
   }
   @keyframes nx-oscila {
     from {
-      transform: rotate(-3deg);
+      transform: rotate(-6deg);
     }
     to {
-      transform: rotate(3deg);
+      transform: rotate(6deg);
     }
   }
 }
 
+
+/* ───────── Portada de Nebula Auditor: movimiento con propósito ───────── */
+@layer components {
+  /* Nebulosa hexadecimal del hero: se funde con la página por los bordes. */
+  .nebulosa-hex {
+    -webkit-mask-image: radial-gradient(ellipse 55% 80% at 68% 50%, #000 40%, transparent 85%);
+    mask-image: radial-gradient(ellipse 55% 80% at 68% 50%, #000 40%, transparent 85%);
+  }
+
+  /* Informe en vivo: la orden se escribe, salen las líneas y aparece el hallazgo. */
+  .iv-orden {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  .iv-medidor > span {
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .iv-orden {
+      animation: iv-teclea 1.3s steps(var(--n)) 0.3s both;
+    }
+    .iv-linea {
+      animation: iv-entra 360ms var(--sx-ease) both;
+      animation-delay: calc(1.8s + var(--i) * 420ms);
+    }
+    .iv-hallazgo {
+      animation: iv-entra 500ms var(--sx-ease) both;
+      animation-delay: 3.6s;
+    }
+    .iv-medidor > span {
+      animation: iv-llena 900ms var(--sx-ease) 4s both;
+    }
+  }
+  @keyframes iv-teclea {
+    from {
+      width: 0;
+    }
+    to {
+      width: calc(var(--n) * 1ch);
+    }
+  }
+  @keyframes iv-entra {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes iv-llena {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  /* Entrada al llegar con el scroll (componente Revela). */
+  .rv[data-revela],
+  .rv-esc[data-revela] > * {
+    transition:
+      opacity 450ms var(--sx-ease),
+      transform 450ms var(--sx-ease);
+  }
+  .rv[data-revela="espera"],
+  .rv-esc[data-revela="espera"] > * {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .rv-esc > :nth-child(2) { transition-delay: 50ms; }
+  .rv-esc > :nth-child(3) { transition-delay: 100ms; }
+  .rv-esc > :nth-child(4) { transition-delay: 150ms; }
+  .rv-esc > :nth-child(5) { transition-delay: 200ms; }
+  .rv-esc > :nth-child(n + 6) { transition-delay: 250ms; }
+
+  /* Línea de pasos que se llena con el scroll (componente PasosLinea). */
+  .pasos-riel,
+  .pasos-relleno {
+    position: absolute;
+    left: calc(1.25rem - 0.5px);
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 1px;
+    background: var(--color-night-500);
+  }
+  .pasos-relleno {
+    background: var(--color-violet-600);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  html[data-tema="oscuro"] .pasos-relleno {
+    background: var(--color-violet-300);
+  }
+  .pasos-marca {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.625rem;
+    border: 1px solid var(--color-night-600);
+    background: var(--color-night-800);
+    color: var(--color-dim);
+    transition:
+      color 220ms var(--sx-ease),
+      border-color 220ms var(--sx-ease),
+      background-color 220ms var(--sx-ease);
+  }
+  .pasos-item h3,
+  .pasos-item p {
+    transition: color 220ms var(--sx-ease);
+  }
+  .pasos-item[data-estado="pendiente"] h3 {
+    color: var(--color-mist);
+  }
+  .pasos-item[data-estado="hecho"] .pasos-marca {
+    color: var(--color-haze);
+    border-color: var(--color-night-500);
+  }
+  .pasos-item[data-estado="actual"] .pasos-marca {
+    color: #fff;
+    background: var(--color-violet-600);
+    border-color: var(--color-violet-600);
+  }
+  html[data-tema="oscuro"] .pasos-item[data-estado="actual"] .pasos-marca {
+    color: var(--color-night-950);
+    background: var(--color-violet-300);
+    border-color: var(--color-violet-300);
+  }
+}
+@layer components {
+  /* En celular y tableta la nube solo vive detrás del informe, no del texto. */
+  @media (max-width: 63.99rem) {
+    .nebulosa-hex {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 50%, #000 68%, #000 85%, transparent);
+      mask-image: linear-gradient(to bottom, transparent 50%, #000 68%, #000 85%, transparent);
+    }
+  }
+}

@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ChecklistBand, ContactBand, Head, Ribbon, ServiceCard, SxFaq, securityMeta } from "@/components/security/parts";
-import { AuditIllustration, IconBadge, stepIcons } from "@/components/security/illustrations";
+import { stepIcons } from "@/components/security/illustrations";
+import { NebulosaHex } from "@/components/security/NebulosaHex";
+import { PasosLinea } from "@/components/security/PasosLinea";
+import { Revela } from "@/components/security/Revela";
 import { JsonLd } from "@/lib/seo";
 import { fechaCo, noticias } from "@/lib/noticias";
 import { site, company } from "@/content/site";
@@ -55,28 +58,56 @@ const estandares = [
   ["CWE (MITRE)", "Clasificación estándar del tipo de falla, para que tu técnico la ubique rápido."],
 ];
 
-/** Un hallazgo de ejemplo, con el formato real de los informes. */
-function FindingCard() {
+const orden = "nebula web tienda-ejemplo.co";
+const lineas: [string, string][] = [
+  ["rutas encontradas", "214"],
+  ["formularios con pago", "3"],
+  ["probando la lógica del carrito", "12 casos"],
+];
+
+/** Un hallazgo de ejemplo, con el formato real de los informes, que se «escribe» al cargar. */
+function InformeVivo() {
   return (
-    <figure className="sx-panel relative overflow-hidden p-0 shadow-2xl shadow-violet-700/15 dark:shadow-black/40">
+    <figure className="sx-panel relative overflow-hidden p-0 shadow-[0_8px_24px_rgb(0_0_0/0.06)] dark:shadow-none">
       <div className="flex items-center justify-between border-b border-night-600 px-5 py-3">
-        <span className="sx-mono text-[0.8rem] text-dim">informe · hallazgo VS-07</span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fde9e7] px-2.5 py-1 text-[0.8rem] font-semibold text-[#a3302a] dark:bg-[#3a1d22] dark:text-[#f3a7a7]">
-          <span className="size-1.5 rounded-full bg-[#d9473f] dark:bg-[#f07a7a]" /> Alta · CVSS 8.1
-        </span>
+        <span className="sx-mono text-[0.8rem] text-dim">informe · tienda-ejemplo.co</span>
+        <span className="sx-mono text-[0.8rem] text-dim max-sm:hidden">autorización NA-2026-031</span>
       </div>
-      <div className="space-y-4 px-5 py-5">
-        <p className="text-[1.08rem] font-medium leading-snug tracking-[-0.01em]">El cupón de bienvenida se puede aplicar varias veces en el mismo pedido.</p>
-        <dl className="grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-2.5 text-[0.86rem]">
-          <dt className="sx-mono text-[0.78rem] uppercase tracking-wider text-dim">Impacto</dt>
-          <dd className="text-mist">Un pedido de $96.000 se pagó en $12.000.</dd>
-          <dt className="sx-mono text-[0.78rem] uppercase tracking-wider text-dim">Evidencia</dt>
-          <dd className="sx-mono text-[0.85rem] text-violet-200">POST /checkout · coupon=BIENVENIDA ×8</dd>
-          <dt className="sx-mono text-[0.78rem] uppercase tracking-wider text-dim">Corrección</dt>
-          <dd className="text-mist">Validar el cupón en el servidor y marcarlo como usado al confirmar el pago.</dd>
+      <div className="sx-mono space-y-1.5 border-b border-night-600 bg-night-900 px-5 py-4 text-[0.82rem]">
+        <p className="text-haze">
+          <span className="text-dim">$ </span>
+          <span className="iv-orden" style={{ ["--n" as string]: orden.length }}>
+            {orden}
+          </span>
+        </p>
+        {lineas.map(([k, v], i) => (
+          <p key={k} className="iv-linea flex justify-between gap-4 text-mist" style={{ ["--i" as string]: i }}>
+            <span>{k}</span>
+            <span className="shrink-0 tabular-nums text-haze">{v}</span>
+          </p>
+        ))}
+      </div>
+      <div className="iv-hallazgo space-y-4 px-5 py-5">
+        <div className="flex items-center justify-between gap-4">
+          <span className="sx-mono text-[0.8rem] text-violet-300">Hallazgo NA-07</span>
+          <span className="inline-flex items-center gap-2 text-[0.82rem] font-medium text-[#a3302a] dark:text-[#f3a7a7]">
+            <span className="size-1.5 rounded-full bg-[#d9473f] dark:bg-[#f07a7a]" /> Alta · CVSS 8.1
+          </span>
+        </div>
+        <div className="iv-medidor h-1 overflow-hidden rounded-full bg-night-700" aria-hidden="true">
+          <span className="block h-full w-[81%] rounded-full bg-[#d9473f] dark:bg-[#f07a7a]" />
+        </div>
+        <p className="text-[1.08rem] font-medium leading-snug">El cupón de bienvenida se puede aplicar varias veces en el mismo pedido</p>
+        <dl className="grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-2.5 text-[0.88rem]">
+          <dt className="sx-mono text-[0.8rem] text-dim">Impacto</dt>
+          <dd className="text-mist">Un pedido de $96.000 se pagó en $12.000</dd>
+          <dt className="sx-mono text-[0.8rem] text-dim">Evidencia</dt>
+          <dd className="sx-mono text-[0.84rem] text-haze">POST /checkout · coupon=BIENVENIDA ×8</dd>
+          <dt className="sx-mono text-[0.8rem] text-dim">Corrección</dt>
+          <dd className="text-mist">Validar el cupón en el servidor y marcarlo como usado al confirmar el pago</dd>
         </dl>
       </div>
-      <figcaption className="border-t border-night-600 px-5 py-3 text-[0.82rem] text-dim">Así se ve un hallazgo en tus informes. Ejemplo ilustrativo.</figcaption>
+      <figcaption className="border-t border-night-600 px-5 py-3 text-[0.82rem] text-dim">Así se ve un hallazgo en tus informes. Ejemplo ilustrativo</figcaption>
     </figure>
   );
 }
@@ -91,12 +122,11 @@ export default function Page() {
 
       {/* Portada */}
       <section className="relative overflow-hidden">
-        <div aria-hidden="true" className="sx-grid-bg pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 size-[42rem] rounded-full bg-violet-600/10 blur-3xl" />
-        <div className="sx-wrap relative grid gap-14 pb-16 pt-16 md:pt-24 lg:grid-cols-12 lg:gap-10">
+        <NebulosaHex className="absolute inset-0 size-full" />
+        <div className="sx-wrap relative grid items-center gap-12 pb-16 pt-16 md:pt-24 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <h1 className="sx-display mt-7">
-              Encuentro las fallas de tu negocio <span className="sx-em">antes que un delincuente.</span>
+            <h1 className="sx-display">
+              Encuentro las fallas de tu negocio <span className="sx-em-hero">antes que un delincuente</span>
             </h1>
             <p className="sx-lead mt-7 max-w-xl">
               Reviso tu WiFi, tu página web, tu tienda en línea, tu correo o tu app como lo haría un atacante, con autorización y sin detener tu
@@ -110,10 +140,10 @@ export default function Page() {
                 Servicios y precios
               </Link>
             </div>
-            <p className="mt-4 text-[0.86rem] text-mist">20 preguntas · 15 minutos · tu puntaje y un informe en PDF con qué arreglar primero.</p>
+            <p className="sx-mono mt-4 text-[0.8rem] text-dim">20 preguntas · 15 minutos · puntaje e informe en PDF</p>
           </div>
-          <div className="lg:col-span-5 lg:pt-6">
-            <FindingCard />
+          <div className="lg:col-span-5">
+            <InformeVivo />
           </div>
         </div>
 
@@ -127,7 +157,7 @@ export default function Page() {
               ["0", "pruebas sin autorización firmada (Ley 1273 de 2009)"],
             ].map(([k, v], i) => (
               <div key={k} className={`py-7 pr-6 ${i > 0 ? "md:border-l md:border-night-600 md:pl-6" : ""} ${i % 2 ? "border-l border-night-600 pl-6 md:pl-6" : ""}`}>
-                <dt className="text-[1.45rem] font-medium tracking-[-0.04em] md:text-[1.75rem]">{k}</dt>
+                <dt className="text-[1.45rem] font-medium tabular-nums tracking-[-0.02em] md:text-[1.75rem]">{k}</dt>
                 <dd className="mt-2 text-[0.86rem] leading-snug text-mist">{v}</dd>
               </div>
             ))}
@@ -140,16 +170,18 @@ export default function Page() {
       {/* Para quién */}
       <section className="py-20 md:py-28">
         <div className="sx-wrap">
+          <Revela>
           <Head
             label="Para quién"
             title={
               <>
-                ¿A cuál se parece <span className="sx-em">tu negocio?</span>
+                ¿A cuál se parece tu negocio?
               </>
             }
             lead="Cada tipo de negocio tiene un riesgo típico. Empieza por el que más se parece al tuyo."
           />
-          <ol className="mt-14 grid gap-4 md:grid-cols-2">
+          </Revela>
+          <Revela as="ol" escalonado className="mt-12 grid gap-4 md:grid-cols-2">
             {segments.map((seg, i) => {
               const pick = services.find((s) => s.id === seg.pick)!;
               return (
@@ -166,23 +198,22 @@ export default function Page() {
                       decoding="async"
                       className="size-full object-cover"
                     />
-                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-violet-700/35 via-transparent to-transparent mix-blend-multiply" />
                   </div>
-                  <div className="flex flex-1 flex-col p-7 md:p-8">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="sx-h3">{seg.name}</h3>
-                    <span className="sx-mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                  <p className="mt-1.5 text-[0.88rem] text-dim">{seg.who}</p>
-                  <p className="mt-5 flex-1 leading-relaxed text-mist">{seg.risk}</p>
-                  <Link href={`/servicios/#${pick.id}`} className="sx-arrow mt-6">
-                    {pick.name} <ArrowRight aria-hidden="true" className="size-4" />
-                  </Link>
+                  <div className="flex flex-1 flex-col p-6 md:p-8">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="sx-h3">{seg.name}</h3>
+                      <span className="sx-mono text-xs text-dim">{String(i + 1).padStart(2, "0")}</span>
+                    </div>
+                    <p className="mt-1 text-[0.88rem] text-dim">{seg.who}</p>
+                    <p className="mt-4 flex-1 leading-relaxed text-mist">{seg.risk}</p>
+                    <Link href={`/servicios/#${pick.id}`} className="sx-arrow mt-6">
+                      {pick.name} <ArrowRight aria-hidden="true" className="size-4" />
+                    </Link>
                   </div>
                 </li>
               );
             })}
-          </ol>
+          </Revela>
         </div>
       </section>
 
@@ -194,7 +225,7 @@ export default function Page() {
               label="Servicios"
               title={
                 <>
-                  Precio cerrado, <span className="sx-em">sin sorpresas.</span>
+                  Precio cerrado, sin sorpresas
                 </>
               }
               lead="Alcance y entregables definidos desde el principio. Estos son los que más piden los pequeños negocios."
@@ -203,11 +234,11 @@ export default function Page() {
               Los 9 servicios <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-          <div className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <Revela escalonado className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {featured.map((s, i) => (
               <ServiceCard key={s.id} s={s} index={i} />
             ))}
-          </div>
+          </Revela>
         </div>
       </section>
 
@@ -219,12 +250,12 @@ export default function Page() {
             label="Cómo trabajo"
             title={
               <>
-                Del primer mensaje al informe, <span className="sx-em">en 1 a 3 semanas.</span>
+                Del primer mensaje al informe, en 1 a 3 semanas
               </>
             }
             lead="Siempre con autorización por escrito. Si encuentro algo crítico durante las pruebas, te aviso ese mismo día."
           />
-          <figure className="mt-10 overflow-hidden rounded-2xl border border-night-600">
+          <figure className="mt-10 overflow-hidden rounded-2xl border border-night-600 max-lg:hidden">
             <img
               src="/img/seguridad/trabajo-960.webp"
               srcSet="/img/seguridad/trabajo-480.webp 480w, /img/seguridad/trabajo-960.webp 960w"
@@ -238,47 +269,30 @@ export default function Page() {
             />
           </figure>
           </div>
-          <ol className="lg:col-span-7">
-            {steps.map((st, i) => (
-              <li key={st.title} className="grid grid-cols-[3.2rem_1fr] gap-4 border-t border-night-600 py-6 last:border-b">
-                <div className="flex flex-col items-start gap-2">
-                  <IconBadge icon={stepIcons[i]} />
-                  <span className="sx-mono text-xs text-violet-300">{String(i + 1).padStart(2, "0")}</span>
-                </div>
-                <div>
-                  <h3 className="text-[1.15rem] font-semibold tracking-[-0.015em]">{st.title}</h3>
-                  <p className="mt-1 text-mist">{st.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div className="lg:col-span-7 lg:pt-2">
+            <PasosLinea pasos={steps} iconos={stepIcons.map((Icon, i) => <Icon key={i} className="size-[18px]" strokeWidth={1.5} />)} />
+          </div>
         </div>
       </section>
 
       {/* Metodología y estándares */}
       <section className="border-t border-night-600 py-20 md:py-28">
         <div className="sx-wrap">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <Revela>
           <Head
-            className="lg:col-span-7"
             label="Metodología y estándares"
-            title={
-              <>
-                Trabajo con <span className="sx-em">estándares reconocidos.</span>
-              </>
-            }
+            title="Trabajo con estándares reconocidos"
             lead="No improviso: cada servicio sigue metodologías internacionales y cumple la ley colombiana. Son marcos de trabajo, no una certificación ISO."
           />
-          <AuditIllustration className="mx-auto hidden w-full max-w-md lg:col-span-5 lg:block" />
-          </div>
-          <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          </Revela>
+          <Revela as="ul" escalonado className="mt-12 grid gap-x-12 md:grid-cols-2">
             {estandares.map(([name, desc]) => (
-              <li key={name} className="sx-panel flex flex-col p-6 md:p-7">
-                <h3 className="sx-mono text-[0.95rem] font-semibold tracking-tight text-violet-200">{name}</h3>
-                <p className="mt-3 leading-relaxed text-mist">{desc}</p>
+              <li key={name} className="grid gap-1 border-t border-night-600 py-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+                <h3 className="sx-mono text-[0.88rem] font-medium text-haze">{name}</h3>
+                <p className="text-[0.95rem] leading-relaxed text-mist">{desc}</p>
               </li>
             ))}
-          </ul>
+          </Revela>
           <p className="mt-8 text-[0.92rem] text-mist">
             Además cumplo la <b>Ley 1273 de 2009</b> (ninguna prueba sin autorización firmada) y la{" "}
             <b>Ley 1581 de 2012</b> sobre protección de datos. Mira la{" "}
@@ -297,7 +311,7 @@ export default function Page() {
             <div className="lg:col-span-6">
               <p className="sx-label">Quién está detrás</p>
               <h2 className="sx-h2 mt-4">
-                Hola, soy <span className="sx-em">Nebula.</span>
+                Hola, soy Nebula
               </h2>
               <div className="sx-lead mt-6 space-y-4">
                 <p>
@@ -315,7 +329,7 @@ export default function Page() {
               <ul className="mt-4">
                 {certifications.map((c) => (
                   <li key={c.name} className="grid grid-cols-[5.5rem_1fr] gap-4 border-t border-night-600 py-4">
-                    <span className="text-[1.25rem] font-semibold tracking-[-0.02em]">{c.name}</span>
+                    <span className="text-[1.25rem] font-medium">{c.name}</span>
                     <div>
                       <p className="text-[0.95rem]">
                         {c.full} <span className="text-mist">· {c.issuer}</span>
@@ -341,7 +355,7 @@ export default function Page() {
               label="Aplicaciones"
               title={
                 <>
-                  Construyo lo que <span className="sx-em">audito.</span>
+                  Construyo lo que audito
                 </>
               }
               lead="Tres aplicaciones propias, en uso real, diseñadas con la seguridad que reviso en las de mis clientes."
@@ -350,7 +364,7 @@ export default function Page() {
               Ver aplicaciones <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-          <ul className="mt-14 grid gap-4 lg:grid-cols-3">
+          <Revela as="ul" escalonado className="mt-12 grid gap-4 lg:grid-cols-3">
             {apps.map((a) => (
               <li key={a.id}>
                 <Link href={a.href} className="sx-panel group flex h-full flex-col p-7 transition-colors hover:border-night-500">
@@ -358,10 +372,8 @@ export default function Page() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={a.logo} alt="" width={44} height={44} className="size-11 rounded-xl" />
                     <div>
-                      <p className="text-[1.15rem] font-semibold tracking-[-0.02em]">{a.name}</p>
-                      <p className="text-[0.88rem]" style={{ color: a.accent }}>
-                        {a.kind}
-                      </p>
+                      <p className="text-[1.15rem] font-medium">{a.name}</p>
+                      <p className="text-[0.88rem] text-dim">{a.kind}</p>
                     </div>
                   </div>
                   <p className="mt-6 leading-relaxed text-mist">{a.summary}</p>
@@ -375,7 +387,7 @@ export default function Page() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </Revela>
         </div>
       </section>
 
@@ -388,7 +400,7 @@ export default function Page() {
                 label="Noticias"
                 title={
                   <>
-                    Lo que está pasando <span className="sx-em">en ciberseguridad.</span>
+                    Lo que está pasando en ciberseguridad
                   </>
                 }
               />
@@ -402,8 +414,8 @@ export default function Page() {
                   <p className="sx-mono text-[0.8rem] text-dim">
                     {fechaCo(n.fecha)} · {n.origen.nombre}
                   </p>
-                  <h3 className="mt-3 text-[1.2rem] font-medium leading-snug tracking-[-0.02em]">
-                    <a href={n.enlace} target="_blank" rel="noopener noreferrer nofollow" className="hover:text-violet-200">
+                  <h3 className="mt-3 text-[1.2rem] font-medium leading-snug">
+                    <a href={n.enlace} target="_blank" rel="noopener noreferrer nofollow" className="transition-colors hover:text-violet-300">
                       {n.titulo}
                       <ArrowUpRight aria-hidden="true" className="ml-1 inline size-4 align-baseline text-dim" />
                     </a>
@@ -424,7 +436,7 @@ export default function Page() {
             label="Preguntas frecuentes"
             title={
               <>
-                Antes de <span className="sx-em">escribirme.</span>
+                Antes de escribirme
               </>
             }
           />

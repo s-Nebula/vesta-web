@@ -56,13 +56,13 @@ export function SecurityHeader({ brand = "vesta" }: { brand?: "vesta" | "nebula"
   }, [open]);
 
   const linkClass = (active: boolean) =>
-    `rounded-full px-3.5 py-2 text-[0.92rem] font-medium transition-colors ${active ? "bg-night-700 text-haze" : "text-mist hover:text-haze"}`;
+    `rounded-lg px-3 py-2 text-[0.92rem] font-medium transition-colors ${active ? "bg-night-700 text-haze" : "text-mist hover:text-haze"}`;
 
   return (
     <header data-site-header className="sx sticky top-0 z-50 border-b border-night-600 bg-night-900">
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-violet-600 focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-violet-600 focus:px-4 focus:py-2 focus:text-white"
       >
         Saltar al contenido
       </a>
@@ -79,7 +79,7 @@ export function SecurityHeader({ brand = "vesta" }: { brand?: "vesta" | "nebula"
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex items-center gap-1 rounded-full border border-night-600 bg-night-800/60 p-1">
+          <ul className="flex items-center gap-1">
             {securityNav.map((item) =>
               item.href === "/aplicaciones/" ? (
                 <li key={item.href} ref={appsRef} className="relative">
@@ -96,7 +96,7 @@ export function SecurityHeader({ brand = "vesta" }: { brand?: "vesta" | "nebula"
                   <div
                     id="menu-aplicaciones"
                     hidden={!appsOpen}
-                    className="absolute left-1/2 top-[calc(100%+0.8rem)] w-[24rem] -translate-x-1/2 rounded-2xl border border-night-600 bg-night-800 p-2 shadow-2xl shadow-violet-700/15 dark:shadow-black/50"
+                    className="absolute left-1/2 top-[calc(100%+0.8rem)] w-[24rem] -translate-x-1/2 rounded-2xl border border-night-600 bg-night-800 p-2 shadow-[0_8px_24px_rgb(0_0_0/0.08)] dark:shadow-black/50"
                   >
                     <ul>
                       {apps.map((a) => (
@@ -132,7 +132,7 @@ export function SecurityHeader({ brand = "vesta" }: { brand?: "vesta" | "nebula"
 
         <div className="flex items-center gap-3">
           <TemaBoton />
-          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-primary hidden !min-h-[2.5rem] !py-2 !text-[0.88rem] sm:inline-flex">
+          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-primary hidden !min-h-9 !py-2 !text-[0.88rem] sm:inline-flex">
             Diagnóstico gratis
           </a>
           <button

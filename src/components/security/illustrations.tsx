@@ -53,14 +53,14 @@ export const serviceFotos: Record<string, string> = {
 /** Íconos de los 6 pasos de «Cómo trabajo», en orden. */
 export const stepIcons: LucideIcon[] = [MessageCircle, FileText, PenLine, ScanSearch, FileChartColumn, RefreshCw];
 
-/** Insignia redonda con un ícono, en lila. */
+/** Caja de ícono neutra: el color lo lleva el texto, no el ícono. */
 export function IconBadge({ icon: Icon, className = "" }: { icon: LucideIcon; className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-grid size-11 shrink-0 place-items-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-300 ${className}`}
+      className={`inline-grid size-10 shrink-0 place-items-center rounded-lg border border-night-600 bg-night-700 text-mist ${className}`}
     >
-      <Icon className="size-5" strokeWidth={1.75} />
+      <Icon className="size-[18px]" strokeWidth={1.5} />
     </span>
   );
 }
