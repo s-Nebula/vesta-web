@@ -36,16 +36,16 @@ const pasos: [string, string][] = [
 ];
 
 const limites = [
-  "Es un prototipo (versión 0.x): el .exe todavía no está firmado digitalmente, así que Windows SmartScreen puede avisar al abrirlo.",
+  "Es un prototipo (versión 0.x): el instalador todavía no está firmado digitalmente, así que Windows SmartScreen puede avisar al abrirlo.",
   "Los procesos protegidos por Windows (lsass con RunAsPPL, el propio Defender) no se pueden leer desde modo usuario.",
   "Un rootkit de kernel puede esconderse de cualquier herramienta de modo usuario, incluida esta.",
   "En procesos de 32 bits no se revisan el hollowing ni los parches de AMSI y ETW.",
-  "Las reglas YARA se aplican solo a las regiones ya sospechosas, para que el escaneo dure segundos.",
+  "La revisión rápida aplica las reglas YARA solo a las regiones ya sospechosas, para durar segundos; la revisión a fondo las aplica a toda la memoria privada.",
 ];
 
 const siAparece: [string, string][] = [
   ["No apagues el equipo", "La memoria se borra al apagar y con ella la evidencia."],
-  ["Guarda la evidencia", "Repite el escaneo con --json y --volcar, y guarda los archivos fuera del equipo."],
+  ["Guarda la evidencia", "Pulsa «Guardar informe» y copia el archivo fuera del equipo. En la terminal, usa --json y --volcar."],
   ["Aísla si es crítico", "Desconecta el cable o el WiFi, pero deja el equipo encendido."],
   ["Revisa antes de actuar", "¿Qué proceso es? ¿Quién lo lanzó? ¿Está firmado? Un hallazgo es una señal, no una condena."],
 ];
@@ -53,38 +53,26 @@ const siAparece: [string, string][] = [
 /** Colores de gravedad con contraste AA en tema claro y oscuro (globals.css). */
 const COLOR_GRAV: Record<string, string> = { "crítica": "var(--nd-critica)", alta: "var(--nd-alta)", "alta / media": "var(--nd-alta)" };
 
-/** Salida real del escaneo contra el simulador inofensivo, en Windows 11. */
-function Terminal() {
-  const d = "text-dim";
+const MB = (nebulaDefender.instalador.bytes / 1048576).toLocaleString("es-CO", { maximumFractionDigits: 1 });
+
+/** Captura real de la ventana tras «Probar que funciona», en Windows 11. */
+function Ventana() {
   return (
     <figure className="w-full">
-      <div className="overflow-hidden rounded-xl border border-night-600 bg-[#0d0f13] shadow-2xl shadow-black/50">
-        <div className="flex items-center gap-2 border-b border-night-600 px-4 py-2.5 text-[0.78rem] text-dim">
-          <span aria-hidden="true" className="flex gap-1.5">
-            <i className="size-2.5 rounded-full bg-night-600" />
-            <i className="size-2.5 rounded-full bg-night-600" />
-            <i className="size-2.5 rounded-full bg-night-600" />
-          </span>
-          <span className="ml-2">Administrador: Windows PowerShell</span>
-        </div>
-        <pre className="sx-mono overflow-x-auto p-5 text-[0.78rem] leading-[1.6] text-[#c9cdd6]">
-          <span className={d}>PS C:\&gt;</span> nebula-defender escanear{"\n\n"}
-          Nebula Defender 0.1.0 · 179 procesos revisados{"\n"}
-          Hallazgos: <b style={{ color: "#ff6b6b" }}>crítica 1</b> · <span style={{ color: "#f08a5d" }}>alta 2</span>
-          {"\n\n"}
-          <b style={{ color: "#ff6b6b" }}>[CRÍTICA]</b> Programa (PE) cargado a mano en memoria{"\n"}
-          {"  "}<span className={d}>proceso  </span> python.exe (PID 7728){"\n"}
-          {"  "}<span className={d}>dirección</span> 0x1b684680000 · rwx{"\n"}
-          {"  "}<span className={d}>ATT&amp;CK   </span> T1620{"\n"}
-          {"  "}<span className={d}>evidencia</span> 4d 5a 00 00 … <span style={{ color: MENTA }}>NEBULA-DEFENDER-PRUEBA</span>
-          {"\n\n"}
-          <span style={{ color: "#f08a5d" }}>[ALTA]</span> Hilo que arranca en memoria sin archivo{"\n"}
-          {"  "}<span className={d}>dirección</span> 0x1b685620000 · r-x{"\n"}
-          {"  "}<span className={d}>ATT&amp;CK   </span> T1055
-        </pre>
+      <div className="overflow-hidden rounded-xl border border-night-600 bg-[#0e1014] shadow-2xl shadow-black/50">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/img/seguridad/nebula-defender-ventana-prueba-1080.webp"
+          srcSet="/img/seguridad/nebula-defender-ventana-prueba-540.webp 540w, /img/seguridad/nebula-defender-ventana-prueba-1080.webp 1052w"
+          sizes="(min-width: 1024px) 560px, 100vw"
+          width={1052}
+          height={606}
+          alt="Ventana de Nebula Defender con el resultado «Prueba superada: Nebula Defender funciona» y un hallazgo de nivel Peligro: un programa escondido dentro de otro."
+          className="block h-auto w-full"
+        />
       </div>
       <figcaption className="mt-3 text-center text-[0.86rem] text-dim">
-        Escaneo real contra el simulador inofensivo que trae la herramienta, en Windows 11.
+        La ventana tras «Probar que funciona»: lanza un programa inofensivo que imita un ataque en memoria y lo encuentra.
       </figcaption>
     </figure>
   );
@@ -139,17 +127,19 @@ export default function Page() {
               revisa la memoria de cada proceso y te dice qué hay allí que no debería estar.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#instalar" className="sx-btn text-[#0e1014]" style={{ background: MENTA }}>
+              <a href={nebulaDefender.instalador.url} className="sx-btn text-[#0e1014]" style={{ background: MENTA }}>
                 <Download aria-hidden="true" className="size-4" /> Descargar para Windows
               </a>
               <a href={nebulaDefender.repo} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-ghost">
                 Código en GitHub <ArrowUpRight aria-hidden="true" className="size-4" />
               </a>
             </div>
-            <p className="sx-mono mt-7 text-[0.82rem] text-dim">Windows 10/11 · Linux · Gratis · GPL-3.0</p>
+            <p className="sx-mono mt-7 text-[0.82rem] text-dim">
+              Instalador para Windows 10/11 · {MB} MB · Gratis · GPL-3.0 · También para Linux
+            </p>
           </div>
           <div className="lg:col-span-6">
-            <Terminal />
+            <Ventana />
           </div>
         </div>
       </section>
@@ -175,8 +165,8 @@ export default function Page() {
             ))}
           </dl>
           <p className="mt-6 text-[0.9rem] text-dim">
-            Además, si instalas YARA, busca dentro de las regiones sospechosas las cadenas de Meterpreter, Cobalt Strike, Mimikatz, Sliver y
-            el arranque típico de un shellcode.
+            Además, con las reglas YARA que trae el instalador, busca las cadenas de Meterpreter, Cobalt Strike, Mimikatz, Sliver y el
+            arranque típico de un shellcode: en las regiones sospechosas o, con la revisión a fondo, en toda la memoria.
           </p>
         </div>
       </section>
@@ -188,7 +178,7 @@ export default function Page() {
             className="lg:col-span-5"
             label="Por dentro"
             title="Solo lee. Nada sale del equipo."
-            lead="Funciona en modo usuario con las APIs de Windows y el /proc de Linux. No instala drivers, no cierra procesos, no modifica la memoria y no se conecta a internet."
+            lead="Funciona en modo usuario con las APIs de Windows y el /proc de Linux. No instala drivers, no cierra procesos ni modifica la memoria, y lo que encuentra no sale del equipo: solo se conecta para buscar actualizaciones."
           />
           <ol className="lg:col-span-7">
             {pasos.map(([t, d], i) => (
@@ -237,31 +227,54 @@ export default function Page() {
             </p>
             <h2 className="sx-h2 mt-4">Nebula Defender {nebulaDefender.version}</h2>
             <p className="mt-3 text-mist">
-              Windows 10 u 11 de 64 bits · zip de {nebulaDefender.exe.sizeMb.toLocaleString("es-CO")} MB · Gratis · Publicada el 13 de diciembre de
-              2026
+              Windows 10 u 11 de 64 bits · Instalador de {MB} MB · Gratis · Publicada el 13 de diciembre de 2026
             </p>
-            <a href={nebulaDefender.exe.url} className="sx-btn mt-7 text-[#0e1014]" style={{ background: MENTA }}>
-              <Download aria-hidden="true" className="size-4" /> Descargar para Windows
+            <a href={nebulaDefender.instalador.url} className="sx-btn mt-7 text-[#0e1014]" style={{ background: MENTA }}>
+              <Download aria-hidden="true" className="size-4" /> Descargar el instalador
             </a>
-            <p className="sx-mono mt-6 text-[0.8rem] text-dim">SHA-256</p>
-            <p className="sx-mono mt-1 break-all text-[0.85rem] text-mist">{nebulaDefender.exe.sha256}</p>
+            <ol className="mt-7 space-y-3 text-mist">
+              {[
+                ["Ábrelo", "y sigue los pasos. Si Windows muestra «Windows protegió su PC», pulsa «Más información» y luego «Ejecutar de todas formas»: el instalador aún no está firmado."],
+                ["Busca «Nebula Defender»", "en el menú Inicio o en el Escritorio. Al abrirlo, acepta el permiso de administrador para que pueda revisar todos los programas."],
+                ["Pulsa «Revisar mi equipo».", "Si quieres comprobar antes que detecta, pulsa «Probar que funciona»."],
+              ].map(([t, d], i) => (
+                <li key={t} className="grid grid-cols-[1.8rem_1fr] gap-2">
+                  <span className="sx-mono pt-0.5 text-sm" style={{ color: MENTA_TEXTO }}>
+                    {i + 1}.
+                  </span>
+                  <span>
+                    <b className="font-semibold text-haze">{t}</b> {d}
+                  </span>
+                </li>
+              ))}
+            </ol>
             <p className="mt-6 text-mist">
-              Descomprime la carpeta y abre PowerShell <b className="text-haze">como administrador</b> dentro de ella: sin esos permisos solo se
-              revisan tus propios procesos. Es una herramienta de terminal; con doble clic se abre y se cierra.
+              Cuando salga una versión nueva, Nebula Defender te avisa, la descarga y comprueba que sea la original. Solo tienes que
+              pulsar «Instalar ahora».
             </p>
-            <div className="mt-6 rounded-lg border border-night-600 bg-night-950/70 px-5 py-2">
-              <Comando nota="Revisa todos los procesos y muestra lo de gravedad media o mayor.">.\nebula-defender.exe escanear</Comando>
-              <Comando nota="Guarda el informe y copia a disco las regiones críticas para analizarlas.">
-                .\nebula-defender.exe escanear --json informe.json --volcar volcados
-              </Comando>
-              <Comando nota="Lanza un proceso de prueba inofensivo para comprobar que detecta.">.\nebula-defender.exe simular</Comando>
-            </div>
-            <p className="mt-6 text-mist">
-              En Linux, o si prefieres Python 3.10 o superior en Windows, instálalo con pip y usa <code className="sx-mono">sudo</code> en Linux:
-            </p>
-            <div className="mt-4 rounded-lg border border-night-600 bg-night-950/70 px-5 py-2">
-              <Comando nota="Instala la herramienta con las reglas YARA.">{nebulaDefender.pip}</Comando>
-            </div>
+            <p className="sx-mono mt-6 text-[0.8rem] text-dim">SHA-256 del instalador</p>
+            <p className="sx-mono mt-1 break-all text-[0.85rem] text-mist">{nebulaDefender.instalador.sha256}</p>
+            <details className="mt-7 border-t border-night-600 pt-5">
+              <summary className="cursor-pointer font-medium text-haze">Para usuarios avanzados: terminal y Linux</summary>
+              <p className="mt-4 text-mist">
+                El instalador también trae la herramienta de terminal. Ábrela en PowerShell como administrador desde{" "}
+                <code className="sx-mono">C:\Program Files\Nebula Defender</code>:
+              </p>
+              <div className="mt-4 rounded-lg border border-night-600 bg-night-950/70 px-5 py-2">
+                <Comando nota="Revisa todos los procesos y muestra lo de gravedad media o mayor.">.\nebula-defender.exe escanear</Comando>
+                <Comando nota="Guarda el informe y copia a disco las regiones críticas para analizarlas.">
+                  .\nebula-defender.exe escanear --json informe.json --volcar volcados
+                </Comando>
+                <Comando nota="Lanza un proceso de prueba inofensivo para comprobar que detecta.">.\nebula-defender.exe simular</Comando>
+              </div>
+              <p className="mt-6 text-mist">
+                En Linux, o si prefieres Python 3.10 o superior en Windows, instálalo con pip y usa <code className="sx-mono">sudo</code>{" "}
+                en Linux:
+              </p>
+              <div className="mt-4 rounded-lg border border-night-600 bg-night-950/70 px-5 py-2">
+                <Comando nota="Instala la herramienta con las reglas YARA.">{nebulaDefender.pip}</Comando>
+              </div>
+            </details>
             <p className="mt-6 border-l pl-4 text-[0.95rem] text-mist" style={{ borderColor: MENTA }}>
               El simulador hace, dentro de su propio proceso, lo mismo que deja un implante en memoria, pero su «código» solo duerme. Es el
               equivalente en memoria del archivo de prueba EICAR.

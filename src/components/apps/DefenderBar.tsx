@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { nebulaDefender } from "@/content/apps";
 
 const base = "/aplicaciones/nebula-defender/";
 const links = [
@@ -31,12 +32,12 @@ export function DefenderBar() {
             ))}
           </ul>
         </nav>
-        <Link
-          href={`${base}#instalar`}
+        <a
+          href={nebulaDefender.instalador.url}
           className="hidden shrink-0 rounded-full bg-[#5FD6B4] px-3.5 py-1.5 text-[0.82rem] font-semibold text-[#0e1014] hover:bg-[#7fe2c6] md:inline-flex"
         >
           Descargar
-        </Link>
+        </a>
       </div>
     </div>
   );
