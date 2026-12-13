@@ -369,6 +369,9 @@
   .sx {
     --sx-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --nebula-pdf-texto: #1f64c4; /* azul de Nebula PDF oscurecido para texto sobre claro (AA) */
+    --nebula-defender-texto: #1b7560; /* menta de Nebula Defender oscurecida para texto sobre claro (AA) */
+    --nd-critica: #c42b2b;
+    --nd-alta: #a8501c;
     background: var(--color-night-900);
     color: var(--color-haze);
     font-family: var(--font-grotesk);
@@ -744,6 +747,9 @@
     --color-violet-300: #c6bcf4;
     --color-violet-400: #a99beb;
     --nebula-pdf-texto: #6cb3ff;
+    --nebula-defender-texto: #5fd6b4;
+    --nd-critica: #ff6b6b;
+    --nd-alta: #f08a5d;
     --color-fin-fondo: #0d1311;
     --color-fin-tarjeta: #131b18;
     --color-fin-suave: #163327;

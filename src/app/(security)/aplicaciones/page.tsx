@@ -6,7 +6,7 @@ import { Revela } from "@/components/security/Revela";
 
 export const metadata = securityMeta(
   "Aplicaciones",
-  "Vesta (control parental), Financial Security (créditos y cobranza) y Nebula PDF (traductor de PDF para libros de ciberseguridad): las aplicaciones de FORBIDDEN S.A.S.",
+  "Vesta (control parental), Financial Security (créditos y cobranza), Nebula PDF (traductor de PDF para libros de ciberseguridad) y Nebula Defender (escáner de memoria): las aplicaciones de FORBIDDEN S.A.S.",
   "/aplicaciones/",
 );
 
@@ -23,7 +23,7 @@ export default function Page() {
                 Construyo lo que <span className="sx-em-hero">audito</span>
               </>
             }
-            lead="Tres aplicaciones propias, en uso real. Cada una resuelve un problema distinto y todas están diseñadas con los mismos controles que reviso en las auditorías."
+            lead="Cuatro aplicaciones propias. Cada una resuelve un problema distinto y todas están diseñadas con los mismos controles que reviso en las auditorías."
           />
         </div>
       </section>
