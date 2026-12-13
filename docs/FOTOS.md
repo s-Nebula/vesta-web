@@ -37,6 +37,7 @@ solo permite `img-src 'self' data:`).
 | app-financial | financial | https://stocksnap.io/photo/man-reading-Q8ZB5OUXFY | LinkedIn Sales Navigator |
 | app-nebula-pdf | nebula-pdf | https://stocksnap.io/photo/books-reading-DU0O1PCIMH | Raymond Sam |
 | app-nebula-defender | nebula-defender | Captura propia: salida real de `nebula-defender escanear` contra el simulador (no es foto de stock) | FORBIDDEN S.A.S. |
+| nebula-defender-ventana-prueba | nebula-defender (portada) | Captura propia de la ventana de Nebula Defender 0.2.0 tras «Probar que funciona», en Windows 11 | FORBIDDEN S.A.S. |
 
 ### Página de Santa Marta (`sm-<id>-640|1280|1920.webp`)
 

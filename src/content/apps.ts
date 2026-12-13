@@ -103,14 +103,23 @@ export const nebulaPdf = {
 
 /** Nebula Defender: el .exe se descarga del release de GitHub; también se instala con pip. */
 export const nebulaDefender = {
-  version: "0.1.0",
+  version: "0.2.0",
   date: "2026-12-13",
   beta: true,
   repo: "https://github.com/s-Nebula/nebula-defender",
-  exe: {
-    url: "https://github.com/s-Nebula/nebula-defender/releases/download/v0.1.0/Nebula-Defender-0.1.0-Windows.zip",
-    sizeMb: 9.2,
-    sha256: "0ec49221ec45f64cb0c7b044a4c25b2a4fa8e80b2565d15ee3091b4d901d198a",
+  /** Instalador de Windows. La app lee estos datos (vía /aplicaciones/nebula-defender/actualizacion.json)
+   *  para avisar y descargar versiones nuevas: al publicar una versión, cambia versión, url, bytes y sha256 juntos. */
+  instalador: {
+    url: "https://github.com/s-Nebula/nebula-defender/releases/download/v0.2.0/Nebula-Defender-0.2.0-Instalador.exe",
+    bytes: 12856094,
+    sha256: "3dc609b329c86446d1b3f9f533c53eef6c838ddfc84d3e0471b984c3658710b4",
   },
+  /** Lo nuevo de esta versión, en frases cortas: se muestra en el aviso de actualización de la app. */
+  notas: [
+    "Ventana con revisión rápida o a fondo, barra de progreso y resultados en lenguaje sencillo.",
+    "Instalador para Windows con acceso en el menú Inicio y el Escritorio.",
+    "Historial de revisiones e informe para guardar.",
+    "Avisa y descarga sola las versiones nuevas.",
+  ],
   pip: 'pip install "nebula-defender[yara] @ git+https://github.com/s-Nebula/nebula-defender"',
 };

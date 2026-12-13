@@ -1,9 +1,9 @@
-  <p class="fecha">Vigente desde el 13 de diciembre de 2026 · Versión 1</p>
+  <p class="fecha">Vigente desde el 13 de diciembre de 2026 · Versión 2</p>
 
   <div class="resumen">
     <b>En pocas palabras</b>
     <ul>
-      <li>Nebula Defender <b>no recoge ni envía ningún dato</b>. No tiene cuentas, telemetría, anuncios ni conexión a internet.</li>
+      <li>Nebula Defender <b>no recoge ni envía datos de su equipo</b>. No tiene cuentas, telemetría ni anuncios. Su única conexión a internet es para buscar actualizaciones, y se puede desactivar.</li>
       <li>Lo que lee de la memoria se analiza <b>solo en su equipo</b>. Los informes y volcados quedan únicamente donde usted los guarde.</li>
       <li>FORBIDDEN S.A.S. solo trata datos personales si usted nos escribe o si nos contrata un servicio. En ese caso aplica nuestra <a href="/politica-de-tratamiento-de-datos/">Política de tratamiento de datos</a> (Ley 1581 de 2012).</li>
     </ul>
@@ -33,12 +33,22 @@
   <h2 id="programa">2. Qué hace el programa con la información</h2>
   <p>Nebula Defender se ejecuta en su equipo y no tiene ningún componente en servidores nuestros. En concreto:</p>
   <ul>
-    <li><b>No se conecta a internet</b>: no envía resultados, estadísticas de uso, errores ni identificadores del equipo.</li>
+    <li><b>No envía resultados, estadísticas de uso, errores ni identificadores del equipo</b> a nadie.</li>
+    <li><b>Búsqueda de actualizaciones</b> (solo la versión con ventana para Windows): al abrirse, consulta en
+      vestasecurity.date un archivo público que dice cuál es la versión más reciente. Si hay una nueva, la descarga del
+      repositorio público en GitHub y comprueba su huella SHA-256 antes de ofrecer instalarla. Como cualquier visita a
+      una página web, esas peticiones dejan ver a los servidores su dirección IP y la versión de Nebula Defender; no se
+      envía nada más. Cloudflare (que sirve vestasecurity.date) y GitHub las tratan según sus propias políticas. Puede
+      desactivar la búsqueda en «Acerca de» → «Actualizaciones».</li>
     <li><b>No pide registro</b> ni crea cuentas, y no usa cookies ni rastreadores.</li>
     <li>Lee la lista de procesos, sus módulos, sus hilos y fragmentos de su memoria <b>solo mientras dura el escaneo</b> y
       en la memoria del propio programa. Al terminar, esa información se descarta.</li>
-    <li>Solo escribe en el disco lo que usted pida: el informe con <code>--json</code> y los volcados con
-      <code>--volcar</code>, en la ruta que usted indique.</li>
+    <li>En la línea de comandos, solo escribe en el disco lo que usted pida: el informe con <code>--json</code> y los
+      volcados con <code>--volcar</code>, en la ruta que usted indique.</li>
+    <li>La versión con ventana guarda en su equipo, en <code>%LOCALAPPDATA%\NebulaDefender</code>, el historial de las
+      últimas 50 revisiones (resultados, nombres de procesos y fragmentos de memoria señalados), sus ajustes y la
+      actualización descargada. Puede borrar el historial en la pestaña «Historial»; al desinstalar se borra la
+      actualización descargada.</li>
   </ul>
   <p>Como el código es abierto, cualquier persona puede comprobar lo anterior en el
     <a href="https://github.com/s-Nebula/nebula-defender">repositorio</a>.</p>
@@ -84,6 +94,7 @@
     <a href="/aviso-de-privacidad/">Aviso de privacidad</a> del sitio.</p>
 
   <h2 id="cambios">9. Cambios</h2>
-  <p>Si una versión futura de Nebula Defender cambiara algo de lo anterior (por ejemplo, si incluyera una función opcional
-    de actualización de reglas por internet), actualizaremos primero esta política y lo indicaremos en las notas de la
-    versión. La versión vigente estará siempre en esta página, con su fecha.</p>
+  <p>Si una versión futura de Nebula Defender cambiara algo de lo anterior, actualizaremos primero esta política y lo
+    indicaremos en las notas de la versión. La versión vigente estará siempre en esta página, con su fecha.</p>
+  <p>Versión 2 (13 de diciembre de 2026): se añaden la búsqueda de actualizaciones y el historial local de la versión con
+    ventana para Windows (Nebula Defender 0.2.0).</p>
