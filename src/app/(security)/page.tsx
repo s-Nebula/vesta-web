@@ -358,13 +358,13 @@ export default function Page() {
                   Construyo lo que audito
                 </>
               }
-              lead="Tres aplicaciones propias, en uso real, diseñadas con la seguridad que reviso en las de mis clientes."
+              lead="Cuatro aplicaciones propias, diseñadas con la seguridad que reviso en las de mis clientes."
             />
             <Link href="/aplicaciones/" className="sx-arrow">
               Ver aplicaciones <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-          <Revela as="ul" escalonado className="mt-12 grid gap-4 lg:grid-cols-3">
+          <Revela as="ul" escalonado className="mt-12 grid gap-4 md:grid-cols-2">
             {apps.map((a) => (
               <li key={a.id}>
                 <Link href={a.href} className="sx-panel group flex h-full flex-col p-7 transition-colors hover:border-night-500">

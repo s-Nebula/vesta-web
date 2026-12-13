@@ -3,7 +3,7 @@
  * logo; el marco (cabecera y pie) es el de la empresa.
  */
 export type AppInfo = {
-  id: "vesta" | "financial" | "nebula-pdf";
+  id: "vesta" | "financial" | "nebula-pdf" | "nebula-defender";
   name: string;
   kind: string;
   href: string;
@@ -54,6 +54,18 @@ export const apps: AppInfo[] = [
     logo: "/brand/nebula_pdf_icon.svg",
     photoAlt: "Libro abierto con notas junto a un portátil y una taza de café",
   },
+  {
+    id: "nebula-defender",
+    name: "Nebula Defender",
+    kind: "Escáner de memoria",
+    href: "/aplicaciones/nebula-defender/",
+    summary: "Busca en la memoria RAM lo que el antivirus no ve porque nunca tocó el disco: shellcode, implantes, process hollowing y AMSI desactivado.",
+    security: "Solo lee: no instala drivers, no cierra procesos y no envía nada a internet. Código abierto bajo GPL-3.0.",
+    platform: "Windows 10/11 · Linux",
+    accent: "#5FD6B4",
+    logo: "/brand/nebula_defender_icon.svg",
+    photoAlt: "Terminal de Windows con un escaneo de Nebula Defender que encontró un programa cargado en memoria",
+  },
 ];
 
 export const appById = (id: AppInfo["id"]) => apps.find((a) => a.id === id)!;
@@ -87,4 +99,13 @@ export const nebulaPdf = {
   certSha256: "BA:9D:18:17:AB:88:9F:35:7E:77:4F:A4:9D:04:59:16:B9:D8:02:D1:C6:BB:7D:35:08:B2:62:DD:5B:5F:0C:B9",
   beta: false,
   repo: "https://github.com/s-Nebula/nebula-pdf",
+};
+
+/** Nebula Defender: se instala desde el código en GitHub (todavía sin .exe). */
+export const nebulaDefender = {
+  version: "0.1.0",
+  date: "2026-12-13",
+  beta: true,
+  repo: "https://github.com/s-Nebula/nebula-defender",
+  pip: 'pip install "nebula-defender[yara] @ git+https://github.com/s-Nebula/nebula-defender"',
 };

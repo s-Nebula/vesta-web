@@ -1,0 +1,124 @@
+  <p class="fecha">Vigentes desde el 13 de diciembre de 2026 · Versión 1</p>
+
+  <div class="resumen">
+    <b>En pocas palabras</b>
+    <ul>
+      <li>Nebula Defender es <b>software libre y gratuito</b> de FORBIDDEN S.A.S. (marca Nebula Auditor), publicado bajo la licencia <b>GPL-3.0</b>. Estos términos no le quitan ninguno de los derechos que esa licencia le da.</li>
+      <li>Es un <b>prototipo</b>: un escáner que usted ejecuta cuando quiere. <b>No es un antivirus</b>, no protege en tiempo real y no reemplaza a Microsoft Defender ni a su EDR.</li>
+      <li>Úselo solo en <b>equipos propios o en los que tenga autorización</b>. La memoria de un equipo puede contener contraseñas y datos personales de otras personas.</li>
+      <li>Se entrega <b>sin garantía</b>: puede marcar como sospechoso algo legítimo o no ver una amenaza real. No tome decisiones graves basándose solo en su resultado.</li>
+    </ul>
+  </div>
+
+  <h2 id="indice">Contenido</h2>
+  <ol class="indice">
+    <li><a href="#titular">Quién publica Nebula Defender</a></li>
+    <li><a href="#objeto">Qué es y qué no es</a></li>
+    <li><a href="#licencia">Licencia y relación con estos términos</a></li>
+    <li><a href="#autorizacion">Uso autorizado y legal</a></li>
+    <li><a href="#volcados">Resultados y volcados de memoria</a></li>
+    <li><a href="#limites">Limitaciones del análisis</a></li>
+    <li><a href="#otros">Convivencia con otros programas de seguridad</a></li>
+    <li><a href="#garantia">Sin garantía y responsabilidad</a></li>
+    <li><a href="#profesional">Uso en servicios profesionales</a></li>
+    <li><a href="#vulnerabilidades">Reporte de fallas y vulnerabilidades</a></li>
+    <li><a href="#marcas">Marcas</a></li>
+    <li><a href="#ley">Ley aplicable y jurisdicción</a></li>
+    <li><a href="#cambios">Cambios y contacto</a></li>
+  </ol>
+
+  <h2 id="titular">1. Quién publica Nebula Defender</h2>
+  <dl class="ficha">
+    <dt>Razón social</dt><dd>FORBIDDEN S.A.S.</dd>
+    <dt>Marca</dt><dd>Nebula Auditor</dd>
+    <dt>NIT</dt><dd>901.653.270-2</dd>
+    <dt>Dirección</dt><dd>Carrera 28 # 12-50, Santa Marta, Magdalena, Colombia</dd>
+    <dt>Correo electrónico</dt><dd><a href="mailto:nebulagnu@proton.me">nebulagnu@proton.me</a></dd>
+    <dt>Código fuente</dt><dd><a href="https://github.com/s-Nebula/nebula-defender">github.com/s-Nebula/nebula-defender</a></dd>
+  </dl>
+
+  <h2 id="objeto">2. Qué es y qué no es</h2>
+  <p>Nebula Defender es una herramienta de línea de comandos que revisa la memoria RAM de los procesos de un equipo
+    Windows o Linux y señala indicios de código inyectado: memoria ejecutable sin archivo, programas cargados a mano en
+    memoria, <i>process hollowing</i>, hilos que arrancan fuera de un módulo y funciones de defensa (AMSI, ETW)
+    modificadas. Funciona en modo usuario y <b>solo lee</b>: no instala controladores, no cierra procesos, no modifica
+    la memoria ni el disco (salvo los informes y volcados que usted pida guardar) y no se conecta a internet.</p>
+  <p>Nebula Defender <b>no es un antivirus ni un EDR</b>. No vigila el equipo de forma permanente, no bloquea ni
+    elimina amenazas y no se actualiza solo. Está en fase de <b>prototipo</b> (versión 0.x): su comportamiento, sus
+    opciones y el formato de sus informes pueden cambiar entre versiones.</p>
+
+  <h2 id="licencia">3. Licencia y relación con estos términos</h2>
+  <p>El programa se distribuye bajo la <a href="https://www.gnu.org/licenses/gpl-3.0.html">Licencia Pública General de
+    GNU, versión 3 o posterior</a> (GPL-3.0-or-later). Esa licencia es la que regula su derecho a usar, copiar,
+    estudiar, modificar y redistribuir el código. <b>Nada de estos términos restringe esos derechos</b>; si hubiera
+    alguna contradicción, prevalece la GPL.</p>
+  <p>Estos términos explican cómo publicamos la herramienta, qué puede esperar de ella y qué obligaciones legales
+    aplican a su uso en Colombia, y regulan la relación con FORBIDDEN S.A.S. cuando usted descarga la herramienta
+    desde nuestros canales o nos contacta por ella. Si distribuye una versión modificada, debe hacerlo bajo la misma
+    licencia y no puede presentarla como una versión oficial de Nebula Auditor.</p>
+
+  <h2 id="autorizacion">4. Uso autorizado y legal</h2>
+  <p>Usted se compromete a ejecutar Nebula Defender <b>solo en equipos de su propiedad o sobre los que tenga
+    autorización</b> de quien puede darla (por ejemplo, el área de sistemas de su empresa o el cliente que le contrató).
+    Leer la memoria de un equipo ajeno sin autorización puede constituir los delitos de <b>acceso abusivo a un sistema
+    informático</b> (artículo 269A del Código Penal) o <b>violación de datos personales</b> (artículo 269F), según la
+    Ley 1273 de 2009, y puede infringir la Ley 1581 de 2012 de protección de datos personales.</p>
+  <p>Si analiza equipos de terceros (empleados, clientes, familiares), es usted quien decide para qué y cómo se tratan
+    los datos que aparezcan, y quien debe contar con la autorización y cumplir los deberes que correspondan.</p>
+
+  <h2 id="volcados">5. Resultados y volcados de memoria</h2>
+  <p>Los informes (<code>--json</code>) y, sobre todo, los volcados de memoria (<code>--volcar</code>) pueden contener
+    <b>información sensible</b>: contraseñas, llaves, cookies de sesión, documentos abiertos y datos personales. Usted es
+    responsable de guardarlos en un lugar seguro, compartirlos solo con quien deba conocerlos y borrarlos cuando ya no
+    los necesite. <b>No adjunte volcados en reportes públicos</b> (por ejemplo, en GitHub). Nebula Defender no envía
+    esos archivos a ninguna parte: quedan únicamente donde usted indique.</p>
+
+  <h2 id="limites">6. Limitaciones del análisis</h2>
+  <p>Un hallazgo de Nebula Defender es una <b>señal que hay que revisar, no una condena</b>. Programas legítimos (navegadores,
+    .NET, Java, herramientas de seguridad, software de fabricantes) pueden generar código en memoria y aparecer en los
+    resultados. A la vez, una amenaza puede pasar inadvertida: los procesos protegidos por el sistema no se pueden leer
+    desde modo usuario, un rootkit de kernel puede ocultarse y las reglas incluidas no cubren todas las familias de
+    malware. Antes de cerrar procesos, borrar archivos, formatear un equipo o acusar a una persona, confirme el
+    hallazgo con otras fuentes o con un profesional. Ante un incidente real, <b>no apague el equipo</b>: la memoria se
+    pierde y con ella la evidencia.</p>
+
+  <h2 id="otros">7. Convivencia con otros programas de seguridad</h2>
+  <p>Para hacer su trabajo, Nebula Defender abre los procesos y lee su memoria, igual que las herramientas forenses.
+    Algunos antivirus o EDR pueden alertar o bloquear esa actividad. Si lo usa en una empresa, avise antes al equipo
+    que administra la seguridad. No desactive su antivirus para usar Nebula Defender.</p>
+
+  <h2 id="garantia">8. Sin garantía y responsabilidad</h2>
+  <p>Nebula Defender se ofrece gratis y <b>«tal cual»</b>, sin garantías de ningún tipo, expresas o implícitas, incluida
+    la de que detecte todas las amenazas o la de que sirva para un fin determinado, conforme a las secciones 15 y 16 de
+    la GPL-3.0. En la medida en que lo permita la ley colombiana, FORBIDDEN S.A.S. no responde por daños derivados del
+    uso o de la imposibilidad de usar el programa, por decisiones tomadas a partir de sus resultados ni por el uso
+    que terceros hagan de él. Esta limitación no aplica en los casos de dolo o culpa grave, ni a los derechos que la ley
+    reconozca de forma irrenunciable.</p>
+
+  <h2 id="profesional">9. Uso en servicios profesionales</h2>
+  <p>Cuando Nebula Auditor utiliza Nebula Defender como parte de una auditoría o de una revisión de compromiso contratada,
+    el alcance, la confidencialidad, el manejo de la evidencia y las responsabilidades se rigen por la propuesta, el
+    contrato y la autorización firmados con el cliente, y por nuestra
+    <a href="/politica-de-tratamiento-de-datos/">Política de tratamiento de datos</a>. En ese caso, lo pactado por
+    escrito prevalece sobre estos términos.</p>
+
+  <h2 id="vulnerabilidades">10. Reporte de fallas y vulnerabilidades</h2>
+  <p>Los errores, falsos positivos y falsos negativos se pueden reportar en el
+    <a href="https://github.com/s-Nebula/nebula-defender/issues">repositorio de GitHub</a>. Las vulnerabilidades de la
+    propia herramienta se reportan en privado a <a href="mailto:nebulagnu@proton.me">nebulagnu@proton.me</a>, como indica
+    su archivo <code>SECURITY.md</code>. Le agradecemos no publicarlas antes de que estén corregidas.</p>
+
+  <h2 id="marcas">11. Marcas</h2>
+  <p>«Nebula Auditor», «Nebula Defender» y sus logotipos identifican a FORBIDDEN S.A.S. La licencia GPL cubre el código,
+    no las marcas: puede mencionar el nombre para referirse al programa, pero no usarlo de forma que haga creer que una
+    versión modificada o un servicio de terceros proviene de nosotros. «Microsoft», «Windows», «Microsoft Defender» y las
+    demás marcas citadas pertenecen a sus titulares; Nebula Defender no está afiliado a ellos ni cuenta con su respaldo.</p>
+
+  <h2 id="ley">12. Ley aplicable y jurisdicción</h2>
+  <p>Estos términos se rigen por las leyes de la República de Colombia. Cualquier controversia se intentará resolver
+    primero de forma directa. Si no es posible, será competente la jurisdicción ordinaria de Santa Marta, Magdalena, sin
+    perjuicio de los derechos que la ley otorgue a los consumidores.</p>
+
+  <h2 id="cambios">13. Cambios y contacto</h2>
+  <p>Podemos actualizar estos términos cuando cambie la herramienta o la ley. La versión vigente estará siempre en esta
+    página, con su fecha. Las preguntas se reciben en <a href="mailto:nebulagnu@proton.me">nebulagnu@proton.me</a>.</p>

@@ -36,6 +36,7 @@ solo permite `img-src 'self' data:`).
 | app-vesta | vesta | https://stocksnap.io/photo/kids-father-9WQZIXIHTA | Direct Media |
 | app-financial | financial | https://stocksnap.io/photo/man-reading-Q8ZB5OUXFY | LinkedIn Sales Navigator |
 | app-nebula-pdf | nebula-pdf | https://stocksnap.io/photo/books-reading-DU0O1PCIMH | Raymond Sam |
+| app-nebula-defender | nebula-defender | Captura propia: salida real de `nebula-defender escanear` contra el simulador (no es foto de stock) | FORBIDDEN S.A.S. |
 
 ### Página de Santa Marta (`sm-<id>-640|1280|1920.webp`)
 

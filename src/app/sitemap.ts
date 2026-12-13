@@ -21,11 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const security = [
     { url: `${site.url}/`, lastModified: new Date("2026-11-26"), changeFrequency: "monthly" as const, priority: 1 },
     { url: `${site.url}/servicios/`, lastModified: new Date("2026-11-26"), changeFrequency: "monthly" as const, priority: 0.9 },
-    ...["/aplicaciones/", "/aplicaciones/financial-security/", "/aplicaciones/nebula-pdf/", "/aplicaciones/financial-security/politica-de-datos/"].map((u) => ({
+    ...["/aplicaciones/", "/aplicaciones/financial-security/", "/aplicaciones/nebula-pdf/", "/aplicaciones/nebula-defender/", "/aplicaciones/nebula-defender/terminos/", "/aplicaciones/nebula-defender/privacidad/", "/aplicaciones/financial-security/politica-de-datos/"].map((u) => ({
       url: `${site.url}${u}`,
       lastModified: new Date("2026-11-27"),
       changeFrequency: "monthly" as const,
-      priority: u.includes("politica") ? 0.5 : 0.85,
+      priority: /politica|terminos|privacidad/.test(u) ? 0.5 : 0.85,
     })),
     { url: `${site.url}/checklist-seguridad/`, lastModified: new Date("2026-12-08"), changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${site.url}/ciberseguridad-santa-marta/`, lastModified: new Date("2026-12-09"), changeFrequency: "monthly" as const, priority: 0.9 },
