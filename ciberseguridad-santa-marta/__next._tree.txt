@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/36vdchk-2jdqe.css","style"]
+:HL["/_next/static/chunks/2gu7jlos4mc2u.css","style"]
 :HC["/",""]
 :HL["/img/seguridad/sm-bahia-1280.webp","image",{"imageSrcSet":"/img/seguridad/sm-bahia-640.webp 640w, /img/seguridad/sm-bahia-1280.webp 1280w, /img/seguridad/sm-bahia-1920.webp 1920w","imageSizes":"100vw"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"ciberseguridad-santa-marta","h":64,"c":"$Q3"}]]
 1:[["children",{"s":"(security)","h":32,"c":"$Q2"}]]
-0:{"b":"4PxvRGVmKiymXE0Ols1T5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"BQwr2cmP6jjZ5hjSIEyIB","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

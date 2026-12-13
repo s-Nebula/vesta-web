@@ -1,0 +1,123 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/1tgh6wy-ssdcn.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+f:"/_next/static/chunks/292uetqi59jqz.js"
+10:I[22016,["$4","$f"],""]
+14:"ViewportBoundary"
+15:I[97367,["$4"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$4"],"$16"]
+18:"$Sreact.suspense"
+19:I[27201,["$4"],"IconMark"]
+:HL["/brand/nebula_defender_icon.svg","image"]
+8:X
+8:C
+9:X
+11:T1873,  <p class="fecha">Vigente desde el 13 de diciembre de 2026 · Versión 1</p>
+
+  <div class="resumen">
+    <b>En pocas palabras</b>
+    <ul>
+      <li>Nebula Defender <b>no recoge ni envía ningún dato</b>. No tiene cuentas, telemetría, anuncios ni conexión a internet.</li>
+      <li>Lo que lee de la memoria se analiza <b>solo en su equipo</b>. Los informes y volcados quedan únicamente donde usted los guarde.</li>
+      <li>FORBIDDEN S.A.S. solo trata datos personales si usted nos escribe o si nos contrata un servicio. En ese caso aplica nuestra <a href="/politica-de-tratamiento-de-datos/">Política de tratamiento de datos</a> (Ley 1581 de 2012).</li>
+    </ul>
+  </div>
+
+  <h2 id="indice">Contenido</h2>
+  <ol class="indice">
+    <li><a href="#responsable">Responsable</a></li>
+    <li><a href="#programa">Qué hace el programa con la información</a></li>
+    <li><a href="#memoria">Datos personales en la memoria analizada</a></li>
+    <li><a href="#descarga">Descarga desde GitHub</a></li>
+    <li><a href="#contacto">Cuando usted nos escribe</a></li>
+    <li><a href="#servicios">Cuando nos contrata un servicio</a></li>
+    <li><a href="#derechos">Sus derechos</a></li>
+    <li><a href="#web">Esta página web</a></li>
+    <li><a href="#cambios">Cambios</a></li>
+  </ol>
+
+  <h2 id="responsable">1. Responsable</h2>
+  <dl class="ficha">
+    <dt>Razón social</dt><dd>FORBIDDEN S.A.S. (marca Nebula Auditor)</dd>
+    <dt>NIT</dt><dd>901.653.270-2</dd>
+    <dt>Dirección</dt><dd>Carrera 28 # 12-50, Santa Marta, Magdalena, Colombia</dd>
+    <dt>Correo para datos personales</dt><dd><a href="mailto:nebulagnu@proton.me">nebulagnu@proton.me</a></dd>
+  </dl>
+
+  <h2 id="programa">2. Qué hace el programa con la información</h2>
+  <p>Nebula Defender se ejecuta en su equipo y no tiene ningún componente en servidores nuestros. En concreto:</p>
+  <ul>
+    <li><b>No se conecta a internet</b>: no envía resultados, estadísticas de uso, errores ni identificadores del equipo.</li>
+    <li><b>No pide registro</b> ni crea cuentas, y no usa cookies ni rastreadores.</li>
+    <li>Lee la lista de procesos, sus módulos, sus hilos y fragmentos de su memoria <b>solo mientras dura el escaneo</b> y
+      en la memoria del propio programa. Al terminar, esa información se descarta.</li>
+    <li>Solo escribe en el disco lo que usted pida: el informe con <code>--json</code> y los volcados con
+      <code>--volcar</code>, en la ruta que usted indique.</li>
+  </ul>
+  <p>Como el código es abierto, cualquier persona puede comprobar lo anterior en el
+    <a href="https://github.com/s-Nebula/nebula-defender">repositorio</a>.</p>
+
+  <h2 id="memoria">3. Datos personales en la memoria analizada</h2>
+  <p>La memoria de un equipo puede contener datos personales, incluso sensibles: contraseñas, mensajes, documentos o
+    datos de terceros. Nebula Defender muestra en pantalla solo una vista previa corta (unos pocos bytes y cadenas de texto)
+    de las regiones sospechosas, pero los volcados guardan regiones completas.</p>
+  <p>Cuando usted analiza un equipo con la herramienta, FORBIDDEN S.A.S. <b>no recibe ni conoce</b> esos datos y no actúa
+    como responsable ni encargado de su tratamiento: lo es usted, o la organización para la que lo hace. Si analiza
+    equipos de otras personas, debe contar con su autorización o con una base legal y proteger los informes y volcados
+    que genere (ver los <a href="/aplicaciones/nebula-defender/terminos/">Términos de uso</a>).</p>
+
+  <h2 id="descarga">4. Descarga desde GitHub</h2>
+  <p>El programa se descarga desde GitHub, un servicio de GitHub, Inc. Esa plataforma trata sus propios datos de
+    navegación según su <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración
+    de privacidad</a>. GitHub nos muestra solo estadísticas agregadas del repositorio (visitas, clonaciones y descargas),
+    sin la identidad de quien descarga. Si usted abre un <i>issue</i> o envía cambios, su usuario de GitHub y lo que
+    escriba quedan públicos en el repositorio.</p>
+
+  <h2 id="contacto">5. Cuando usted nos escribe</h2>
+  <p>Si nos escribe por correo, WhatsApp o GitHub sobre Nebula Defender, usaremos su nombre, sus datos de contacto y el
+    contenido del mensaje solo para responderle, atender el reporte o corregir la herramienta. No los usamos para
+    publicidad sin su autorización. Si nos envía un volcado de memoria o un informe, lo trataremos como confidencial,
+    lo usaremos solo para analizar su caso y lo borraremos cuando terminemos.</p>
+
+  <h2 id="servicios">6. Cuando nos contrata un servicio</h2>
+  <p>Si Nebula Auditor usa Nebula Defender en una auditoría o una revisión de compromiso contratada, los datos que
+    aparezcan se tratan según el contrato, la autorización firmada y nuestra
+    <a href="/politica-de-tratamiento-de-datos/">Política de tratamiento de datos</a>, que explica finalidades, medidas de
+    seguridad y plazos de conservación.</p>
+
+  <h2 id="derechos">7. Sus derechos</h2>
+  <p>Sobre los datos que sí tratamos (los de contacto y los de servicios contratados), usted puede conocerlos,
+    actualizarlos, rectificarlos, pedir que los borremos, revocar su autorización y presentar quejas ante la
+    Superintendencia de Industria y Comercio, como prevé la Ley 1581 de 2012. Escriba a
+    <a href="mailto:nebulagnu@proton.me">nebulagnu@proton.me</a>. El procedimiento y los plazos están en la
+    <a href="/politica-de-tratamiento-de-datos/">Política de tratamiento de datos</a>.</p>
+
+  <h2 id="web">8. Esta página web</h2>
+  <p>La página de Nebula Defender forma parte de vestasecurity.date, que no usa cookies de analítica ni de publicidad.
+    Los detalles están en la <a href="/politica-de-cookies/">Política de cookies</a> y en el
+    <a href="/aviso-de-privacidad/">Aviso de privacidad</a> del sitio.</p>
+
+  <h2 id="cambios">9. Cambios</h2>
+  <p>Si una versión futura de Nebula Defender cambiara algo de lo anterior (por ejemplo, si incluyera una función opcional
+    de actualización de reglas por internet), actualizaremos primero esta política y lo indicaremos en las notas de la
+    versión. La versión vigente estará siempre en esta página, con su fecha.</p>
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","div",null,{"className":"sticky top-[4.25rem] z-40 border-b border-night-600 bg-night-950/90 backdrop-blur","children":["$","div",null,{"className":"sx-wrap flex h-12 items-center gap-6","children":[["$","$L10",null,{"href":"/aplicaciones/nebula-defender/","className":"flex shrink-0 items-center gap-2 text-[0.92rem] font-medium","children":[["$","img",null,{"src":"/brand/nebula_defender_icon.svg","alt":"","width":24,"height":24,"className":"size-6 rounded-md"}],"Nebula Defender"]}],["$","nav",null,{"aria-label":"Nebula Defender","className":"no-scrollbar flex-1 overflow-x-auto","children":["$","ul",null,{"className":"flex gap-1 whitespace-nowrap","children":[["$","li","/aplicaciones/nebula-defender/#detecta",{"children":["$","$L10",null,{"href":"/aplicaciones/nebula-defender/#detecta","className":"rounded px-2.5 py-1.5 text-[0.84rem] text-mist hover:text-haze","children":"Qué detecta"}]}],["$","li","/aplicaciones/nebula-defender/#como-funciona",{"children":["$","$L10",null,{"href":"/aplicaciones/nebula-defender/#como-funciona","className":"rounded px-2.5 py-1.5 text-[0.84rem] text-mist hover:text-haze","children":"Cómo funciona"}]}],["$","li","/aplicaciones/nebula-defender/#instalar",{"children":["$","$L10",null,{"href":"/aplicaciones/nebula-defender/#instalar","className":"rounded px-2.5 py-1.5 text-[0.84rem] text-mist hover:text-haze","children":"Instalar"}]}],["$","li","/aplicaciones/nebula-defender/#si-aparece-algo",{"children":["$","$L10",null,{"href":"/aplicaciones/nebula-defender/#si-aparece-algo","className":"rounded px-2.5 py-1.5 text-[0.84rem] text-mist hover:text-haze","children":"Si aparece algo"}]}],["$","li","/aplicaciones/nebula-defender/terminos/",{"children":["$","$L10",null,{"href":"/aplicaciones/nebula-defender/terminos/","className":"rounded px-2.5 py-1.5 text-[0.84rem] text-mist hover:text-haze","children":"Términos"}]}],["$","li","/aplicaciones/nebula-defender/privacidad/",{"children":["$","$L10",null,{"href":"/aplicaciones/nebula-defender/privacidad/","className":"rounded px-2.5 py-1.5 text-[0.84rem] text-mist hover:text-haze","children":"Privacidad"}]}]]}]}],["$","$L10",null,{"href":"/aplicaciones/nebula-defender/#instalar","className":"hidden shrink-0 rounded-full bg-[#5FD6B4] px-3.5 py-1.5 text-[0.82rem] font-semibold text-[#0e1014] hover:bg-[#7fe2c6] md:inline-flex","children":"Instalar"}]]}]}],["$","div",null,{"className":"sx-wrap max-w-[52rem] py-14 md:py-20","children":[["$","p",null,{"className":"sx-label","style":{"color":"var(--nebula-defender-texto)"},"children":"Nebula Defender"}],["$","h1",null,{"className":"mt-4 text-[clamp(2rem,1.4rem+2.4vw,3.2rem)] font-medium leading-[1.05] tracking-[-0.04em]","children":"Política de privacidad"}],["$","div",null,{"className":"sx-prose mt-6","dangerouslySetInnerHTML":{"__html":"$11"}}]]}]],null,"$L12"]}],"p":"$@13","v":null,"s":"$9"}}]]
+c:[["children",{"s":"privacidad","h":96,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$8","s":"$9"},"c":"$Qe"}]]
+a:[["children",{"s":"nebula-defender","h":96,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"aplicaciones","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(security)","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#FFFFFF"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Política de privacidad · Nebula Defender · Nebula Auditor"}],["$","meta","1",{"name":"description","content":"Nebula Defender no recoge ni envía datos: analiza la memoria solo en su equipo. Qué pasa con los informes, los volcados y los datos de contacto (Ley 1581 de 2012)."}],["$","meta","2",{"name":"application-name","content":"Nebula Auditor"}],["$","meta","3",{"name":"author","content":"FORBIDDEN S.A.S."}],["$","link","4",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","link","5",{"rel":"canonical","href":"https://vestasecurity.date/aplicaciones/nebula-defender/privacidad/"}],["$","meta","6",{"name":"format-detection","content":"telephone=no, address=no, email=no"}],["$","meta","7",{"property":"og:title","content":"Política de privacidad · Nebula Defender · Nebula Auditor"}],["$","meta","8",{"property":"og:description","content":"Nebula Defender no recoge ni envía datos: analiza la memoria solo en su equipo. Qué pasa con los informes, los volcados y los datos de contacto (Ley 1581 de 2012)."}],["$","meta","9",{"property":"og:url","content":"https://vestasecurity.date/aplicaciones/nebula-defender/privacidad/"}],["$","meta","10",{"property":"og:site_name","content":"Nebula Auditor"}],["$","meta","11",{"property":"og:locale","content":"es_CO"}],["$","meta","12",{"property":"og:image","content":"https://vestasecurity.date/og-nebula-defender.png"}],["$","meta","13",{"property":"og:image:width","content":"1200"}],["$","meta","14",{"property":"og:image:height","content":"630"}],["$","meta","15",{"property":"og:image:alt","content":"Política de privacidad · Nebula Defender · Nebula Auditor"}],["$","meta","16",{"property":"og:type","content":"website"}],["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","18",{"name":"twitter:title","content":"Política de privacidad · Nebula Defender · Nebula Auditor"}],["$","meta","19",{"name":"twitter:description","content":"Nebula Defender no recoge ni envía datos: analiza la memoria solo en su equipo. Qué pasa con los informes, los volcados y los datos de contacto (Ley 1581 de 2012)."}],["$","meta","20",{"name":"twitter:image","content":"https://vestasecurity.date/og-nebula-defender.png"}],["$","link","21",{"rel":"icon","href":"/favicon.ico?v=4","sizes":"48x48"}],["$","link","22",{"rel":"icon","href":"/icon.svg?v=4","type":"image/svg+xml"}],["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png?v=4"}],["$","$L19","24",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":null,"s":"$9"}},"a":"$@1b","u":"$@1c","b":"BQwr2cmP6jjZ5hjSIEyIB"}
+1d:I[97367,["$4"],"OutletBoundary"]
+12:["$","$L1d",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@1e"}]}]
+1c:true
+9:300
+1e:null
+9:C
+1b:0
+d:"$undefined"
+b:"$undefined"
+7:"$undefined"
+1a:"$undefined"
+13:"$undefined"

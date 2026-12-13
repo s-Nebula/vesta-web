@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/36vdchk-2jdqe.css","style"]
+:HL["/_next/static/chunks/2gu7jlos4mc2u.css","style"]
 :HC["/",""]
 :HL["/brand/financial_logo.svg","image"]
 5:[["children",{"s":"__PAGE__","h":160}]]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"financial-security","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"aplicaciones","h":64,"c":"$Q3"}]]
 1:[["children",{"s":"(security)","h":32,"c":"$Q2"}]]
-0:{"b":"4PxvRGVmKiymXE0Ols1T5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"BQwr2cmP6jjZ5hjSIEyIB","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
