@@ -101,11 +101,16 @@ export const nebulaPdf = {
   repo: "https://github.com/s-Nebula/nebula-pdf",
 };
 
-/** Nebula Defender: se instala desde el código en GitHub (todavía sin .exe). */
+/** Nebula Defender: el .exe se descarga del release de GitHub; también se instala con pip. */
 export const nebulaDefender = {
   version: "0.1.0",
   date: "2026-12-13",
   beta: true,
   repo: "https://github.com/s-Nebula/nebula-defender",
+  exe: {
+    url: "https://github.com/s-Nebula/nebula-defender/releases/download/v0.1.0/Nebula-Defender-0.1.0-Windows.zip",
+    sizeMb: 9.2,
+    sha256: "0ec49221ec45f64cb0c7b044a4c25b2a4fa8e80b2565d15ee3091b4d901d198a",
+  },
   pip: 'pip install "nebula-defender[yara] @ git+https://github.com/s-Nebula/nebula-defender"',
 };
