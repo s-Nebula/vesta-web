@@ -35,7 +35,7 @@ export function DefenderBar() {
           href={`${base}#instalar`}
           className="hidden shrink-0 rounded-full bg-[#5FD6B4] px-3.5 py-1.5 text-[0.82rem] font-semibold text-[#0e1014] hover:bg-[#7fe2c6] md:inline-flex"
         >
-          Instalar
+          Descargar
         </Link>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { Head, securityMeta } from "@/components/security/parts";
 import { DefenderBar } from "@/components/apps/DefenderBar";
 import { JsonLd } from "@/lib/seo";
@@ -36,7 +36,7 @@ const pasos: [string, string][] = [
 ];
 
 const limites = [
-  "Es un prototipo (versión 0.x): todavía no tiene instalador .exe; se instala con Python.",
+  "Es un prototipo (versión 0.x): el .exe todavía no está firmado digitalmente, así que Windows SmartScreen puede avisar al abrirlo.",
   "Los procesos protegidos por Windows (lsass con RunAsPPL, el propio Defender) no se pueden leer desde modo usuario.",
   "Un rootkit de kernel puede esconderse de cualquier herramienta de modo usuario, incluida esta.",
   "En procesos de 32 bits no se revisan el hollowing ni los parches de AMSI y ETW.",
@@ -140,7 +140,7 @@ export default function Page() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href="#instalar" className="sx-btn text-[#0e1014]" style={{ background: MENTA }}>
-                Instalar
+                <Download aria-hidden="true" className="size-4" /> Descargar para Windows
               </a>
               <a href={nebulaDefender.repo} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-ghost">
                 Código en GitHub <ArrowUpRight aria-hidden="true" className="size-4" />
@@ -237,16 +237,30 @@ export default function Page() {
             </p>
             <h2 className="sx-h2 mt-4">Nebula Defender {nebulaDefender.version}</h2>
             <p className="mt-3 text-mist">
-              Necesitas Python 3.10 o superior. Abre la terminal <b className="text-haze">como administrador</b> (en Linux, con sudo): sin
-              esos permisos solo se revisan tus propios procesos.
+              Windows 10 u 11 de 64 bits · zip de {nebulaDefender.exe.sizeMb.toLocaleString("es-CO")} MB · Gratis · Publicada el 13 de diciembre de
+              2026
+            </p>
+            <a href={nebulaDefender.exe.url} className="sx-btn mt-7 text-[#0e1014]" style={{ background: MENTA }}>
+              <Download aria-hidden="true" className="size-4" /> Descargar para Windows
+            </a>
+            <p className="sx-mono mt-6 text-[0.8rem] text-dim">SHA-256</p>
+            <p className="sx-mono mt-1 break-all text-[0.85rem] text-mist">{nebulaDefender.exe.sha256}</p>
+            <p className="mt-6 text-mist">
+              Descomprime la carpeta y abre PowerShell <b className="text-haze">como administrador</b> dentro de ella: sin esos permisos solo se
+              revisan tus propios procesos. Es una herramienta de terminal; con doble clic se abre y se cierra.
             </p>
             <div className="mt-6 rounded-lg border border-night-600 bg-night-950/70 px-5 py-2">
-              <Comando nota="Instala la herramienta con las reglas YARA.">{nebulaDefender.pip}</Comando>
-              <Comando nota="Revisa todos los procesos y muestra lo de gravedad media o mayor.">nebula-defender escanear</Comando>
+              <Comando nota="Revisa todos los procesos y muestra lo de gravedad media o mayor.">.\nebula-defender.exe escanear</Comando>
               <Comando nota="Guarda el informe y copia a disco las regiones críticas para analizarlas.">
-                nebula-defender escanear --json informe.json --volcar volcados
+                .\nebula-defender.exe escanear --json informe.json --volcar volcados
               </Comando>
-              <Comando nota="Lanza un proceso de prueba inofensivo para comprobar que detecta.">nebula-defender simular</Comando>
+              <Comando nota="Lanza un proceso de prueba inofensivo para comprobar que detecta.">.\nebula-defender.exe simular</Comando>
+            </div>
+            <p className="mt-6 text-mist">
+              En Linux, o si prefieres Python 3.10 o superior en Windows, instálalo con pip y usa <code className="sx-mono">sudo</code> en Linux:
+            </p>
+            <div className="mt-4 rounded-lg border border-night-600 bg-night-950/70 px-5 py-2">
+              <Comando nota="Instala la herramienta con las reglas YARA.">{nebulaDefender.pip}</Comando>
             </div>
             <p className="mt-6 border-l pl-4 text-[0.95rem] text-mist" style={{ borderColor: MENTA }}>
               El simulador hace, dentro de su propio proceso, lo mismo que deja un implante en memoria, pero su «código» solo duerme. Es el
