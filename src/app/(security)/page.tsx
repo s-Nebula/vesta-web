@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ChecklistBand, ContactBand, Head, Ribbon, ServiceCard, SxFaq, securityMeta } from "@/components/security/parts";
-import { stepIcons } from "@/components/security/illustrations";
+import { stepIcons, SegmentoIlustracion } from "@/components/security/illustrations";
 import { NebulosaHex } from "@/components/security/NebulosaHex";
 import { PasosLinea } from "@/components/security/PasosLinea";
 import { Revela } from "@/components/security/Revela";
+import { FraseRevela } from "@/components/security/FraseRevela";
 import { JsonLd } from "@/lib/seo";
 import { fechaCo, noticias } from "@/lib/noticias";
 import { site, company } from "@/content/site";
@@ -123,26 +124,24 @@ export default function Page() {
       {/* Portada */}
       <section className="relative overflow-hidden">
         <NebulosaHex className="absolute inset-0 size-full" />
-        <div className="sx-wrap relative grid items-center gap-12 pb-16 pt-16 md:pt-24 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <h1 className="sx-display">
-              Encuentro las fallas de tu negocio <span className="sx-em-hero">antes que un delincuente</span>
-            </h1>
-            <p className="sx-lead mt-7 max-w-xl">
-              Reviso tu WiFi, tu página web, tu tienda en línea, tu correo o tu app como lo haría un atacante, con autorización y sin detener tu
-              operación. Te entrego qué encontré, qué tan grave es y cómo corregirlo, en palabras que se entienden.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/checklist-seguridad/" className="sx-btn sx-btn-primary">
-                Haz el test de seguridad gratis <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
-              <Link href="/servicios/" className="sx-btn sx-btn-ghost">
-                Servicios y precios
-              </Link>
-            </div>
-            <p className="sx-mono mt-4 text-[0.8rem] text-dim">20 preguntas · 15 minutos · puntaje e informe en PDF</p>
+        <div className="sx-wrap relative flex flex-col items-center pb-16 pt-20 text-center md:pt-28">
+          <h1 className="sx-display mx-auto max-w-4xl">
+            Encuentro las fallas de tu negocio <span className="sx-em-hero">antes que un delincuente</span>
+          </h1>
+          <p className="sx-lead mx-auto mt-7 max-w-2xl">
+            Reviso tu WiFi, tu página web, tu tienda en línea, tu correo o tu app como lo haría un atacante, con autorización y sin detener tu
+            operación. Te entrego qué encontré, qué tan grave es y cómo corregirlo, en palabras que se entienden.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Link href="/checklist-seguridad/" className="sx-btn sx-btn-primary">
+              Haz el test de seguridad gratis
+            </Link>
+            <Link href="/servicios/" className="sx-btn sx-btn-ghost">
+              Servicios y precios
+            </Link>
           </div>
-          <div className="lg:col-span-5">
+          <p className="sx-mono mt-4 text-[0.8rem] text-dim">20 preguntas · 15 minutos · puntaje e informe en PDF</p>
+          <div className="sx-rise mt-14 w-full max-w-2xl md:mt-16">
             <InformeVivo />
           </div>
         </div>
@@ -167,6 +166,8 @@ export default function Page() {
 
       <Ribbon words={ribbon} />
 
+      <FraseRevela />
+
       {/* Para quién */}
       <section className="py-20 md:py-28">
         <div className="sx-wrap">
@@ -186,18 +187,8 @@ export default function Page() {
               const pick = services.find((s) => s.id === seg.pick)!;
               return (
                 <li key={seg.id} className="sx-panel flex flex-col overflow-hidden">
-                  <div className="relative aspect-[16/7] overflow-hidden border-b border-night-600">
-                    <img
-                      src={`/img/seguridad/${seg.id}-960.webp`}
-                      srcSet={`/img/seguridad/${seg.id}-480.webp 480w, /img/seguridad/${seg.id}-960.webp 960w`}
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      alt={seg.alt}
-                      width={960}
-                      height={640}
-                      loading="lazy"
-                      decoding="async"
-                      className="size-full object-cover"
-                    />
+                  <div className="relative flex aspect-[16/7] items-center justify-center overflow-hidden border-b border-night-600 bg-night-900">
+                    <SegmentoIlustracion id={seg.id} className="h-[80%] w-auto" />
                   </div>
                   <div className="flex flex-1 flex-col p-6 md:p-8">
                     <div className="flex items-baseline justify-between gap-4">

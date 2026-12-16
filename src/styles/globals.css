@@ -420,6 +420,17 @@
     letter-spacing: -0.01em;
     font-weight: 500;
   }
+  /* Frase editorial que se enciende con el scroll (componente FraseRevela). */
+  .sx-frase {
+    font-family: var(--font-grotesk);
+    font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.4rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+  .sx-frase > span {
+    will-change: opacity, filter;
+  }
   /* Antes: cursiva serif violeta en cada título. Ahora solo el título principal
      lleva el acento (.sx-em-hero); en el resto la palabra se lee como el título. */
   .sx-em {
@@ -995,6 +1006,21 @@
     }
     .iv-medidor > span {
       animation: iv-llena 900ms var(--sx-ease) 4s both;
+    }
+  }
+  /* El informe del hero sube y aparece al cargar (dirección tipo Apple). */
+  .sx-rise {
+    will-change: transform, opacity;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sx-rise {
+      animation: sx-rise 900ms var(--sx-ease) 0.15s both;
+    }
+  }
+  @keyframes sx-rise {
+    from {
+      opacity: 0;
+      transform: translateY(42px) scale(0.97);
     }
   }
   @keyframes iv-teclea {

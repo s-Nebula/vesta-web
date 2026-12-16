@@ -112,3 +112,91 @@ export function AuditIllustration({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+/**
+ * Ilustración dibujada para cada tipo de negocio de la portada (reemplaza las
+ * fotos de stock). SVG en línea, con los tokens de marca vía clases Tailwind,
+ * así contrasta bien en claro y en oscuro.
+ */
+const segmentoSvgs: Record<string, React.ReactNode> = {
+  comercios: (
+    <>
+      <rect x="78" y="60" width="134" height="74" rx="6" className="fill-night-800 stroke-night-500" strokeWidth="2" />
+      <path d="M70 60 L80 38 H210 L220 60 Z" className="fill-night-700 stroke-night-500" strokeWidth="2" />
+      <path
+        d="M78 60 q8 11 16 0 q8 11 16 0 q8 11 16 0 q8 11 16 0 q8 11 16 0 q8 11 16 0 q8 11 16 0 q8 11 16 0 q8 11 16 0"
+        className="stroke-violet-400"
+        strokeWidth="2.5"
+      />
+      <rect x="92" y="40" width="20" height="18" className="fill-violet-500/50" />
+      <rect x="132" y="40" width="20" height="18" className="fill-violet-400/45" />
+      <rect x="172" y="40" width="20" height="18" className="fill-violet-500/50" />
+      <rect x="96" y="86" width="40" height="48" rx="3" className="fill-night-700 stroke-night-500" strokeWidth="2" />
+      <circle cx="128" cy="112" r="2.5" className="fill-violet-500" />
+      <rect x="150" y="86" width="50" height="34" rx="3" className="fill-night-700 stroke-night-500" strokeWidth="2" />
+      <path d="M150 103 H200 M175 86 V120" className="stroke-night-500" strokeWidth="1.5" />
+      <path d="M238 92 a22 22 0 0 1 36 0" className="stroke-violet-400" strokeWidth="3" strokeLinecap="round" />
+      <path d="M246 100 a12 12 0 0 1 20 0" className="stroke-violet-400" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="256" cy="110" r="3" className="fill-violet-500" />
+    </>
+  ),
+  tiendas: (
+    <>
+      <rect x="70" y="26" width="200" height="104" rx="10" className="fill-night-800 stroke-night-500" strokeWidth="2" />
+      <path d="M70 50 H270" className="stroke-night-500" strokeWidth="2" />
+      <circle cx="86" cy="38" r="3.5" className="fill-rose-400" />
+      <circle cx="98" cy="38" r="3.5" className="fill-amber-400" />
+      <circle cx="110" cy="38" r="3.5" className="fill-emerald-400" />
+      <rect x="134" y="33" width="120" height="10" rx="5" className="fill-night-700" />
+      <rect x="88" y="66" width="60" height="46" rx="6" className="fill-night-700 stroke-night-500" strokeWidth="2" />
+      <rect x="158" y="66" width="60" height="46" rx="6" className="fill-night-700 stroke-night-500" strokeWidth="2" />
+      <path d="M100 82 h34 M100 94 h22" className="stroke-violet-400" strokeWidth="3" strokeLinecap="round" />
+      <path d="M170 82 h34 M170 94 h22" className="stroke-violet-500" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="232" cy="100" r="22" className="fill-violet-600" />
+      <path d="M222 92 h3 l3 13 h10 l3 -8 h-15" className="stroke-white" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="228" cy="108" r="1.6" className="fill-white" />
+      <circle cx="236" cy="108" r="1.6" className="fill-white" />
+    </>
+  ),
+  oficinas: (
+    <>
+      <rect x="78" y="30" width="96" height="104" rx="6" className="fill-night-800 stroke-night-500" strokeWidth="2" />
+      <g className="fill-night-700 stroke-night-500" strokeWidth="2">
+        <rect x="90" y="44" width="18" height="16" rx="2" />
+        <rect x="118" y="44" width="18" height="16" rx="2" />
+        <rect x="146" y="44" width="18" height="16" rx="2" />
+        <rect x="90" y="70" width="18" height="16" rx="2" />
+        <rect x="118" y="70" width="18" height="16" rx="2" />
+        <rect x="146" y="70" width="18" height="16" rx="2" />
+        <rect x="90" y="96" width="18" height="16" rx="2" />
+        <rect x="118" y="96" width="18" height="16" rx="2" />
+        <rect x="146" y="96" width="18" height="16" rx="2" />
+      </g>
+      <rect x="192" y="58" width="78" height="64" rx="8" className="fill-night-700 stroke-night-500" strokeWidth="2" />
+      <path d="M208 80 h46 M208 94 h46 M208 108 h28" className="stroke-night-500" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="231" cy="52" r="16" className="fill-violet-600" />
+      <path d="M231 45 v14 M224 52 h14" className="stroke-white" strokeWidth="3" strokeLinecap="round" />
+    </>
+  ),
+  startups: (
+    <>
+      <rect x="134" y="20" width="74" height="112" rx="14" className="fill-night-800 stroke-night-500" strokeWidth="2" />
+      <rect x="144" y="34" width="54" height="84" rx="6" className="fill-night-700 stroke-night-500" strokeWidth="2" />
+      <rect x="160" y="26" width="22" height="3.5" rx="1.75" className="fill-night-500" />
+      <path d="M152 96 L166 80 L178 88 L196 64" className="stroke-violet-400" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="152" cy="96" r="3" className="fill-violet-500" />
+      <circle cx="196" cy="64" r="3" className="fill-violet-500" />
+      <circle cx="171" cy="108" r="13" className="fill-violet-600" />
+      <path d="M165 108 l4 4 l7 -8" className="stroke-white" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M236 52 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 Z" className="fill-violet-400/70" />
+    </>
+  ),
+};
+
+export function SegmentoIlustracion({ id, className = "" }: { id: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 340 150" fill="none" aria-hidden="true" className={className}>
+      {segmentoSvgs[id] ?? null}
+    </svg>
+  );
+}

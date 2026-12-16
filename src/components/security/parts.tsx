@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Plus, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Plus, ShieldCheck } from "lucide-react";
 import { IconBadge, serviceFotos, serviceIcons } from "@/components/security/illustrations";
 import { site } from "@/content/site";
 import { contact, formatCop, marca, sinIva, waLink, type QA, type Service } from "@/content/security";
@@ -121,7 +121,7 @@ export function ServiceDetail({ s }: { s: Service }) {
           <dd>{s.scope}</dd>
         </dl>
         <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-ghost mt-7">
-          {s.price === 0 ? "Agendar por WhatsApp" : "Lo quiero"} <ArrowRight aria-hidden="true" className="size-4" />
+          {s.price === 0 ? "Agendar por WhatsApp" : "Lo quiero"}
         </a>
       </div>
       <div className="lg:col-span-8">
@@ -203,7 +203,7 @@ export function ContactBand({ id = "contacto" }: { id?: string }) {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href={waLink()} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-primary">
-                Escribir por WhatsApp <ArrowRight aria-hidden="true" className="size-4" />
+                Escribir por WhatsApp
               </a>
               <Link href="/contacto/" className="sx-btn sx-btn-ghost">
                 Escribir por el formulario
@@ -245,7 +245,7 @@ export function ChecklistBand() {
             </p>
           </div>
           <Link href="/checklist-seguridad/" className="sx-btn sx-btn-primary shrink-0 self-start md:self-center">
-            Descargar el checklist <ArrowRight aria-hidden="true" className="size-4" />
+            Descargar el checklist
           </Link>
         </div>
       </div>
