@@ -66,11 +66,11 @@ export function SecurityHeader({ brand = "vesta" }: { brand?: "vesta" | "nebula"
       >
         Saltar al contenido
       </a>
-      <div className="sx-wrap flex h-[4.25rem] items-center justify-between gap-6">
+      <div className="sx-wrap flex h-[4.75rem] items-center justify-between gap-6">
         <Link href="/" aria-label={`${marca}, inicio`} className="nx-marca shrink-0">
           {nebula ? (
-            <span className="flex items-center gap-2">
-              <NebulaSimbolo className="-my-2 h-11 w-11" animacion="entrada" />
+            <span className="flex items-center gap-2.5">
+              <NebulaSimbolo className="-my-1 h-16 w-16" animacion="entrada" />
               <Wordmark mark="NEBULA" tail="Auditor" />
             </span>
           ) : (
@@ -148,7 +148,7 @@ export function SecurityHeader({ brand = "vesta" }: { brand?: "vesta" | "nebula"
         </div>
       </div>
 
-      <div id="menu-movil" hidden={!open} className="fixed inset-x-0 bottom-0 top-[4.25rem] overflow-y-auto border-t border-night-600 bg-night-900 lg:hidden">
+      <div id="menu-movil" hidden={!open} className="fixed inset-x-0 bottom-0 top-[4.75rem] overflow-y-auto border-t border-night-600 bg-night-900 lg:hidden">
         <nav aria-label="Menú móvil" className="sx-wrap flex min-h-full flex-col py-6">
           <ul className="flex-1">
             {securityNav.map((item) => (

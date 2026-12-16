@@ -897,7 +897,9 @@
       animation: nx-aparece 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
     }
     .nx-entrada .nx-disco {
-      animation: nx-disco-entra 1.1s cubic-bezier(0.16, 0.8, 0.2, 1) 0.15s backwards;
+      animation:
+        nx-disco-entra 1.1s cubic-bezier(0.16, 0.8, 0.2, 1) 0.15s backwards,
+        nx-vaiven 9s ease-in-out 1.3s infinite alternate;
     }
     /* Al pasar el cursor por el logo: el disco se inclina y el halo brilla. */
     .nx-disco,
@@ -969,6 +971,15 @@
     }
     to {
       transform: rotate(6deg);
+    }
+  }
+  /* Vaivén lento y sutil del disco de acreción en la cabecera (logo «vivo»). */
+  @keyframes nx-vaiven {
+    from {
+      transform: rotate(-3.5deg);
+    }
+    to {
+      transform: rotate(3.5deg);
     }
   }
 }
