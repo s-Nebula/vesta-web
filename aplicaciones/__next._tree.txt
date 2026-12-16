@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/29st46zgcat3u.css","style"]
+:HL["/_next/static/chunks/0z_ejpi_2bqmv.css","style"]
 :HC["/",""]
 :HL["/img/seguridad/app-vesta-960.webp","image",{"imageSrcSet":"/img/seguridad/app-vesta-480.webp 480w, /img/seguridad/app-vesta-960.webp 960w","imageSizes":"(min-width: 1024px) 40vw, 100vw"}]
 :HL["/brand/vesta_simbolo.svg","image"]
@@ -7,5 +7,5 @@
 :HL["/brand/nebula_defender_icon.svg","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"aplicaciones","h":64,"c":"$Q3"}]]
-1:[["children",{"s":"(security)","h":32,"c":"$Q2"}]]
-0:{"b":"28EYrNg_2Xj2Z5N3sjw9B","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+1:[["children",{"s":"(security)","c":"$Q2"}]]
+0:{"b":"qN0AUhHywS53kbUXZsSdI","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
