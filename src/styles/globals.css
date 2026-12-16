@@ -982,6 +982,32 @@
       transform: rotate(3.5deg);
     }
   }
+
+  /* Mega-menú de la cabecera: se despliega con fade + deslizamiento (estilo Apple). */
+  .nx-mega {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.28s var(--sx-ease),
+      transform 0.28s var(--sx-ease);
+    will-change: opacity, transform;
+  }
+  .nx-mega-abierto {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .nx-mega > div > div {
+    transition: opacity 0.3s var(--sx-ease) 0.04s;
+  }
+  .nx-mega:not(.nx-mega-abierto) > div > div {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nx-mega,
+    .nx-mega > div > div {
+      transition: none;
+    }
+  }
 }
 
 

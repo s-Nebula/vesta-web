@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ChecklistBand, ContactBand, Head, Ribbon, ServiceCard, SxFaq, securityMeta } from "@/components/security/parts";
-import { stepIcons, SegmentoIlustracion } from "@/components/security/illustrations";
+import { stepIcons, SegmentoIlustracion, TrabajoIlustracion } from "@/components/security/illustrations";
 import { NebulosaHex } from "@/components/security/NebulosaHex";
 import { PasosLinea } from "@/components/security/PasosLinea";
 import { Revela } from "@/components/security/Revela";
@@ -246,18 +246,8 @@ export default function Page() {
             }
             lead="Siempre con autorización por escrito. Si encuentro algo crítico durante las pruebas, te aviso ese mismo día."
           />
-          <figure className="mt-10 overflow-hidden rounded-2xl border border-night-600 max-lg:hidden">
-            <img
-              src="/img/seguridad/trabajo-960.webp"
-              srcSet="/img/seguridad/trabajo-480.webp 480w, /img/seguridad/trabajo-960.webp 960w"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              alt="Manos escribiendo código en un portátil"
-              width={960}
-              height={640}
-              loading="lazy"
-              decoding="async"
-              className="aspect-[4/3] w-full object-cover"
-            />
+          <figure className="mt-10 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border border-night-600 bg-night-900 max-lg:hidden">
+            <TrabajoIlustracion className="h-[82%] w-auto" />
           </figure>
           </div>
           <div className="lg:col-span-7 lg:pt-2">

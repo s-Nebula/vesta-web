@@ -200,3 +200,34 @@ export function SegmentoIlustracion({ id, className = "" }: { id: string; classN
     </svg>
   );
 }
+
+/** Ilustración de «Cómo trabajo»: auditar código de forma segura (portátil + escudo + lupa). */
+export function TrabajoIlustracion({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 320 240" fill="none" aria-hidden="true" className={className}>
+      <path d="M40 176 H280 L296 202 H24 Z" className="fill-night-700 stroke-night-500" strokeWidth="2" strokeLinejoin="round" />
+      <rect x="132" y="176" width="56" height="6" rx="3" className="fill-night-500" />
+      <rect x="58" y="44" width="204" height="132" rx="10" className="fill-night-800 stroke-night-500" strokeWidth="2" />
+      <rect x="70" y="56" width="180" height="108" rx="6" className="fill-night-900 stroke-night-500" strokeWidth="1.5" />
+      <g strokeLinecap="round" strokeWidth="4">
+        <path d="M84 78 h20" className="stroke-violet-400" />
+        <path d="M110 78 h60" className="stroke-night-500" />
+        <path d="M84 94 h40" className="stroke-night-500" />
+        <path d="M130 94 h46" className="stroke-violet-500" />
+        <path d="M96 110 h34" className="stroke-night-500" />
+        <path d="M136 110 h54" className="stroke-night-500" />
+        <path d="M84 126 h30" className="stroke-violet-400" />
+        <path d="M120 126 h40" className="stroke-night-500" />
+        <path d="M96 142 h58" className="stroke-night-500" />
+      </g>
+      <g transform="translate(206 24)">
+        <path d="M30 0 56 9 V28 C56 45 45 59 30 64 C15 59 4 45 4 28 V9 Z" className="fill-violet-600 stroke-violet-300" strokeWidth="2" />
+        <path d="M18 31 l8 8 l16 -18" className="stroke-white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </g>
+      <g transform="translate(150 116)">
+        <circle cx="26" cy="26" r="24" className="fill-violet-500/15 stroke-violet-400" strokeWidth="5" />
+        <path d="M44 44 L66 66" className="stroke-violet-400" strokeWidth="8" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
