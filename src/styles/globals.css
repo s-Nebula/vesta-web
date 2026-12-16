@@ -996,15 +996,38 @@
     opacity: 1;
     transform: translateY(0);
   }
-  .nx-mega > div > div {
-    transition: opacity 0.3s var(--sx-ease) 0.04s;
+  /* El contenido del panel sube y aparece, con un escalonado por elemento (estilo Apple). */
+  .nx-mega .sx-wrap > div {
+    transition:
+      opacity 0.32s var(--sx-ease) 0.04s,
+      transform 0.32s var(--sx-ease) 0.04s;
   }
-  .nx-mega:not(.nx-mega-abierto) > div > div {
+  .nx-mega:not(.nx-mega-abierto) .sx-wrap > div {
     opacity: 0;
+    transform: translateY(8px);
+  }
+  .nx-mega .sx-wrap [class*="grid"] > * {
+    transition:
+      opacity 0.32s var(--sx-ease),
+      transform 0.32s var(--sx-ease);
+  }
+  .nx-mega:not(.nx-mega-abierto) .sx-wrap [class*="grid"] > * {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .nx-mega-abierto .sx-wrap [class*="grid"] > :nth-child(2) {
+    transition-delay: 0.05s;
+  }
+  .nx-mega-abierto .sx-wrap [class*="grid"] > :nth-child(3) {
+    transition-delay: 0.1s;
+  }
+  .nx-mega-abierto .sx-wrap [class*="grid"] > :nth-child(4) {
+    transition-delay: 0.15s;
   }
   @media (prefers-reduced-motion: reduce) {
     .nx-mega,
-    .nx-mega > div > div {
+    .nx-mega .sx-wrap > div,
+    .nx-mega .sx-wrap [class*="grid"] > * {
       transition: none;
     }
   }
@@ -1179,4 +1202,9 @@
       animation-delay: 300ms;
     }
   }
+}
+
+/* Fotos con aspecto de dibujo a lápiz (filtro definido en layout.tsx). */
+.lapiz {
+  filter: url(#lapiz);
 }

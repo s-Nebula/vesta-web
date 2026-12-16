@@ -105,7 +105,7 @@ export function ServiceDetail({ s }: { s: Service }) {
             height={640}
             loading="lazy"
             decoding="async"
-            className="mb-6 aspect-[16/9] w-full rounded-xl border border-night-600 object-cover"
+            className="lapiz mb-6 aspect-[16/9] w-full rounded-xl border border-night-600 object-cover"
           />
         )}
         <h3 className="sx-h3 !text-[1.5rem]">{s.name}</h3>

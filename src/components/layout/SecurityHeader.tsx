@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { NebulaSimbolo } from "@/components/brand/NebulaSimbolo";
-import { TemaBoton } from "@/components/layout/TemaBoton";
 import { serviceIcons } from "@/components/security/illustrations";
 import { contact, formatCop, securityNav, services, waLink } from "@/content/security";
 import { apps } from "@/content/apps";
@@ -109,7 +108,6 @@ export function SecurityHeader({ brand = "vesta" }: { brand?: "vesta" | "nebula"
         </nav>
 
         <div className="flex items-center gap-3" onMouseEnter={() => setMenu(null)}>
-          <TemaBoton />
           <a href={waLink()} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-primary hidden !min-h-9 !py-2 !text-[0.88rem] sm:inline-flex">
             Diagnóstico gratis
           </a>

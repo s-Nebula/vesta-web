@@ -5,7 +5,6 @@ import "@fontsource-variable/source-serif-4/opsz.css";
 import "@fontsource-variable/source-serif-4/opsz-italic.css";
 import "@/styles/globals.css";
 import { site } from "@/content/site";
-import { TEMA_SCRIPT } from "@/components/layout/TemaBoton";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -36,16 +35,33 @@ export const viewport: Viewport = {
  * The document is Spanish by default; English pages wrap their content in
  * lang="en" (see components/layout/Shell.tsx) and declare hreflang alternates.
  *
- * TEMA_SCRIPT pone data-tema="oscuro" en <html> antes de pintar si el visitante eligió
- * el modo oscuro; por eso <html> lleva suppressHydrationWarning.
+ * El sitio usa un único tema claro.
  */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: TEMA_SCRIPT }} />
-      </head>
-      <body className="min-h-dvh">{children}</body>
+    <html lang="es">
+      <body className="min-h-dvh">
+        {/* Filtro «dibujo a lápiz» para las fotos (escala de grises + bordes + tono de papel). */}
+        <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
+          <filter id="lapiz" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="saturate" values="0" result="g" />
+            <feGaussianBlur in="g" stdDeviation="0.5" result="gb" />
+            <feConvolveMatrix in="gb" order="3" preserveAlpha="true" kernelMatrix="1 1 1 1 -8 1 1 1 1" result="edge" />
+            <feComponentTransfer in="edge" result="lines">
+              <feFuncR type="table" tableValues="1 0" />
+              <feFuncG type="table" tableValues="1 0" />
+              <feFuncB type="table" tableValues="1 0" />
+            </feComponentTransfer>
+            <feComponentTransfer in="gb" result="wash">
+              <feFuncR type="linear" slope="0.4" intercept="0.52" />
+              <feFuncG type="linear" slope="0.4" intercept="0.5" />
+              <feFuncB type="linear" slope="0.4" intercept="0.46" />
+            </feComponentTransfer>
+            <feBlend in="wash" in2="lines" mode="multiply" />
+          </filter>
+        </svg>
+        {children}
+      </body>
     </html>
   );
 }
