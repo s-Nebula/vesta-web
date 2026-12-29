@@ -84,8 +84,8 @@ export const financial = {
     sha256: "c28e9e7030e7b969d6589c27f13948a5c64c077b20e44b6436178526a6a0bf34",
     req: "Windows 10 u 11 de 64 bits",
   },
-  priceMonth: 100_000,
-  priceYear: 1_000_000,
+  priceMonth: 97_000,
+  priceYear: 970_000,
 };
 
 /** Nebula PDF: el APK se sirve desde /downloads/ de este sitio. */

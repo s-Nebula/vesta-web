@@ -274,7 +274,7 @@ export default function Page() {
               <p className="mt-8 font-[family-name:var(--font-grotesk)] text-[3.2rem] font-semibold leading-none tracking-[-0.04em]">
                 {formatCop(financial.priceMonth)} <span className="text-lg font-medium text-white/80">al mes</span>
               </p>
-              <p className="mt-3 text-[#E9B949]">o {formatCop(financial.priceYear)} al año: dos meses gratis</p>
+              <p className="mt-3 text-[#E9B949]">o {formatCop(financial.priceYear)} al año: ahorra {formatCop(financial.priceMonth * 12 - financial.priceYear)}</p>
               <a href={wa("Hola, quiero contratar Financial Security")} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex rounded-full bg-[#E9B949] px-6 py-3 font-semibold text-[#16211d] hover:bg-[#f1ca6b]">
                 Quiero contratarlo
               </a>
