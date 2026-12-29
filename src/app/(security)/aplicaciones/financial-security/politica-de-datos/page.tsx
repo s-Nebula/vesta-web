@@ -8,7 +8,7 @@ export const metadata = securityMeta(
   "Cómo trata FORBIDDEN S.A.S. los datos personales en Financial Security: responsable, finalidades, derechos, seguridad y conservación (Ley 1581 de 2012).",
   "/aplicaciones/financial-security/politica-de-datos/",
   false,
-  "/og-financial.png",
+  "/og-financial.png?v=2",
 );
 
 /** Texto oficial de la política (copiado de la antigua web de Financial). */

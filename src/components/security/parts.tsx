@@ -10,7 +10,7 @@ import { contact, formatCop, marca, sinIva, waLink, type QA, type Service } from
  * El título se fija como «absolute» para no heredar la plantilla raíz, que
  * sigue siendo «· Vesta Security» para las páginas de la app parental.
  */
-export function securityMeta(title: string, description: string, path: string, absolute = false, image = "/og-servicios.png?v=2"): Metadata {
+export function securityMeta(title: string, description: string, path: string, absolute = false, image = "/og-servicios.png?v=3"): Metadata {
   const url = `${site.url}${path}`;
   const full = absolute ? title : `${title} · ${marca}`;
   return {

@@ -12,7 +12,7 @@ export const metadata = securityMeta(
   "El cobrador registra cada pago en el celular, aunque no tenga señal. Usted ve en el computador cuánto se cobró, cuánto está en mora y cuánto está ganando. Android y Windows.",
   "/aplicaciones/financial-security/",
   false,
-  "/og-financial.png",
+  "/og-financial.png?v=2",
 );
 
 const wa = (t: string) => `https://wa.me/573246167956?text=${encodeURIComponent(t)}`;

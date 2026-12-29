@@ -8,6 +8,7 @@ Tema claro (blanco y lila) desde el 2026-11-27.
   El `apple-touch-icon.png` va sin transparencia: Apple pone negro donde no hay color.
 - `og-servicios.html` → `public/og-servicios.png` (1200×630). Necesita `npm ci` (usa las fuentes de `node_modules`):
   `chromium --headless --hide-scrollbars --window-size=1200,630 --screenshot=og-servicios.png og-servicios.html`
-  El precio «desde» está escrito a mano: actualízalo cuando cambie el servicio más económico.
-- `public/og.png` (app Vesta, borgoña) y `public/og-financial.png` (Financial, verde) tienen la identidad de cada
+  Lo mismo para `og-financial.html` → `public/og-financial.png`. Al cambiar una imagen, sube el `?v=` donde se usa
+  (`securityMeta` y las páginas de Financial): WhatsApp y Facebook guardan la anterior por su dirección.
+- `public/og.png` (app Vesta, borgoña) y `public/og-financial.png` (Financial, verde) conservan la identidad de cada
   app y no siguen este tema.
