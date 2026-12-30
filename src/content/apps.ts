@@ -103,23 +103,22 @@ export const nebulaPdf = {
 
 /** Nebula Defender: el .exe se descarga del release de GitHub; también se instala con pip. */
 export const nebulaDefender = {
-  version: "0.2.0",
-  date: "2026-12-13",
+  version: "0.2.1",
+  date: "2026-12-30",
   beta: true,
   repo: "https://github.com/s-Nebula/nebula-defender",
   /** Instalador de Windows. La app lee estos datos (vía /aplicaciones/nebula-defender/actualizacion.json)
    *  para avisar y descargar versiones nuevas: al publicar una versión, cambia versión, url, bytes y sha256 juntos. */
   instalador: {
-    url: "https://github.com/s-Nebula/nebula-defender/releases/download/v0.2.0/Nebula-Defender-0.2.0-Instalador.exe",
-    bytes: 12856094,
-    sha256: "3dc609b329c86446d1b3f9f533c53eef6c838ddfc84d3e0471b984c3658710b4",
+    url: "https://github.com/s-Nebula/nebula-defender/releases/download/v0.2.1/Nebula-Defender-0.2.1-Instalador.exe",
+    bytes: 12853910,
+    sha256: "2a09c50f27fb68f2bd23ce399d837530360fd9da58f05ff08dc08682d1751ae7",
   },
   /** Lo nuevo de esta versión, en frases cortas: se muestra en el aviso de actualización de la app. */
   notas: [
-    "Ventana con revisión rápida o a fondo, barra de progreso y resultados en lenguaje sencillo.",
-    "Instalador para Windows con acceso en el menú Inicio y el Escritorio.",
-    "Historial de revisiones e informe para guardar.",
-    "Avisa y descarga sola las versiones nuevas.",
+    "Menos falsas alarmas: la memoria ejecutable normal de Windows ya no se marca como ataque.",
+    "Solo avisa de algo grave cuando hay señales que de verdad lo confirman.",
+    "La ventana abre más rápido y estable, sin cuelgues al iniciar.",
   ],
   pip: 'pip install "nebula-defender[yara] @ git+https://github.com/s-Nebula/nebula-defender"',
 };
