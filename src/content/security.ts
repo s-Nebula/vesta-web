@@ -139,6 +139,25 @@ export const services: Service[] = [
     note: "Sin pruebas intrusivas: no se intenta entrar a tus sistemas.",
   },
   {
+    id: "phishing",
+    name: "Simulacro de Phishing",
+    segment: "todos",
+    price: 98_000,
+    summary:
+      "Enviamos un correo de phishing simulado a tu equipo, con tu autorización, y medimos cuántos caen. Quien cae ve al instante una página que le enseña a reconocer el engaño, y tú recibes un informe con los resultados.",
+    duration: "3 días hábiles",
+    modality: "Remoto",
+    scope: "Un correo señuelo a tu equipo, hasta 15 personas.",
+    includes: [
+      "Un correo de phishing simulado y realista, con tu autorización",
+      "Medición de quién lo abre, quién hace clic y quién entrega sus datos",
+      "Página de capacitación inmediata para quien cae en la trampa",
+      "Informe con la tasa de caída y recomendaciones concretas",
+      "Nunca se guardan las contraseñas que escriben los empleados",
+    ],
+    note: "Requiere tu autorización por escrito. Es la prueba de entrada; para simulacros periódicos, mira el plan mensual.",
+  },
+  {
     id: "red",
     name: "Red Segura para Comercios",
     segment: "comercios",

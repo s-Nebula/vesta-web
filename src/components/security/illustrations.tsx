@@ -7,6 +7,7 @@ import {
   Code,
   FileChartColumn,
   FileText,
+  Fish,
   Flame,
   Globe,
   MessageCircle,
@@ -25,6 +26,7 @@ import {
 export const serviceIcons: Record<string, LucideIcon> = {
   diagnostico: Stethoscope,
   express: Zap,
+  phishing: Fish,
   red: Wifi,
   oficina: Building2,
   tienda: ShoppingCart,

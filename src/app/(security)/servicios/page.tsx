@@ -7,12 +7,12 @@ import { enterprise, extras, faq, formatCop, legal, payment, plan, segments, ser
 
 export const metadata = securityMeta(
   "Servicios y precios",
-  "Diagnóstico gratuito, Chequeo Digital Express, Red Segura para Comercios, Oficina Protegida, Tienda en Línea Segura, Firebase y pentest de apps. Precios cerrados en COP, con IVA incluido en el total.",
+  "Diagnóstico gratuito, Chequeo Digital Express, Simulacro de Phishing, Red Segura para Comercios, Oficina Protegida, Tienda en Línea Segura, Firebase y pentest de apps. Precios cerrados en COP, con IVA incluido en el total.",
   "/servicios/",
 );
 
 const groups: { key: string; corto: string; label: string; title: string; lead: string; ids: string[] }[] = [
-  { key: "empezar", corto: "Para empezar", label: "01", title: "Para empezar", lead: "Si no sabes por dónde empezar, empieza aquí. Sirven para cualquier negocio.", ids: ["diagnostico", "express"] },
+  { key: "empezar", corto: "Para empezar", label: "01", title: "Para empezar", lead: "Si no sabes por dónde empezar, empieza aquí. Sirven para cualquier negocio.", ids: ["diagnostico", "express", "phishing"] },
   {
     key: "negocios",
     corto: "Pequeños negocios",
