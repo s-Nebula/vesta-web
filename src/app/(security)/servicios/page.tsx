@@ -130,7 +130,7 @@ export default function Page() {
         <section key={g.title} className="border-t border-night-600 py-16 md:py-20">
           <div className="sx-wrap">
             <Head label={g.label} title={g.title} lead={g.lead} />
-            <div className="mt-10">
+            <div className="mt-12 grid gap-6">
               {g.ids.map((id) => (
                 <ServiceDetail key={id} s={byId(id)} />
               ))}
