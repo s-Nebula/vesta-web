@@ -21,8 +21,9 @@ Lo que el sitio no puede inventar y necesita del equipo de Vesta.
   debe redirigir `/`, `/index.html` y `/politica-datos.html` a las páginas nuevas y seguir sirviendo `/downloads/`
   (la app consulta `/downloads/version.json` para actualizarse). Al publicar una versión nueva de Financial,
   actualizar `version` y las huellas en `src/content/apps.ts`.
-- **Nebula PDF**: el APK se sirve desde `/var/www/vesta-downloads/Nebula-PDF.apk`. Es una compilación *debug*
-  (beta). Al publicar una versión firmada, reemplazar el archivo y actualizar `nebulaPdf` en `src/content/apps.ts`.
+- **Nebula PDF**: el APK se sirve desde `/var/www/vesta-downloads/Nebula-PDF-<versión>.apk`, firmado. Al publicar otra
+  versión, subir el archivo con su número y actualizar `nebulaPdf` en `src/content/apps.ts`. La 1.1.0 estrenó clave de
+  firma porque la de la 1.0.1 se perdió: conservarla, o habrá que volver a pedir que desinstalen.
 
 ## Confirmar
 

@@ -245,8 +245,9 @@ export default function Page() {
             <p className="sx-mono mt-4 text-[0.8rem] text-dim">Certificado de firma (SHA-256)</p>
             <p className="sx-mono mt-1 break-all text-[0.85rem] text-mist">{nebulaPdf.certSha256}</p>
             <p className="mt-6 border-l pl-4 text-[0.95rem] text-mist" style={{ borderColor: ACCENT }}>
-              Versión firmada por FORBIDDEN S.A.S. Si instalaste la beta 1.0.0, desinstálala antes: la firma cambió y Android no deja instalar una
-              encima de la otra.
+              Versión firmada por FORBIDDEN S.A.S. Si tienes la 1.0.0 o la 1.0.1, esta no se instala encima porque la firma
+              cambió. Guarda o comparte antes tus traducciones, desinstala la app e instala la 1.1.0: al desinstalar se borra
+              lo que haya dentro.
             </p>
           </div>
           <div className="sx-panel p-8 md:p-10 lg:col-span-5">
