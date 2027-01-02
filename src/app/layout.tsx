@@ -41,25 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es">
       <body className="min-h-dvh">
-        {/* Filtro «dibujo a lápiz» para las fotos (escala de grises + bordes + tono de papel). */}
-        <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
-          <filter id="lapiz" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="saturate" values="0" result="g" />
-            <feGaussianBlur in="g" stdDeviation="0.5" result="gb" />
-            <feConvolveMatrix in="gb" order="3" preserveAlpha="true" kernelMatrix="1 1 1 1 -8 1 1 1 1" result="edge" />
-            <feComponentTransfer in="edge" result="lines">
-              <feFuncR type="table" tableValues="1 0" />
-              <feFuncG type="table" tableValues="1 0" />
-              <feFuncB type="table" tableValues="1 0" />
-            </feComponentTransfer>
-            <feComponentTransfer in="gb" result="wash">
-              <feFuncR type="linear" slope="0.4" intercept="0.52" />
-              <feFuncG type="linear" slope="0.4" intercept="0.5" />
-              <feFuncB type="linear" slope="0.4" intercept="0.46" />
-            </feComponentTransfer>
-            <feBlend in="wash" in2="lines" mode="multiply" />
-          </filter>
-        </svg>
         {children}
       </body>
     </html>

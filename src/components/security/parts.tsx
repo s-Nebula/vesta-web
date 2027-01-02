@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Plus, ShieldCheck } from "lucide-react";
-import { IconBadge, serviceFotos, serviceIcons } from "@/components/security/illustrations";
+import { ArrowUpRight, Check, Plus, ShieldCheck } from "lucide-react";
+import { IconBadge, serviceIcons } from "@/components/security/illustrations";
+import { ServiceIllustration } from "@/components/security/service-illustrations";
 import { site } from "@/content/site";
 import { contact, formatCop, marca, sinIva, waLink, type QA, type Service } from "@/content/security";
 
@@ -93,60 +94,53 @@ export function ServiceCard({ s, index }: { s: Service; index: number }) {
 export function ServiceDetail({ s }: { s: Service }) {
   const msg = `Hola, me interesa el servicio "${s.name}" de Nebula Auditor.`;
   return (
-    <article id={s.id} className="grid scroll-mt-28 gap-8 border-t border-night-600 py-12 lg:grid-cols-12">
-      <div className="lg:col-span-4">
-        {serviceFotos[s.id] && (
-          <img
-            src={`/img/seguridad/servicio-${s.id}-960.webp`}
-            srcSet={`/img/seguridad/servicio-${s.id}-480.webp 480w, /img/seguridad/servicio-${s.id}-960.webp 960w`}
-            sizes="(min-width: 1024px) 30vw, 100vw"
-            alt={serviceFotos[s.id]}
-            width={960}
-            height={640}
-            loading="lazy"
-            decoding="async"
-            className="lapiz mb-6 aspect-[16/9] w-full rounded-xl border border-night-600 object-cover"
-          />
-        )}
-        <h3 className="sx-h3 !text-[1.5rem]">{s.name}</h3>
-        <div className="mt-5">
-          <Price value={s.price} per={s.per} />
-        </div>
-        <dl className="mt-7 grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-2.5 text-[0.9rem]">
-          <dt className="sx-mono text-[0.8rem] text-dim">Duración</dt>
-          <dd>{s.duration}</dd>
-          <dt className="sx-mono text-[0.8rem] text-dim">Modalidad</dt>
-          <dd>{s.modality}</dd>
-          <dt className="sx-mono text-[0.8rem] text-dim">Alcance</dt>
-          <dd>{s.scope}</dd>
-        </dl>
-        <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-ghost mt-7">
-          {s.price === 0 ? "Agendar por WhatsApp" : "Lo quiero"}
-        </a>
-      </div>
-      <div className="lg:col-span-8">
-        <p className="sx-lead">{s.summary}</p>
-        <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-          {s.includes.map((i) => (
-            <li key={i} className="flex gap-3 text-[0.95rem]">
-              <span aria-hidden="true" className="sx-mono mt-0.5 text-xs text-dim">
-                +
-              </span>
-              <span>{i}</span>
-            </li>
-          ))}
-        </ul>
-        {(s.needs || s.note) && (
-          <div className="mt-7 space-y-2 border-l border-night-500 pl-5 text-[0.9rem] text-mist">
-            {s.needs && (
-              <p>
-                <span className="text-haze">Lo que necesito de ti:</span> {s.needs}
-              </p>
-            )}
-            {s.note && <p>{s.note}</p>}
+    <article id={s.id} className="scroll-mt-28 overflow-hidden rounded-[1.75rem] bg-night-700 p-7 sm:p-10 xl:p-12">
+      <div className="grid items-center gap-8 md:grid-cols-2 xl:gap-12">
+        <div>
+          <h3 className="text-[1.9rem] leading-[1.1] xl:text-[2.3rem]">{s.name}</h3>
+          <p className="sx-lead mt-5">{s.summary}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <Price value={s.price} per={s.per} />
+            <a href={waLink(msg)} target="_blank" rel="noopener noreferrer" className="sx-btn sx-btn-primary">
+              {s.price === 0 ? "Agendar por WhatsApp" : "Lo quiero"}
+            </a>
           </div>
-        )}
+        </div>
+        <ServiceIllustration id={s.id} className="order-first h-auto w-full md:order-none" />
       </div>
+
+      <dl className="mt-10 grid gap-x-10 gap-y-6 border-t border-night-500/60 pt-8 sm:grid-cols-3">
+        {[
+          ["Duración", s.duration],
+          ["Modalidad", s.modality],
+          ["Alcance", s.scope],
+        ].map(([k, v]) => (
+          <div key={k}>
+            <dt className="text-[0.85rem] text-mist">{k}</dt>
+            <dd className="mt-1 font-medium leading-snug">{v}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <ul className="mt-8 grid gap-x-10 gap-y-3.5 border-t border-night-500/60 pt-8 sm:grid-cols-2">
+        {s.includes.map((i) => (
+          <li key={i} className="flex gap-3 text-[0.95rem]">
+            <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-violet-400" strokeWidth={2.5} />
+            <span>{i}</span>
+          </li>
+        ))}
+      </ul>
+
+      {(s.needs || s.note) && (
+        <div className="mt-8 space-y-2 text-[0.9rem] text-mist">
+          {s.needs && (
+            <p>
+              <span className="font-medium text-haze">Lo que necesito de ti:</span> {s.needs}
+            </p>
+          )}
+          {s.note && <p>{s.note}</p>}
+        </div>
+      )}
     </article>
   );
 }
