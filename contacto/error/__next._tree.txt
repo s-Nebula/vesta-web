@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/0ymab3yy2-5u9.css","style"]
+:HL["/_next/static/chunks/3k8ipqt058hor.css","style"]
 :HC["/",""]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":"error","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"contacto","h":64,"c":"$Q3"}]]
 1:[["children",{"s":"(security)","c":"$Q2"}]]
-0:{"b":"U6Bwyrj8qzbAkU2ATFwE7","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"NY_1t97KFLKpu8AlbdMbt","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
