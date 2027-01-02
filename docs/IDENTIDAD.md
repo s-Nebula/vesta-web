@@ -86,7 +86,7 @@ parental Vesta y solo se usa en sus páginas.
   («Modo oscuro»); para un color fijo en un componente se usa la variante `dark:` (solo actúa dentro de `.sx`).
   Alcance: marco común (cabecera y pie), páginas de Vesta Security y las de Financial Security y Nebula PDF.
   El contenido de Control parental sigue claro. Financial usa los tokens `fin-*` (verde/dorado) con su
-  versión oscura; la maqueta del celular y la ventana de Nebula PDF son imágenes de las apps y no cambian.
+  versión oscura; la maqueta del celular y las capturas de Nebula PDF son imágenes de las apps y no cambian.
 
 - **Tipografía**: Space Grotesk para todo; palabras destacadas en Source Serif 4 cursiva (`.sx-em`);
   rótulos y datos técnicos en monoespaciada (`.sx-label`, `.sx-mono`).
@@ -94,4 +94,4 @@ parental Vesta y solo se usa en sus páginas.
   (`.sx-glass`), cinta inclinada con nombres de servicios, ejemplo de hallazgo con formato de informe.
 - **Regla**: nada de cifras de relleno, iconos genéricos ni emojis. Todo dato que aparece es real.
 - **Aplicaciones**: marco común (cabecera y pie de Vesta Security) y cada app con su acento y su logo:
-  Vesta borgoña `#421827`, Financial Security verde `#0B6E4F` + dorado `#E9B949`, Nebula PDF azul `#6CB3FF`.
+  Vesta borgoña `#421827`, Financial Security verde `#0B6E4F` + dorado `#E9B949`, Nebula PDF lila `#A99BEB`.
