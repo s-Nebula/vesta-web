@@ -1203,8 +1203,3 @@
     }
   }
 }
-
-/* Fotos con aspecto de dibujo a lápiz (filtro definido en layout.tsx). */
-.lapiz {
-  filter: url(#lapiz);
-}

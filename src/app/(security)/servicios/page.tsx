@@ -97,7 +97,7 @@ export default function Page() {
               <Revela>
                 <Head label={g.label} title={g.title} lead={g.lead} />
               </Revela>
-              <div className="mt-10">
+              <div className="mt-10 grid gap-6">
                 {g.ids.map((id) => (
                   <ServiceDetail key={id} s={byId(id)} />
                 ))}
