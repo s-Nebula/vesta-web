@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/3k8ipqt058hor.css","style"]
+:HL["/_next/static/chunks/0lfiztj_t1xxb.css","style"]
 :HC["/",""]
 :HL["/img/tracker/rastreo-activo-800.webp?v=1.1-20261122","image",{"imageSrcSet":"/img/tracker/rastreo-activo-800.webp?v=1.1-20261122 800w, /img/tracker/rastreo-activo-1600.webp?v=1.1-20261122 1600w","imageSizes":"(min-width: 64rem) 420px, 75vw","fetchPriority":"high"}]
 :HL["/img/padre/panel-dispositivos-420.webp?v=1.1-20261122","image",{"imageSrcSet":"/img/padre/panel-dispositivos-420.webp?v=1.1-20261122 420w, /img/padre/panel-dispositivos-840.webp?v=1.1-20261122 840w","imageSizes":"(min-width: 64rem) 190px, 33vw","fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":128}]]
 1:[["children",{"s":"en","c":"$Q2"}]]
-0:{"b":"uwuXlZ3A6cZdhDz5_UovG","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"SxlAPa6pKtnaW1sgyojM8","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

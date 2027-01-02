@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/3k8ipqt058hor.css","style"]
+:HL["/_next/static/chunks/0lfiztj_t1xxb.css","style"]
 :HC["/",""]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"slug","t":"d","k":"user-guide","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":"docs","h":131136,"c":"$Q3"}]]
 1:[["children",{"s":"en","h":131072,"c":"$Q2"}]]
-0:{"b":"uwuXlZ3A6cZdhDz5_UovG","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"SxlAPa6pKtnaW1sgyojM8","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

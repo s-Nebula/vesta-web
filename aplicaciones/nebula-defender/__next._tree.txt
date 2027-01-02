@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/3k8ipqt058hor.css","style"]
+:HL["/_next/static/chunks/0lfiztj_t1xxb.css","style"]
 :HC["/",""]
 :HL["/brand/nebula_defender_icon.svg","image"]
 :HL["/img/seguridad/nebula-defender-ventana-prueba-1080.webp","image",{"imageSrcSet":"/img/seguridad/nebula-defender-ventana-prueba-540.webp 540w, /img/seguridad/nebula-defender-ventana-prueba-1080.webp 1052w","imageSizes":"(min-width: 1024px) 560px, 100vw"}]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"nebula-defender","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"aplicaciones","h":64,"c":"$Q3"}]]
 1:[["children",{"s":"(security)","c":"$Q2"}]]
-0:{"b":"uwuXlZ3A6cZdhDz5_UovG","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"SxlAPa6pKtnaW1sgyojM8","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
